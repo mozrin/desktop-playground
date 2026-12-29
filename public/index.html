@@ -6,19 +6,20 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark light" />
     <title>Desktop Playground</title>
-    <link rel="stylesheet" href="desktop.css?v=0.4.0" />
-    <link rel="stylesheet" href="sandbox-apps.css?v=0.3.0" />
+    <link rel="stylesheet" href="desktop.css?v=0.5.0" />
+    <link rel="stylesheet" href="sandbox-apps.css?v=0.5.0" />
     <link rel="stylesheet" href="app-layout.css" />
-    <link rel="stylesheet" href="contact.css?v=0.3.0" />
-    <link rel="stylesheet" href="browser.css?v=0.3.0" />
+    <link rel="stylesheet" href="contact.css?v=0.5.0" />
+    <link rel="stylesheet" href="browser.css?v=0.5.0" />
+    <link rel="stylesheet" href="paint.css?v=0.5.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
-    <script src="desktop-layout.js?v=0.3.0" defer></script>
+    <script src="desktop-layout.js?v=0.5.0" defer></script>
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js" defer></script>
+    <script src="window-manager.js?v=0.5.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
@@ -31,6 +32,7 @@
     <script src="sandbox-apps.js" defer></script>
     <script src="contact.js" defer></script>
     <script src="browser.js?v=0.3.0" defer></script>
+    <script src="paint.js?v=0.5.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -106,6 +108,7 @@
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m4 7 8 6 8-6" />
         </symbol>
+        <symbol id="paintIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c5 0 4-12-6-12Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -156,6 +159,9 @@
       <button class="shortcut shortcut-browser" id="browserShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#browserIcon" /></svg></span>
         <span>Browser</span>
+      </button>
+      <button class="shortcut shortcut-paint" id="paintShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#paintIcon" /></svg></span><span>Paint</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -635,6 +641,31 @@
           </div>
         </template>
       </section>
+      <section id="paintWindow" class="window paint-window" aria-labelledby="paintCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="paintTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#paintIcon" /></svg></span><span id="paintCaption">Paint</span>
+          <div class="caption-buttons">
+            <button id="closePaint" class="close" type="button" aria-label="Close Paint" title="Close">×</button>
+          </div>
+        </header>
+        <div class="paint-toolbar">
+          <div class="paint-tools" role="group" aria-label="Drawing tools">
+            <button type="button" data-tool="freehand" aria-pressed="true">Freehand</button>
+            <button type="button" data-tool="line" aria-pressed="false">Line</button>
+            <button type="button" data-tool="square" aria-pressed="false">Square</button>
+            <button type="button" data-tool="circle" aria-pressed="false">Circle</button>
+            <button type="button" data-tool="fill" aria-pressed="false">Fill</button>
+          </div>
+          <div id="paintColors" role="group" aria-label="Colors"></div>
+          <div class="paint-actions">
+            <button id="paintUndo" type="button" disabled>Undo</button>
+            <button id="paintClear" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="paint-paper">
+          <canvas id="paintCanvas" width="800" height="500" aria-label="Drawing canvas"></canvas>
+        </div>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -657,6 +688,7 @@
         <button id="startBrowser" type="button">
           <svg aria-hidden="true"><use href="#browserIcon" /></svg> Browser
         </button>
+        <button id="startPaint" type="button"><svg aria-hidden="true"><use href="#paintIcon" /></svg> Paint</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}}</span>
@@ -725,6 +757,7 @@
           <button id="browserTask" type="button" aria-label="Browser" title="Browser" aria-pressed="false" hidden>
             <svg aria-hidden="true"><use href="#browserIcon" /></svg>
           </button>
+          <button id="paintTask" type="button" aria-label="Paint" title="Paint" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#paintIcon" /></svg></button>
         </div>
         <time id="clock"></time>
       </footer>
