@@ -1,0 +1,103 @@
+#welcome {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(24px, 5vw, 46px);
+  border: 1px solid #ffffff42;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #173a70, #0b1d3b 70%);
+  color: #fff;
+  box-shadow: 0 26px 90px #020b2080;
+}
+
+#welcome::backdrop {
+  background: #071c3c8c;
+  backdrop-filter: blur(14px);
+}
+
+.welcome-signature,
+.welcome-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.welcome-signature {
+  font-weight: 600;
+}
+
+#welcome h1 {
+  font-size: clamp(29px, 6vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 26px 0 16px;
+}
+
+#welcome p {
+  margin: 0 0 12px;
+  color: #dce8fa;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+#enterDesktop {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin: 14px 0 24px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  color: #10274b;
+  background: #f5f9ff;
+  font-weight: 600;
+}
+
+#enterDesktop:hover {
+  background: #dcecff;
+}
+
+.welcome-contact {
+  border-top: 1px solid #ffffff30;
+  padding-top: 16px;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  color: #dce8fa;
+}
+
+#welcomeContact {
+  color: #a9d8ff;
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+#welcome button:focus-visible {
+  outline-color: #89caff;
+}
+
+@media (max-height: 480px) {
+  #welcome {
+    padding: 18px 24px;
+  }
+
+  #welcome h1 {
+    margin: 12px 0;
+    font-size: 26px;
+  }
+
+  #welcome p {
+    font-size: 14px;
+  }
+
+  #enterDesktop {
+    margin: 4px 0 10px;
+  }
+
+  .welcome-contact {
+    padding-top: 6px;
+  }
+}
