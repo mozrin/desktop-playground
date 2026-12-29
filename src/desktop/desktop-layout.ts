@@ -2,6 +2,19 @@
 
 const compactDesktop = matchMedia("(max-width:680px), (max-height:560px)");
 const desktopShortcuts = [...desk.querySelectorAll<HTMLElement>(".shortcut")];
+function arrangeShortcuts() {
+  const compact = compactDesktop.matches;
+  const columns = desk.clientWidth >= 500 ? 5 : desk.clientHeight < 380 ? 4 : 3;
+  desk.style.setProperty("--columns", String(columns));
+  desk.style.setProperty("--rows", String(Math.ceil(desktopShortcuts.length / columns)));
+  desktopShortcuts.forEach((icon, index) => {
+    const column = compact ? index % columns : Math.floor(index / 5);
+    const row = compact ? Math.floor(index / columns) : index % 5;
+    icon.style.setProperty("--col", String(column));
+    icon.style.setProperty("--row", String(row));
+  });
+}
+arrangeShortcuts();
 let lastDesktopWidth = desk.clientWidth;
 let wasCompact = compactDesktop.matches;
 if (compactDesktop.matches) {
@@ -11,6 +24,7 @@ if (compactDesktop.matches) {
 }
 addEventListener("resize", () => {
   closeIconMenu();
+  arrangeShortcuts();
   const area = workArea();
   const isOutside = (b: Box) =>
     b.x < 0 || b.y < 0 || b.x + b.width > area.width + 1 || b.y + b.height > area.height + 1;

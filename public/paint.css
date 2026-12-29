@@ -1,0 +1,93 @@
+.shortcut-paint .app-icon,
+.paint-window .titleicon {
+  background: #af3d75;
+}
+
+.paint-window.window {
+  grid-template-rows: 44px auto minmax(0, 1fr);
+  width: min(850px, 100%);
+  height: min(640px, calc(100% - var(--task)));
+}
+
+.paint-toolbar,
+.paint-tools,
+.paint-actions,
+#paintColors {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.paint-toolbar {
+  padding: 8px;
+  gap: 8px 14px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+}
+
+.paint-toolbar button {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 5px 9px;
+}
+
+.paint-tools [aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+
+#paintColors button {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  border-radius: 50%;
+  border: 1px solid #0003;
+}
+
+#paintColors button[aria-pressed="true"] {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  transform: scale(0.85);
+}
+
+.paint-paper {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;
+  padding: 10px;
+  background: var(--hover);
+  container-type: size;
+}
+
+#paintCanvas {
+  width: min(100cqw, 160cqh);
+  height: auto;
+  background: white;
+  box-shadow: 0 2px 8px #112a4e2b;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+@container (max-width: 460px) {
+  .paint-toolbar {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .paint-toolbar button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+
+  #paintColors button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .paint-paper {
+    padding: 6px;
+  }
+}

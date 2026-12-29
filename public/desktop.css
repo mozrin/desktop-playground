@@ -125,8 +125,10 @@ svg {
 }
 .shortcut {
   position: absolute;
-  left: 20px;
-  top: 23px;
+  left: calc(16px + var(--col) * 92px);
+  top: calc(23px + var(--row) * 87px);
+  width: 88px;
+  white-space: nowrap;
   background: transparent;
   border-color: transparent;
   color: white;
@@ -135,6 +137,51 @@ svg {
   gap: 5px;
   font-size: 13px;
   padding: 7px;
+}
+.shortcut:nth-of-type(n + 11) {
+  left: auto;
+  right: 16px;
+  top: calc(78px + var(--row) * 81px);
+}
+@media (max-width: 680px), (max-height: 560px) {
+  #desktop {
+    --icon-x: min(104px, calc((100vw - 12px) / var(--columns)));
+    --icon-y: clamp(54px, calc((100dvh - var(--task) - 12px) / var(--rows)), 76px);
+  }
+  #desktop > .shortcut {
+    left: calc(6px + var(--col) * var(--icon-x));
+    right: auto;
+    top: calc(6px + var(--row) * var(--icon-y));
+    width: min(73px, var(--icon-x));
+    min-width: 0;
+    padding: 3px 1px;
+    gap: 2px;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  #desktop > .shortcut .app-icon {
+    width: 34px;
+    height: 33px;
+  }
+}
+@media (max-height: 340px) {
+  #desktop > .shortcut .app-icon {
+    width: 28px;
+    height: 27px;
+  }
+  #desktop > .shortcut {
+    padding-block: 1px;
+  }
+  #desktop {
+    --icon-y: clamp(43px, calc((100dvh - var(--task) - 12px) / var(--rows)), 62px);
+  }
+}
+@media (max-height: 260px) {
+  #desktop > .shortcut .app-icon {
+    width: 24px;
+    height: 23px;
+  }
 }
 .shortcut:hover {
   background: #ccddff2c;
@@ -468,7 +515,10 @@ td button {
   white-space: pre-line;
   line-height: 1.35;
 }
-@media (max-width: 680px) {
+@media (max-width: 740px) {
+  .taskbar time {
+    display: none;
+  }
   .taskbar {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -903,10 +953,6 @@ dialog::backdrop {
   margin-top: 13px;
   line-height: 1.55;
 }
-.shortcut-about {
-  top: 110px;
-  min-width: 85px;
-}
 .window {
   z-index: var(--window-layer, 1);
 }
@@ -946,10 +992,6 @@ dialog::backdrop {
     right: 9px;
     width: min(455px, calc(100% - 18px));
   }
-}
-.shortcut-testing {
-  top: 197px;
-  min-width: 85px;
 }
 .testing-window.window {
   left: clamp(8px, 29vw, 420px);
@@ -1110,10 +1152,6 @@ dialog::backdrop {
 .hard-borders:focus-within [role="tooltip"] {
   display: block;
 }
-.shortcut-calc {
-  top: 284px;
-  min-width: 85px;
-}
 .calc-window.window {
   left: clamp(8px, 57vw, 825px);
   top: clamp(8px, 17vh, 160px);
@@ -1262,10 +1300,6 @@ dialog::backdrop {
 .calc-history li {
   padding-block: 3px;
   border-top: 1px solid var(--line);
-}
-.shortcut-sol {
-  top: 371px;
-  min-width: 85px;
 }
 .sol-window.window {
   left: clamp(8px, 17vw, 270px);
