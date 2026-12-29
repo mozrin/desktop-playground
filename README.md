@@ -8,6 +8,6 @@ The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki)
 
 Copy `.env.example` to `.env` and supply the dedicated Cloudflare Tunnel token. Configure the approved hostname to route to `http://desktop-playground_website:3000`. Run `docker compose up -d --build` and check `docker compose ps`. The Node website serves `/healthz` on the internal network.
 
-The [container guide](.docker/README.md) covers the services. The build compiles strict TypeScript from `src/browser` and `src/server` and copies the static files from `public`.
+The [container guide](.docker/README.md) covers the services. The desktop and its apps live in `src/desktop`. The build compiles them and the Node server in `src/server`, then copies the static files from `public` into `dist/desktop`.
 
 by-dolly
