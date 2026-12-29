@@ -30,7 +30,7 @@
     <script src="notepad.js" defer></script>
     <script src="sandbox-apps.js" defer></script>
     <script src="contact.js" defer></script>
-    <script src="browser.js" defer></script>
+    <script src="browser.js?v=0.2.1" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -631,6 +631,14 @@
           <span id="browserStatus" role="status"></span>
           <a id="browserFallback" target="_blank" rel="noopener noreferrer" hidden>Open in new tab ↗</a>
         </div>
+        <template id="browserBlocked">
+          <div class="browser-home browser-blocked" hidden>
+            <svg aria-hidden="true"><use href="#browserIcon" /></svg>
+            <h2>Google blocks this view</h2>
+            <p>Desktop Playground simulates a browser inside a web page. Some sites, including Google, only allow their pages to appear inside their own site.</p>
+            <a target="_blank" rel="noopener noreferrer">Open Google in a new tab ↗</a>
+          </div>
+        </template>
         <template id="browserHome">
           <div class="browser-home">
             <svg aria-hidden="true"><use href="#browserIcon" /></svg>

@@ -172,6 +172,29 @@
   justify-content: center;
 }
 
+.browser-blocked p {
+  max-width: 42ch;
+  line-height: 1.6;
+}
+
+.browser-blocked a {
+  background: var(--accent);
+  color: white;
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.browser-blocked a:hover {
+  filter: brightness(0.9);
+}
+
+.browser-blocked a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
 .browser-footer {
   display: flex;
   align-items: center;
