@@ -507,16 +507,19 @@ td button {
   border-radius: 4px;
   background: #1c67cd;
 }
-.taskbar time {
+#clockLauncher {
   justify-self: end;
-  padding-right: 15px;
+  margin-right: 8px;
+  background: transparent;
+  border: 0;
+  padding: 5px 7px;
   font-size: 12px;
   text-align: right;
   white-space: pre-line;
   line-height: 1.35;
 }
-@media (max-width: 740px) {
-  .taskbar time {
+@media (max-width: 800px) {
+  #clockLauncher {
     display: none;
   }
   .taskbar {
@@ -687,9 +690,6 @@ dialog::backdrop {
   }
   td:first-child {
     max-width: 115px;
-  }
-  .taskbar time {
-    right: 8px;
   }
   .statusbar {
     font-size: 11px;
@@ -1510,9 +1510,6 @@ dialog::backdrop {
   }
   .dock button {
     padding-inline: 6px;
-  }
-  .taskbar time {
-    font-size: 10px;
   }
 }
 
