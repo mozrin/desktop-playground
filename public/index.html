@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="browser.css?v=0.5.0" />
     <link rel="stylesheet" href="paint.css?v=0.5.0" />
     <link rel="stylesheet" href="welcome.css?v=0.6.0" />
+    <link rel="stylesheet" href="freecell.css?v=0.7.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -20,7 +21,7 @@
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js?v=0.5.0" defer></script>
+    <script src="window-manager.js?v=0.7.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
@@ -35,6 +36,7 @@
     <script src="browser.js?v=0.3.0" defer></script>
     <script src="paint.js?v=0.5.0" defer></script>
     <script src="welcome.js?v=0.6.0" defer></script>
+    <script src="freecell.js?v=0.7.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -111,6 +113,7 @@
           <path d="m4 7 8 6 8-6" />
         </symbol>
         <symbol id="paintIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c5 0 4-12-6-12Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></symbol>
+        <symbol id="freecellIcon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 6c-2 3-5 4-5 7 0 3 4 3 5 1 1 2 5 2 5-1 0-3-3-4-5-7ZM12 14v4M10 18h4"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -164,6 +167,9 @@
       </button>
       <button class="shortcut shortcut-paint" id="paintShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#paintIcon" /></svg></span><span>Paint</span>
+      </button>
+      <button class="shortcut shortcut-freecell" id="freecellShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#freecellIcon" /></svg></span><span>FreeCell</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -668,6 +674,24 @@
           <canvas id="paintCanvas" width="800" height="500" aria-label="Drawing canvas"></canvas>
         </div>
       </section>
+      <section id="freecellWindow" class="window freecell-window" aria-labelledby="freecellCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="freecellTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#freecellIcon" /></svg></span><span id="freecellCaption">FreeCell</span>
+          <div class="caption-buttons">
+            <button id="closeFreecell" class="close" type="button" aria-label="Close FreeCell" title="Close">×</button>
+          </div>
+        </header>
+        <div class="freecell-toolbar">
+          <span id="freecellMoves"></span>
+          <button type="button" id="freecellUndo" disabled>Undo</button>
+          <button type="button" id="freecellNew">New game</button>
+        </div>
+        <div class="freecell-board" aria-label="FreeCell board">
+          <div id="freecellTop"></div>
+          <div id="freecellColumns"></div>
+        </div>
+        <div id="freecellMessage" role="status"></div>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -691,6 +715,7 @@
           <svg aria-hidden="true"><use href="#browserIcon" /></svg> Browser
         </button>
         <button id="startPaint" type="button"><svg aria-hidden="true"><use href="#paintIcon" /></svg> Paint</button>
+        <button id="startFreecell" type="button"><svg aria-hidden="true"><use href="#freecellIcon" /></svg> FreeCell</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}}</span>
@@ -760,6 +785,7 @@
             <svg aria-hidden="true"><use href="#browserIcon" /></svg>
           </button>
           <button id="paintTask" type="button" aria-label="Paint" title="Paint" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#paintIcon" /></svg></button>
+          <button id="freecellTask" type="button" aria-label="FreeCell" title="FreeCell" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#freecellIcon" /></svg></button>
         </div>
         <time id="clock"></time>
       </footer>

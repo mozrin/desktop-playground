@@ -13,7 +13,7 @@
     calcShortcut = $<HTMLButtonElement>("#calcShortcut");
   const sol = $("#solWindow"),
     solShortcut = $<HTMLButtonElement>("#solShortcut");
-  const utilityApps = ["notepad", "explorer", "contact", "browser", "paint"].map((id) => ({
+  const utilityApps = ["notepad", "explorer", "contact", "browser", "paint", "freecell"].map((id) => ({
     id,
     win: $("#" + id + "Window"),
     task: $("#" + id + "Task"),
