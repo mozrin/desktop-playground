@@ -13,7 +13,7 @@
     calcShortcut = $<HTMLButtonElement>("#calcShortcut");
   const sol = $("#solWindow"),
     solShortcut = $<HTMLButtonElement>("#solShortcut");
-  const utilityApps = ["notepad", "explorer", "contact"].map((id) => ({
+  const utilityApps = ["notepad", "explorer", "contact", "browser"].map((id) => ({
     id,
     win: $("#" + id + "Window"),
     task: $("#" + id + "Task"),
@@ -115,7 +115,7 @@
     e.preventDefault();
     previousFocus = document.activeElement as HTMLElement;
     contextShortcut = (e.target as Element).closest<HTMLElement>(
-      "#aboutShortcut,#testingShortcut,#calcShortcut,#solShortcut,#notepadShortcut,#explorerShortcut,#contactShortcut",
+      "#aboutShortcut,#testingShortcut,#calcShortcut,#solShortcut,#notepadShortcut,#explorerShortcut,#contactShortcut,#browserShortcut",
     );
     action.textContent =
       contextShortcut === shortcut

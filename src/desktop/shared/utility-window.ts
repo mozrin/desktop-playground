@@ -22,7 +22,7 @@ function makeUtilityWindow(
     win.style.right = "auto";
   }
   function fit() {
-    if (!win.hidden) {
+    if (!win.hidden && !win.classList.contains("maximized")) {
       const b = bounds(win);
       move(position?.x ?? b.x, position?.y ?? b.y);
     }
@@ -60,7 +60,7 @@ function makeUtilityWindow(
   bindDrag(
     $("#" + titleId),
     win,
-    (e) => !(e.target as Element).closest<HTMLElement>("button"),
+    (e) => !win.classList.contains("maximized") && !(e.target as Element).closest<HTMLElement>("button"),
     (box, dx, dy) => move(box.x + dx, box.y + dy),
   );
   icon.addEventListener("pointerdown", () => {
@@ -91,5 +91,5 @@ function makeUtilityWindow(
   task.onclick = toggle;
   document.addEventListener(id + "-request-open", show);
   document.addEventListener(id + "-request-close", close);
-  return { show };
+  return { show, fit };
 }
