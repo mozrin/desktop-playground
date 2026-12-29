@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="minesweeper.css?v=0.8.0" />
     <link rel="stylesheet" href="clock.css?v=0.9.0" />
     <link rel="stylesheet" href="wordpad.css?v=0.10.0" />
+    <link rel="stylesheet" href="recorder.css?v=0.11.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -24,7 +25,7 @@
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js?v=0.10.0" defer></script>
+    <script src="window-manager.js?v=0.11.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
@@ -43,6 +44,7 @@
     <script src="minesweeper.js?v=0.8.0" defer></script>
     <script src="clock.js?v=0.9.0" defer></script>
     <script src="wordpad.js?v=0.10.0" defer></script>
+    <script src="recorder.js?v=0.11.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -123,6 +125,7 @@
         <symbol id="minesweeperIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2M9 11l2-2"/></symbol>
         <symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
         <symbol id="wordpadIcon" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></symbol>
+        <symbol id="recorderIcon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -188,6 +191,9 @@
       </button>
       <button class="shortcut shortcut-wordpad" id="wordpadShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#wordpadIcon" /></svg></span><span>WordPad</span>
+      </button>
+      <button class="shortcut shortcut-recorder" id="recorderShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#recorderIcon" /></svg></span><span>Recorder</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -785,6 +791,29 @@
           <span id="wordpadStatus" role="status"></span>
         </div>
       </section>
+      <section id="recorderWindow" class="window recorder-window" aria-labelledby="recorderCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="recorderTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#recorderIcon" /></svg></span><span id="recorderCaption">Sound Recorder</span>
+          <div class="caption-buttons">
+            <button id="closeRecorder" class="close" type="button" aria-label="Close Sound Recorder" title="Close">×</button>
+          </div>
+        </header>
+        <div class="recorder-content">
+          <div class="recorder-display">
+            <svg aria-hidden="true"><use href="#recorderIcon" /></svg>
+            <output id="recordTime">00:00</output>
+          </div>
+          <div class="recorder-actions">
+            <button type="button" id="recordStart">Record</button>
+            <button type="button" id="recordStop" disabled>Stop</button>
+          </div>
+          <p id="recordStatus" role="status">Select Record to allow microphone access. Audio stays on this device.</p>
+          <div id="recordPlayback" hidden>
+            <audio id="recordAudio" controls preload="metadata"></audio>
+            <a id="recordDownload" download>Download recording</a>
+          </div>
+        </div>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -812,6 +841,7 @@
         <button id="startMinesweeper" type="button"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg> Minesweeper</button>
         <button id="startClock" type="button"><svg aria-hidden="true"><use href="#clockIcon" /></svg> Clock</button>
         <button id="startWordpad" type="button"><svg aria-hidden="true"><use href="#wordpadIcon" /></svg> WordPad</button>
+        <button id="startRecorder" type="button"><svg aria-hidden="true"><use href="#recorderIcon" /></svg> Sound Recorder</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}}</span>
@@ -885,6 +915,7 @@
           <button id="minesweeperTask" type="button" aria-label="Minesweeper" title="Minesweeper" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></button>
           <button id="clockTask" type="button" aria-label="Clock" title="Clock" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#clockIcon" /></svg></button>
           <button id="wordpadTask" type="button" aria-label="WordPad" title="WordPad" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#wordpadIcon" /></svg></button>
+          <button id="recorderTask" type="button" aria-label="Sound Recorder" title="Sound Recorder" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#recorderIcon" /></svg></button>
         </div>
         <button type="button" id="clockLauncher" title="Open Clock" aria-label="Open Clock">
           <time id="clock"></time>

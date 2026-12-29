@@ -1,0 +1,74 @@
+.shortcut-recorder .app-icon,
+.recorder-window .titleicon {
+  background: #ad324b;
+}
+
+.recorder-window.window {
+  width: min(445px, 100%);
+  height: min(410px, calc(100% - var(--task)));
+}
+
+.recorder-content {
+  overflow: auto;
+  padding: 18px;
+  text-align: center;
+}
+
+.recorder-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  background: var(--sub);
+  border-radius: 12px;
+}
+
+.recorder-display svg {
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+}
+
+#recordTime {
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.recording .recorder-display svg {
+  color: #dd3451;
+}
+
+.recorder-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+#recordStart {
+  background: #b32745;
+  color: white;
+}
+
+.recorder-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#recordStatus {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+#recordAudio {
+  display: block;
+  width: 100%;
+  margin: 0 auto 12px;
+}
+
+#recordDownload {
+  color: var(--ring);
+  text-underline-offset: 3px;
+}
