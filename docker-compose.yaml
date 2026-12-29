@@ -1,0 +1,34 @@
+name: desktop-playground
+
+services:
+  website:
+    container_name: desktop-playground_website
+    build:
+      context: .
+      dockerfile: .docker/website/website.Dockerfile
+    restart: unless-stopped
+    networks:
+      - appnet
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  tunnel:
+    container_name: desktop-playground_tunnel
+    build:
+      context: .
+      dockerfile: .docker/tunnel/tunnel.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      website:
+        condition: service_healthy
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set the Desktop Playground tunnel token in .env}
+    networks:
+      - appnet
+
+networks:
+  appnet:

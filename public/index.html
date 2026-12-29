@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="workbench.svg" type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Desktop Playground</title>
+    <link rel="stylesheet" href="desktop.css" />
+    <link rel="stylesheet" href="sandbox-apps.css" />
+    <link rel="stylesheet" href="app-layout.css" />
+    <link rel="stylesheet" href="contact.css" />
+    <script src="window-geometry.js" defer></script>
+    <script src="desktop.js" defer></script>
+    <script src="workbench.js" defer></script>
+    <script src="window-touch.js" defer></script>
+    <script src="sorts.js" defer></script>
+    <script src="about.js" defer></script>
+    <script src="testing.js" defer></script>
+    <script src="calculator.js" defer></script>
+    <script src="solitaire-game.js" defer></script>
+    <script src="solitaire.js" defer></script>
+    <script src="sandbox-drive.js" defer></script>
+    <script src="sandbox-explorer.js" defer></script>
+    <script src="sandbox-apps.js" defer></script>
+    <script src="contact.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <defs>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="cardsIcon" viewBox="0 0 24 24">
+          <rect x="7" y="3" width="13" height="18" rx="3" />
+          <path d="m11 12 2.5-3 2.5 3-2.5 3-2.5-3M7 6H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h1" />
+        </symbol>
+        <symbol id="historyIcon" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 1 2.6 6.4M3 12V6m0 6h6m3-5v6l4 2" />
+        </symbol>
+        <symbol id="calcIcon" viewBox="0 0 24 24">
+          <rect x="5" y="3" width="14" height="18" rx="3" />
+          <path d="M8 8h8m-8 4h1m3 0h1m3 0h.01M8 16h1m3 0h1m3 0h.01" />
+        </symbol>
+        <symbol id="flask" viewBox="0 0 24 24">
+          <path d="M9 3h6m-5 0v7l-5 8a1.5 1.5 0 0 0 1.3 2.3h11.4A1.5 1.5 0 0 0 19 18l-5-8V3M8 14h8" />
+        </symbol>
+        <symbol id="info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5m0-8h.01" />
+        </symbol>
+        <symbol id="panel" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M3 9h18M9 9v11" />
+        </symbol>
+        <symbol id="search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="5.5" />
+          <path d="m15 15 4 4" />
+        </symbol>
+        <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6m6 4v6" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14" /></symbol>
+        <symbol id="box" viewBox="0 0 24 24">
+          <rect x="4" y="5" width="16" height="15" rx="2" />
+          <path d="M4 10h16m-11 4h6" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+        <symbol id="noteIcon" viewBox="0 0 24 24">
+          <rect x="5" y="4" width="14" height="17" rx="2" />
+          <path d="M8 3v3m4-3v3m4-3v3M8 10h8m-8 4h8m-8 4h5" />
+        </symbol>
+        <symbol id="yellowFolder" viewBox="0 0 24 24">
+          <path
+            fill="#e7a626"
+            stroke="#a96b07"
+            stroke-width="1"
+            d="M2.5 6.5a1 1 0 0 1 1-1h6l2 2h9a1 1 0 0 1 1 1v11H2.5z"
+          />
+          <path
+            fill="#ffd665"
+            stroke="#ba841e"
+            stroke-width="1"
+            d="M2.5 10h19v8.5a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1z"
+          />
+        </symbol>
+        <symbol id="sandboxDisk" viewBox="0 0 24 24">
+          <path fill="#b9c7da" stroke="#667b97" stroke-width="1" d="M4.5 6h15L22 14v5H2v-5z" />
+          <path stroke="#667b97" d="M2 14h20" />
+          <path stroke="#278851" d="M17 16.5h2" />
+        </symbol>
+        <symbol id="folderIcon" viewBox="0 0 24 24">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 3h18" />
+        </symbol>
+        <symbol id="contactIcon" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m4 7 8 6 8-6" />
+        </symbol>
+      </defs>
+    </svg>
+    <main id="desktop" aria-label="Desktop Playground">
+      <div class="ribbon ribbon1"></div>
+      <div class="ribbon ribbon2"></div>
+      <div class="ribbon ribbon3"></div>
+      <div class="desklabel">DESKTOP PLAYGROUND<span>WINDOW & UI STUDIES</span></div>
+      <button class="shortcut" id="shortcut" aria-haspopup="true" aria-expanded="false">
+        <span class="app-icon"
+          ><svg><use href="#panel" /></svg></span
+        ><span>Workbench</span>
+      </button>
+      <button class="shortcut shortcut-about" id="aboutShortcut" type="button">
+        <span class="app-icon"
+          ><svg><use href="#info" /></svg></span
+        ><span>About</span>
+      </button>
+      <button class="shortcut shortcut-testing" id="testingShortcut" type="button">
+        <span class="app-icon"
+          ><svg><use href="#flask" /></svg></span
+        ><span>Testing</span>
+      </button>
+      <button class="shortcut shortcut-calc" id="calcShortcut" type="button">
+        <span class="app-icon"
+          ><svg><use href="#calcIcon" /></svg></span
+        ><span>Calculator</span>
+      </button>
+      <button class="shortcut shortcut-sol" id="solShortcut" type="button">
+        <span class="app-icon"
+          ><svg><use href="#cardsIcon" /></svg></span
+        ><span>Solitaire</span>
+      </button>
+      <button class="shortcut shortcut-note" id="notepadShortcut" type="button">
+        <span class="app-icon"
+          ><svg aria-hidden="true"><use href="#noteIcon" /></svg></span
+        ><span>Notepad</span>
+      </button>
+      <button class="shortcut shortcut-explorer" id="explorerShortcut" type="button">
+        <span class="app-icon"
+          ><svg aria-hidden="true"><use href="#folderIcon" /></svg></span
+        ><span>File Explorer</span>
+      </button>
+      <button class="shortcut shortcut-contact" id="contactShortcut" type="button">
+        <span class="app-icon"
+          ><svg aria-hidden="true"><use href="#contactIcon" /></svg></span
+        ><span>Contact</span>
+      </button>
+      <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
+        <header class="titlebar" id="titlebar">
+          <span class="titleicon"
+            ><svg><use href="#panel" /></svg></span
+          ><span id="caption">Workbench</span>
+          <div class="caption-buttons">
+            <button id="min" aria-label="Minimize" title="Minimize">─</button
+            ><button id="max" aria-label="Maximize" title="Maximize">□</button
+            ><button id="close" class="close" aria-label="Close" title="Close">×</button>
+          </div>
+        </header>
+        <div class="app">
+          <aside class="sidebar" id="sidebar" aria-label="Workspace views">
+            <div class="nav-label">WORKSPACE</div>
+            <button class="nav active" data-view="all" aria-pressed="true">
+              <svg><use href="#box" /></svg><span>All items</span></button
+            ><button class="nav" data-view="ready" aria-pressed="false">
+              <svg><use href="#check" /></svg><span>Ready</span>
+            </button>
+            <div id="savedSorts" class="saved-sorts" aria-label="Saved sorts" hidden></div>
+            <div class="side-bottom">
+              <button type="button" class="nav" id="addSort" aria-label="Add sort" title="Add sort">
+                <svg aria-hidden="true"><use href="#plus" /></svg><span>Add sort</span></button
+              ><button class="nav" id="appearance" aria-pressed="false">
+                <svg><use href="#sliders" /></svg><span>Appearance</span>
+              </button>
+            </div>
+          </aside>
+          <div class="content">
+            <div class="heading">
+              <div>
+                <div class="eyebrow" id="crumb">WORKSPACE / ALL ITEMS</div>
+                <h1 id="heading">All items</h1>
+                <p id="subtitle">A working list to try layouts, controls, and color.</p>
+              </div>
+              <button class="primary" id="add"><strong>＋</strong> New item</button>
+            </div>
+            <div class="toolbar">
+              <label class="search"
+                ><svg><use href="#search" /></svg
+                ><input
+                  id="searchBox"
+                  type="search"
+                  placeholder="Search items"
+                  aria-label="Search items" /></label
+              ><button id="density" title="Change row spacing" aria-pressed="false">Compact rows</button>
+            </div>
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th><span class="sr">Edit</span></th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <footer class="statusbar">
+              <span id="count" aria-live="polite"></span><span>Stored on this device</span>
+            </footer>
+          </div>
+          <section id="settings" class="settings" aria-labelledby="settingsTitle" hidden>
+            <header>
+              <h2 id="settingsTitle">Appearance</h2>
+              <button id="hideSettings" aria-label="Close appearance">×</button>
+            </header>
+            <label>Window title<input id="appName" maxlength="42" value="Workbench" /></label
+            ><label
+              >Theme<select id="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System</option>
+              </select></label
+            >
+            <fieldset>
+              <legend>Accent color</legend>
+              <div id="swatches"></div>
+            </fieldset>
+            <button id="resetLook">Reset appearance</button>
+          </section>
+        </div>
+        <span class="resize-handle" data-edge="n" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="e" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="s" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="w" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="nw" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="ne" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="sw" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="se" aria-hidden="true"></span>
+      </section>
+      <section
+        class="window about-window"
+        id="aboutWindow"
+        role="dialog"
+        aria-labelledby="aboutCaption"
+        tabindex="-1"
+        hidden
+      >
+        <header class="titlebar" id="aboutTitlebar">
+          <span class="titleicon" aria-hidden="true"
+            ><svg><use href="#panel" /></svg
+          ></span>
+          <span id="aboutCaption">About Windows Application Prototype</span>
+          <div class="caption-buttons">
+            <button type="button" class="close" id="closeAbout" aria-label="Close About" title="Close">
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="about-body">
+          <p class="eyebrow">DESKTOP PLAYGROUND</p>
+          <h2>Design a Windows app in your browser</h2>
+          <p>
+            This is a proof of concept: Windows-style controls can work in a browser. Workbench gives you a
+            place to try menus, layouts, and window behavior without building a native app first.
+          </p>
+          <p>
+            Use the playground to prototype what your Windows application should look like and how it should
+            behave. When the design is ready, give it to Codex as a reference for building the actual Windows
+            app.
+          </p>
+          <div class="form-actions"><button id="okayAbout" class="primary" type="button">OK</button></div>
+        </div>
+      </section>
+      <section
+        class="window testing-window"
+        id="testingWindow"
+        aria-labelledby="testingCaption"
+        tabindex="-1"
+        hidden
+      >
+        <header class="titlebar" id="testingTitlebar">
+          <span class="titleicon" aria-hidden="true"
+            ><svg><use href="#flask" /></svg
+          ></span>
+          <span id="testingCaption">Testing</span>
+          <div class="caption-buttons">
+            <button type="button" class="close" id="closeTesting" aria-label="Close Testing" title="Close">
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="testing-content" id="testingContent">
+          <header class="testing-header">
+            <div>
+              <h2>Modal testing</h2>
+              <p>Drag either card. It stays inside this board.</p>
+            </div>
+            <div class="hard-borders">
+              <button id="hardBorders" type="button" aria-pressed="false" aria-describedby="hardHelp">
+                Hard Borders
+              </button>
+              <span id="hardHelp" role="tooltip"
+                >On: cards can’t overlap. Off: cards can overlap. Both stay inside the board.</span
+              >
+            </div>
+          </header>
+          <div class="card-board" id="cardBoard" aria-label="Draggable test cards">
+            <article class="test-card system-card">
+              <h3>System Modal</h3>
+              <p>Blocks the whole playground until dismissed.</p>
+              <button class="primary" id="launchSystem" type="button">Open system modal</button>
+            </article>
+            <article class="test-card application-card">
+              <h3>Application Modal</h3>
+              <p>Blocks Testing only. Other windows stay usable.</p>
+              <button class="primary" id="launchApplication" type="button">Open application modal</button>
+            </article>
+          </div>
+        </div>
+        <div
+          class="application-modal"
+          id="applicationModal"
+          role="dialog"
+          aria-labelledby="applicationTitle"
+          hidden
+        >
+          <div class="modal-panel">
+            <h2 id="applicationTitle">Application Modal</h2>
+            <p>Testing is blocked until you close this. Try clicking Workbench, About, or the Start menu.</p>
+            <div class="form-actions">
+              <button class="primary" id="closeApplication" type="button">Close application modal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="window calc-window" id="calcWindow" aria-labelledby="calcCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="calcTitlebar">
+          <span class="titleicon" aria-hidden="true"
+            ><svg><use href="#calcIcon" /></svg
+          ></span>
+          <span id="calcCaption">Calculator</span>
+          <div class="caption-buttons">
+            <button class="close" id="closeCalc" type="button" aria-label="Close Calculator" title="Close">
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="calc-content">
+          <div class="calc-mode">
+            <span>Standard</span
+            ><button
+              type="button"
+              id="calcHistoryToggle"
+              aria-label="Calculation history"
+              aria-expanded="false"
+              title="Calculation history"
+            >
+              <svg aria-hidden="true"><use href="#historyIcon" /></svg>
+            </button>
+          </div>
+          <div class="calc-display">
+            <div id="calcExpression"></div>
+            <output id="calcResult" aria-label="Calculator display">0</output>
+          </div>
+          <div class="calc-memory" aria-label="Calculator memory">
+            <button type="button" data-calc-key="mc" aria-label="Clear memory" disabled>MC</button>
+            <button type="button" data-calc-key="mr" aria-label="Recall memory" disabled>MR</button>
+            <button type="button" data-calc-key="mplus" aria-label="Add to memory">M+</button>
+            <button type="button" data-calc-key="mminus" aria-label="Subtract from memory">M−</button>
+            <button type="button" data-calc-key="ms" aria-label="Store in memory">MS</button>
+          </div>
+          <div class="calc-keys" aria-label="Calculator keys">
+            <button type="button" data-calc-key="%" aria-label="Percent">%</button>
+            <button type="button" data-calc-key="ce" aria-label="Clear entry">CE</button>
+            <button type="button" data-calc-key="clear" aria-label="Clear all">C</button>
+            <button type="button" data-calc-key="back" aria-label="Backspace">⌫</button>
+            <button type="button" data-calc-key="reciprocal" aria-label="Reciprocal">¹⁄ₓ</button>
+            <button type="button" data-calc-key="square" aria-label="Square">x²</button>
+            <button type="button" data-calc-key="sqrt" aria-label="Square root">√x</button>
+            <button type="button" data-calc-key="/" aria-label="Divide">÷</button>
+            <button type="button" data-calc-key="7">7</button>
+            <button type="button" data-calc-key="8">8</button>
+            <button type="button" data-calc-key="9">9</button>
+            <button type="button" data-calc-key="*" aria-label="Multiply">×</button>
+            <button type="button" data-calc-key="4">4</button>
+            <button type="button" data-calc-key="5">5</button>
+            <button type="button" data-calc-key="6">6</button>
+            <button type="button" data-calc-key="-" aria-label="Subtract">−</button>
+            <button type="button" data-calc-key="1">1</button>
+            <button type="button" data-calc-key="2">2</button>
+            <button type="button" data-calc-key="3">3</button>
+            <button type="button" data-calc-key="+" aria-label="Add">+</button>
+            <button type="button" data-calc-key="sign" aria-label="Change sign">±</button>
+            <button type="button" data-calc-key="0">0</button>
+            <button type="button" data-calc-key="." aria-label="Decimal point">.</button>
+            <button type="button" data-calc-key="=" aria-label="Equals" class="primary">=</button>
+          </div>
+          <div id="calcHistory" class="calc-history" hidden>
+            <h3>History</h3>
+            <p id="calcHistoryEmpty">No calculations yet.</p>
+            <ul id="calcHistoryList"></ul>
+          </div>
+        </div>
+      </section>
+      <section class="window sol-window" id="solWindow" aria-labelledby="solCaption" tabindex="-1" hidden>
+        <span class="resize-handle" data-edge="n" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="e" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="s" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="w" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="nw" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="ne" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="sw" aria-hidden="true"></span>
+        <span class="resize-handle" data-edge="se" aria-hidden="true"></span>
+        <header class="titlebar" id="solTitlebar">
+          <span class="titleicon" aria-hidden="true"
+            ><svg><use href="#cardsIcon" /></svg
+          ></span>
+          <span id="solCaption">Solitaire</span>
+          <div class="caption-buttons">
+            <button id="maxSol" type="button" aria-label="Maximize Solitaire" title="Maximize">□</button
+            ><button class="close" id="closeSol" type="button" aria-label="Close Solitaire" title="Close">
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="sol-content">
+          <div class="sol-toolbar">
+            <div><strong>Klondike</strong> <span>Draw one</span></div>
+            <div class="sol-actions">
+              <button type="button" id="solUndo">Undo</button
+              ><button type="button" id="solNew">New game</button>
+            </div>
+          </div>
+          <div id="solBoard" class="sol-board">
+            <div id="solTop" class="sol-top"></div>
+            <div id="solTableau" class="sol-tableau"></div>
+          </div>
+          <footer class="sol-status">
+            <span id="solMessage" aria-live="polite">Drag a card, or select it and then its destination.</span
+            ><span id="solMoves"></span>
+          </footer>
+        </div>
+      </section>
+      <section
+        class="window sandbox-window note-window"
+        id="notepadWindow"
+        aria-labelledby="noteCaption"
+        tabindex="-1"
+        hidden
+      >
+        <header class="titlebar" id="noteTitlebar">
+          <span class="titleicon" aria-hidden="true"
+            ><svg><use href="#noteIcon" /></svg></span
+          ><span id="noteCaption">Untitled — Notepad</span>
+          <div class="caption-buttons">
+            <button id="closeNote" class="close" type="button" aria-label="Close Notepad" title="Close">
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="sandbox-toolbar" aria-label="File commands">
+          <button id="newNote" type="button">New</button
+          ><button id="openNoteBrowser" type="button">Open…</button
+          ><button id="saveNote" type="button" title="Save (Ctrl+S)">Save</button
+          ><button id="saveNoteAs" type="button">Save As…</button>
+        </div>
+        <textarea
+          id="noteText"
+          aria-label="Note text"
+          spellcheck="false"
+          maxlength="500000"
+          placeholder="Type your note here…"
+        ></textarea>
+        <div class="sandbox-status" id="noteStatus" role="status">Unsaved · Sandbox (S:)</div>
+      </section>
+      <section
+        class="window sandbox-window explorer-window"
+        id="explorerWindow"
+        aria-labelledby="explorerCaption"
+        tabindex="-1"
+        hidden
+      >
+        <header class="titlebar" id="explorerTitlebar">
+          <span class="titleicon" aria-hidden="true"
+            ><svg><use href="#folderIcon" /></svg></span
+          ><span id="explorerCaption">File Explorer</span>
+          <div class="caption-buttons">
+            <button
+              id="closeExplorer"
+              class="close"
+              type="button"
+              aria-label="Close File Explorer"
+              title="Close"
+            >
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="explorer-chrome">
+          <nav class="explorer-navigation" aria-label="Folder navigation">
+            <button id="explorerUp" type="button" title="Up one folder" aria-label="Up one folder">↑</button>
+            <div id="explorerPath" class="sandbox-path" aria-label="Current location"></div>
+          </nav>
+          <div class="sandbox-toolbar" aria-label="Explorer commands">
+            <button id="explorerFolderNew" type="button">
+              <svg aria-hidden="true"><use href="#yellowFolder" /></svg> New folder</button
+            ><button id="explorerNew" type="button">
+              <svg aria-hidden="true"><use href="#noteIcon" /></svg> New note
+            </button>
+          </div>
+        </div>
+        <div class="explorer-main">
+          <nav id="explorerTree" aria-label="Sandbox folder tree"></nav>
+          <div class="sandbox-files" id="sandboxFiles" aria-label="Folder contents"></div>
+        </div>
+        <div class="sandbox-status" id="explorerStatus" role="status"></div>
+      </section>
+      <div class="sr" id="gestureStatus" aria-live="polite"></div>
+      <div id="aboutMenu" class="icon-menu" role="menu" aria-label="Playground actions" hidden>
+        <button id="openAbout" type="button" role="menuitem">About…</button>
+      </div>
+      <div id="sortMenu" class="icon-menu" role="menu" aria-label="Workspace actions" hidden>
+        <button id="createSort" role="menuitem" type="button">Create sort…</button>
+        <button id="renameSort" role="menuitem" type="button" hidden>Rename sort…</button>
+        <button id="deleteSort" role="menuitem" type="button" hidden>Delete sort…</button>
+      </div>
+      <div id="iconMenu" class="icon-menu" role="menu" aria-label="Workbench actions" hidden>
+        <button role="menuitem" type="button" data-icon-action="toggle">Open Workbench</button>
+        <button role="menuitem" type="button" data-icon-action="appearance">Appearance</button>
+        <button role="menuitem" type="button" data-icon-action="reset">Reset icon position</button>
+      </div>
+      <section
+        class="window guest-window"
+        id="contactWindow"
+        aria-labelledby="contactCaption"
+        tabindex="-1"
+        hidden
+      >
+        <header class="titlebar" id="contactTitlebar">
+          <span class="titleicon"
+            ><svg aria-hidden="true"><use href="#contactIcon" /></svg></span
+          ><span id="contactCaption">Contact</span>
+          <div class="caption-buttons">
+            <button type="button" class="close" id="closeContact" aria-label="Close Contact">×</button>
+          </div>
+        </header>
+        <div class="guest-content">
+          <div class="contact-profile">
+            <img
+              class="contact-avatar"
+              src="https://avatars.githubusercontent.com/u/6646725?s=64&amp;v=4"
+              width="64"
+              height="64"
+              alt="Mozrin’s GitHub avatar"
+              referrerpolicy="no-referrer"
+            />
+            <div>
+              <p class="eyebrow">THE DESKTOP PLAYGROUND</p>
+              <h2>Contact Mozrin</h2>
+              <p class="contact-handle">James Hunter · @mozrin</p>
+            </div>
+          </div>
+          <label class="contact-reason" for="contactReason"
+            >What brings you here?
+            <select id="contactReason">
+              <option value="Bug report">Bug report</option>
+              <option value="Let’s be friends">Let’s be friends</option>
+              <option value="I want to hire you">I want to hire you</option>
+            </select>
+          </label>
+          <div class="guest-actions">
+            <a
+              class="guest-primary"
+              id="contactEmail"
+              href="mailto:mozrin@gmail.com?subject=Windows%20Playground%3A%20Bug%20report"
+              >Email Mozrin</a
+            ><button id="contactCopy" type="button">Copy address</button>
+          </div>
+          <nav class="contact-links" aria-label="GitHub profiles">
+            <a href="https://github.com/mozrin" target="_blank" rel="noopener noreferrer">GitHub: Mozrin</a>
+            <a href="https://github.com/moztopia" target="_blank" rel="noopener noreferrer"
+              >GitHub: Moztopia</a
+            >
+          </nav>
+          <p class="guest-hint">
+            Email Mozrin opens a draft in your mail app. You decide whether to send it.
+          </p>
+          <p id="contactStatus" role="status"></p>
+        </div>
+      </section>
+      <div id="startMenu" class="start-menu" hidden>
+        <span>PINNED</span
+        ><button id="startApp">
+          <svg><use href="#panel" /></svg> Workbench</button
+        ><button id="startAbout">
+          <svg><use href="#info" /></svg> About</button
+        ><button id="startTesting">
+          <svg><use href="#flask" /></svg> Testing</button
+        ><button id="startCalc">
+          <svg><use href="#calcIcon" /></svg> Calculator</button
+        ><button id="startSol">
+          <svg><use href="#cardsIcon" /></svg> Solitaire</button
+        ><button id="startNotepad" type="button">
+          <svg aria-hidden="true"><use href="#noteIcon" /></svg> Notepad</button
+        ><button id="startExplorer" type="button">
+          <svg aria-hidden="true"><use href="#folderIcon" /></svg> File Explorer</button
+        ><button id="startContact" type="button">
+          <svg aria-hidden="true"><use href="#contactIcon" /></svg> Contact
+        </button>
+      </div>
+      <footer class="taskbar">
+        <div class="dock">
+          <button id="start" aria-label="Start" title="Start" aria-expanded="false">
+            <svg><use href="#grid" /></svg></button
+          ><button id="task" class="running" aria-label="Workbench" title="Workbench" aria-pressed="true">
+            <svg><use href="#panel" /></svg></button
+          ><button id="aboutTask" type="button" aria-label="About" title="About" aria-pressed="false" hidden>
+            <svg><use href="#info" /></svg></button
+          ><button
+            id="testingTask"
+            type="button"
+            aria-label="Testing"
+            title="Testing"
+            aria-pressed="false"
+            hidden
+          >
+            <svg><use href="#flask" /></svg></button
+          ><button
+            id="calcTask"
+            type="button"
+            aria-label="Calculator"
+            title="Calculator"
+            aria-pressed="false"
+            hidden
+          >
+            <svg><use href="#calcIcon" /></svg></button
+          ><button
+            id="solTask"
+            type="button"
+            aria-label="Solitaire"
+            title="Solitaire"
+            aria-pressed="false"
+            hidden
+          >
+            <svg><use href="#cardsIcon" /></svg></button
+          ><button
+            id="notepadTask"
+            type="button"
+            aria-label="Notepad"
+            title="Notepad"
+            aria-pressed="false"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#noteIcon" /></svg></button
+          ><button
+            id="explorerTask"
+            type="button"
+            aria-label="File Explorer"
+            title="File Explorer"
+            aria-pressed="false"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#folderIcon" /></svg></button
+          ><button
+            id="contactTask"
+            type="button"
+            aria-label="Contact"
+            title="Contact"
+            aria-pressed="false"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#contactIcon" /></svg>
+          </button>
+        </div>
+        <time id="clock"></time>
+      </footer>
+    </main>
+    <dialog id="editor" aria-labelledby="dialogTitle">
+      <form id="itemForm">
+        <h2 id="dialogTitle">New item</h2>
+        <label>Name<input name="name" maxlength="64" required /></label
+        ><label
+          >Type<select name="type">
+            <option>Screen</option>
+            <option>Component</option>
+            <option>Flow</option>
+          </select></label
+        ><label
+          >Status<select name="status">
+            <option>Draft</option>
+            <option>In review</option>
+            <option>Ready</option>
+          </select></label
+        >
+        <div class="form-actions item-actions">
+          <button class="danger" type="button" id="deleteItem" hidden>Delete</button
+          ><button type="button" id="cancelEdit">Cancel</button><button class="primary">Save item</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="deleteItemDialog" aria-labelledby="deleteItemTitle" aria-describedby="deleteItemHelp">
+      <form method="dialog">
+        <h2 id="deleteItemTitle">Delete item?</h2>
+        <p id="deleteItemHelp"></p>
+        <div class="form-actions">
+          <button value="cancel" autofocus>Cancel</button
+          ><button class="danger" value="delete">Delete item</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="sortDialog" aria-labelledby="sortTitle">
+      <form id="sortForm">
+        <h2 id="sortTitle">Create sort</h2>
+        <p id="sortBase"></p>
+        <label>Sort name<input id="sortName" name="label" maxlength="42" required /></label>
+        <div id="sortOptions">
+          <label
+            >Sort by<select name="field">
+              <option value="0">Item name</option>
+              <option value="1">Type</option>
+              <option value="2">Status</option>
+            </select></label
+          >
+          <label
+            >Direction<select name="direction">
+              <option value="1">Ascending</option>
+              <option value="-1">Descending</option>
+            </select></label
+          >
+        </div>
+        <div class="form-actions">
+          <button type="button" id="cancelSort">Cancel</button
+          ><button class="primary" id="saveSort">Save sort</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="deleteSortDialog" aria-labelledby="deleteSortTitle" aria-describedby="deleteSortHelp">
+      <form id="deleteSortForm">
+        <h2 id="deleteSortTitle">Delete saved sort?</h2>
+        <p id="deleteSortHelp"></p>
+        <div class="form-actions">
+          <button type="button" id="cancelDeleteSort" autofocus>Cancel</button
+          ><button class="danger">Delete sort</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="systemModal" aria-labelledby="systemTitle">
+      <h2 id="systemTitle">System Modal</h2>
+      <p>
+        The entire playground is blocked until you close this. This simulates a system-wide modal inside the
+        browser; it does not affect Windows or other tabs.
+      </p>
+      <form method="dialog" class="form-actions">
+        <button class="primary" autofocus>Close system modal</button>
+      </form>
+    </dialog>
+    <dialog id="explorerFolderDialog" aria-labelledby="explorerFolderTitle">
+      <form id="explorerFolderForm">
+        <h2 id="explorerFolderTitle">New folder</h2>
+        <p id="explorerFolderLocation"></p>
+        <label>Folder name<input id="explorerFolderName" maxlength="80" required autocomplete="off" /></label>
+        <p id="explorerFolderError" role="status"></p>
+        <div class="form-actions">
+          <button type="button" id="explorerFolderCancel">Cancel</button
+          ><button type="submit" class="primary">Create folder</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="explorerMenu" class="icon-menu" role="menu" aria-label="File Explorer actions" hidden></div>
+    <dialog id="noteSaveDialog" aria-labelledby="noteSaveHeading">
+      <form id="noteSaveForm">
+        <h2 id="noteSaveHeading">Save to Sandbox (S:)</h2>
+        <label>Folder<select id="noteFolder"></select></label
+        ><label
+          >File name<input
+            id="noteFilename"
+            maxlength="80"
+            required
+            autocomplete="off"
+            placeholder="Note.txt"
+        /></label>
+        <p id="noteSaveMessage" role="status"></p>
+        <div class="form-actions">
+          <button id="cancelNoteSave" type="button">Cancel</button
+          ><button id="confirmNoteSave" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="noteDiscardDialog" aria-labelledby="noteDiscardHeading">
+      <form method="dialog">
+        <h2 id="noteDiscardHeading">Discard unsaved changes?</h2>
+        <p>Keep editing if you want to save your changes first.</p>
+        <div class="form-actions">
+          <button value="keep" autofocus>Keep editing</button
+          ><button class="danger" value="discard">Discard changes</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
