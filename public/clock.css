@@ -1,0 +1,94 @@
+.shortcut-clock .app-icon,
+.clock-window .titleicon {
+  background: #4859a5;
+}
+
+#clockLauncher:hover {
+  background: #ffffff80;
+}
+
+.clock-window.window {
+  width: min(540px, 100%);
+  height: min(465px, calc(100% - var(--task)));
+}
+
+.clock-content {
+  overflow: auto;
+  padding: 16px;
+  text-align: center;
+}
+
+.clock-now {
+  padding: 12px 0 18px;
+}
+
+#clockNow {
+  display: block;
+  font-size: clamp(28px, 8cqw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+#clockDate {
+  color: var(--muted);
+}
+
+.clock-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 12px;
+}
+
+.clock-modes section {
+  background: var(--sub);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 8px;
+}
+
+.clock-modes h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.clock-modes output {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  margin: 10px 0;
+}
+
+.clock-fields,
+.clock-actions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.clock-fields label {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.clock-fields input {
+  width: 72px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.clock-actions button {
+  padding: 6px 10px;
+}
+
+#timerMessage {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+#clockTask.timer-finished {
+  background: #ffdb87;
+}

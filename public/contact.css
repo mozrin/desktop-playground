@@ -80,9 +80,6 @@
     padding-inline: clamp(3px, 1.25vw, 8px);
     min-width: 0;
   }
-  #desktop .taskbar time {
-    display: none;
-  }
 }
 .contact-profile {
   display: flex;

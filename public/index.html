@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark light" />
     <title>Desktop Playground</title>
-    <link rel="stylesheet" href="desktop.css?v=0.5.0" />
+    <link rel="stylesheet" href="desktop.css?v=0.9.0" />
     <link rel="stylesheet" href="sandbox-apps.css?v=0.5.0" />
     <link rel="stylesheet" href="app-layout.css" />
     <link rel="stylesheet" href="contact.css?v=0.5.0" />
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="welcome.css?v=0.6.0" />
     <link rel="stylesheet" href="freecell.css?v=0.7.0" />
     <link rel="stylesheet" href="minesweeper.css?v=0.8.0" />
+    <link rel="stylesheet" href="clock.css?v=0.9.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -22,7 +23,7 @@
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js?v=0.8.0" defer></script>
+    <script src="window-manager.js?v=0.9.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
@@ -39,6 +40,7 @@
     <script src="welcome.js?v=0.6.0" defer></script>
     <script src="freecell.js?v=0.7.0" defer></script>
     <script src="minesweeper.js?v=0.8.0" defer></script>
+    <script src="clock.js?v=0.9.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -117,6 +119,7 @@
         <symbol id="paintIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c5 0 4-12-6-12Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></symbol>
         <symbol id="freecellIcon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 6c-2 3-5 4-5 7 0 3 4 3 5 1 1 2 5 2 5-1 0-3-3-4-5-7ZM12 14v4M10 18h4"/></symbol>
         <symbol id="minesweeperIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2M9 11l2-2"/></symbol>
+        <symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -176,6 +179,9 @@
       </button>
       <button class="shortcut shortcut-minesweeper" id="minesweeperShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></span><span>Minesweeper</span>
+      </button>
+      <button class="shortcut shortcut-clock" id="clockShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#clockIcon" /></svg></span><span>Clock</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -715,6 +721,43 @@
         </div>
         <div id="mineMessage" role="status"></div>
       </section>
+      <section id="clockWindow" class="window clock-window" aria-labelledby="clockCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="clockTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#clockIcon" /></svg></span><span id="clockCaption">Clock</span>
+          <div class="caption-buttons">
+            <button id="closeClock" class="close" type="button" aria-label="Close Clock" title="Close">×</button>
+          </div>
+        </header>
+        <div class="clock-content">
+          <div class="clock-now">
+            <time id="clockNow"></time>
+            <span id="clockDate"></span>
+          </div>
+          <div class="clock-modes">
+            <section>
+              <h2>Stopwatch</h2>
+              <output id="stopwatchValue">00:00.00</output>
+              <div class="clock-actions">
+                <button type="button" id="stopwatchStart">Start</button>
+                <button type="button" id="stopwatchReset">Reset</button>
+              </div>
+            </section>
+            <section>
+              <h2>Countdown</h2>
+              <div class="clock-fields">
+                <label>Minutes<input type="number" id="timerMinutes" min="0" max="999" value="5" /></label>
+                <label>Seconds<input type="number" id="timerSeconds" min="0" max="59" value="0" /></label>
+              </div>
+              <output id="timerValue">05:00</output>
+              <div class="clock-actions">
+                <button type="button" id="timerStart">Start</button>
+                <button type="button" id="timerReset">Reset</button>
+              </div>
+              <p id="timerMessage" role="status"></p>
+            </section>
+          </div>
+        </div>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -740,6 +783,7 @@
         <button id="startPaint" type="button"><svg aria-hidden="true"><use href="#paintIcon" /></svg> Paint</button>
         <button id="startFreecell" type="button"><svg aria-hidden="true"><use href="#freecellIcon" /></svg> FreeCell</button>
         <button id="startMinesweeper" type="button"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg> Minesweeper</button>
+        <button id="startClock" type="button"><svg aria-hidden="true"><use href="#clockIcon" /></svg> Clock</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}}</span>
@@ -811,8 +855,11 @@
           <button id="paintTask" type="button" aria-label="Paint" title="Paint" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#paintIcon" /></svg></button>
           <button id="freecellTask" type="button" aria-label="FreeCell" title="FreeCell" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#freecellIcon" /></svg></button>
           <button id="minesweeperTask" type="button" aria-label="Minesweeper" title="Minesweeper" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></button>
+          <button id="clockTask" type="button" aria-label="Clock" title="Clock" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#clockIcon" /></svg></button>
         </div>
-        <time id="clock"></time>
+        <button type="button" id="clockLauncher" title="Open Clock" aria-label="Open Clock">
+          <time id="clock"></time>
+        </button>
       </footer>
     </main>
     <dialog id="welcome" aria-labelledby="welcomeTitle">
