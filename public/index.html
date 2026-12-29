@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="contact.css?v=0.5.0" />
     <link rel="stylesheet" href="browser.css?v=0.5.0" />
     <link rel="stylesheet" href="paint.css?v=0.5.0" />
+    <link rel="stylesheet" href="welcome.css?v=0.6.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -30,9 +31,10 @@
     <script src="file-explorer.js" defer></script>
     <script src="notepad.js" defer></script>
     <script src="sandbox-apps.js" defer></script>
-    <script src="contact.js" defer></script>
+    <script src="contact.js?v=0.6.0" defer></script>
     <script src="browser.js?v=0.3.0" defer></script>
     <script src="paint.js?v=0.5.0" defer></script>
+    <script src="welcome.js?v=0.6.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -762,6 +764,20 @@
         <time id="clock"></time>
       </footer>
     </main>
+    <dialog id="welcome" aria-labelledby="welcomeTitle">
+      <div class="welcome-signature">
+        <img src="workbench.svg" width="38" height="38" alt="" />
+        <span>James Hunter</span>
+      </div>
+      <h1 id="welcomeTitle">Desktop Playground</h1>
+      <p>I built this desktop with my personal AI Harness to showcase my engineering skills and explore what’s possible in a browser.</p>
+      <p>It’s a hands-on demo. Try the apps, move the windows and see how they work together.</p>
+      <button type="button" id="enterDesktop" autofocus>Explore the desktop <span aria-hidden="true">→</span></button>
+      <div class="welcome-contact">
+        <span>Interested in hiring me?</span>
+        <button type="button" id="welcomeContact">Open Contact</button>
+      </div>
+    </dialog>
     <dialog id="editor" aria-labelledby="dialogTitle">
       <form id="itemForm">
         <h2 id="dialogTitle">New item</h2>
