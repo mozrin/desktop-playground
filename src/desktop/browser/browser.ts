@@ -5,6 +5,8 @@
     button: HTMLButtonElement;
     close: HTMLButtonElement;
     panel: HTMLElement;
+    home: HTMLElement;
+    blocked: HTMLElement;
     frame: HTMLIFrameElement;
     history: URL[];
     position: number;
@@ -15,6 +17,7 @@
   const strip = $("#browserTabs");
   const pages = $("#browserPages");
   const home = $<HTMLTemplateElement>("#browserHome");
+  const blocked = $<HTMLTemplateElement>("#browserBlocked");
   const address = $<HTMLInputElement>("#browserAddress");
   const back = $<HTMLButtonElement>("#browserBack");
   const forward = $<HTMLButtonElement>("#browserForward");
@@ -37,11 +40,11 @@
     if (url) {
       external.href = url.href;
       fallback.href = url.href;
-      status.textContent = "Page blocked?";
+      status.textContent = active.blocked.hidden ? "Page blank? Some sites block this simulated browser." : "";
     } else {
       external.removeAttribute("href");
       fallback.removeAttribute("href");
-      status.textContent = "Some websites only open in a separate tab.";
+      status.textContent = "This browser is a simulation. Some sites, like Google, block embedding.";
     }
   }
 
@@ -65,10 +68,18 @@
     active.button.textContent = url.hostname;
     active.button.title = url.href;
     active.close.setAttribute("aria-label", "Close " + url.hostname);
-    active.frame.title = "Website at " + url.hostname;
-    active.frame.src = url.href;
-    active.frame.hidden = false;
-    active.panel.querySelector<HTMLElement>(".browser-home")!.hidden = true;
+    active.home.hidden = true;
+    const hostname = url.hostname.replace(/\.$/, "");
+    const isGoogle = hostname === "google.com" || hostname === "www.google.com";
+    active.blocked.hidden = !isGoogle;
+    active.frame.hidden = isGoogle;
+    if (isGoogle) {
+      active.frame.removeAttribute("src");
+      active.blocked.querySelector("a")!.href = url.href;
+    } else {
+      active.frame.title = "Website at " + url.hostname;
+      active.frame.src = url.href;
+    }
     renderControls();
   }
 
@@ -122,7 +133,9 @@
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", button.id);
     button.setAttribute("aria-controls", panel.id);
-    panel.append(home.content.cloneNode(true));
+    const startPage = home.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const notice = blocked.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    panel.append(startPage, notice);
     const frame = document.createElement("iframe");
     frame.hidden = true;
     frame.title = "Website";
@@ -131,7 +144,9 @@
     panel.append(frame);
     pages.append(panel);
 
-    const tab: Tab = { button, close, panel, frame, history: [], position: -1, draft: "" };
+    const tab: Tab = {
+      button, close, panel, frame, home: startPage, blocked: notice, history: [], position: -1, draft: "",
+    };
     tabs.push(tab);
     button.onclick = () => select(tab);
     close.onclick = () => closeTab(tab);
