@@ -1,5 +1,11 @@
-import { cpSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { cpSync, rmSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
-cpSync(new URL("../public", import.meta.url), new URL("./desktop", import.meta.url), {
-  recursive: true,
-});
+const output = new URL("../dist/", import.meta.url);
+const compiler = new URL("../node_modules/typescript/bin/tsc", import.meta.url);
+
+// Start fresh so a moved app cannot leave a second copy of its script behind.
+rmSync(output, { recursive: true, force: true });
+execFileSync(process.execPath, [fileURLToPath(compiler)], { stdio: "inherit" });
+cpSync(new URL("../public", import.meta.url), new URL("desktop/", output), { recursive: true });

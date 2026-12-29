@@ -13,7 +13,7 @@
     calcShortcut = $<HTMLButtonElement>("#calcShortcut");
   const sol = $("#solWindow"),
     solShortcut = $<HTMLButtonElement>("#solShortcut");
-  const sandboxApps = ["notepad", "explorer", "contact"].map((id) => ({
+  const utilityApps = ["notepad", "explorer", "contact"].map((id) => ({
     id,
     win: $("#" + id + "Window"),
     task: $("#" + id + "Task"),
@@ -25,13 +25,12 @@
     [testing, testingTask],
     [calc, $<HTMLButtonElement>("#calcTask")],
     [sol, $<HTMLButtonElement>("#solTask")],
-    ...sandboxApps.map((a) => [a.win, a.task]),
+    ...utilityApps.map((a) => [a.win, a.task]),
   ];
   const openWindows = apps.map(([app]) => app);
   const recent = [win];
   let previousFocus: HTMLElement | null = null,
-    contextShortcut: HTMLElement | null = null,
-    aboutPosition: Point | null = null;
+    contextShortcut: HTMLElement | null = null;
 
   function bringToFront(active: HTMLElement | null, focus = false) {
     if (active && !active.hidden) {
@@ -66,20 +65,6 @@
       fallback?.focus();
     }
   }
-  function showAbout() {
-    about.hidden = false;
-    aboutTask.hidden = false;
-    aboutTask.classList.add("running");
-    setStart(false);
-    fitAbout();
-    bringToFront(about, true);
-  }
-  function hideAbout() {
-    about.hidden = true;
-    aboutTask.hidden = true;
-    aboutTask.classList.remove("running");
-    restoreFront(shortcut);
-  }
   for (const w of openWindows) {
     w.addEventListener("pointerdown", (e) => {
       if (e.button === 0) {
@@ -99,68 +84,10 @@
   document.addEventListener("calculator-hide", () => restoreFront(calcShortcut));
   document.addEventListener("solitaire-show", () => bringToFront(sol, true));
   document.addEventListener("solitaire-hide", () => restoreFront(solShortcut));
-  for (const a of sandboxApps) {
+  for (const a of utilityApps) {
     document.addEventListener(a.id + "-show", () => bringToFront(a.win, true));
     document.addEventListener(a.id + "-hide", () => restoreFront(a.icon));
   }
-  $<HTMLButtonElement>("#startAbout").onclick = showAbout;
-  aboutTask.onclick = () => (about.classList.contains("front-window") ? hideAbout() : showAbout());
-  $<HTMLButtonElement>("#closeAbout").onclick = $<HTMLButtonElement>("#okayAbout").onclick = hideAbout;
-
-  function placeAbout(x: number, y: number) {
-    const area = workArea(),
-      b = bounds(about);
-    aboutPosition = { x: clamp(x, 0, area.width - b.width), y: clamp(y, 0, area.height - b.height) };
-    about.style.left = aboutPosition.x + "px";
-    about.style.top = aboutPosition.y + "px";
-    about.style.right = "auto";
-  }
-  function fitAbout() {
-    if (about.hidden) {
-      return;
-    }
-    const box = bounds(about),
-      area = workArea();
-    if (
-      aboutPosition ||
-      box.x < 0 ||
-      box.y < 0 ||
-      box.x + box.width > area.width ||
-      box.y + box.height > area.height
-    ) {
-      placeAbout(aboutPosition?.x ?? box.x, aboutPosition?.y ?? box.y);
-    }
-  }
-  bindDrag(
-    $("#aboutTitlebar"),
-    about,
-    (e) => !(e.target as Element).closest<HTMLElement>("button"),
-    (box, dx, dy) => placeAbout(box.x + dx, box.y + dy),
-  );
-  let iconDragged = false;
-  shortcut.addEventListener("pointerdown", () => {
-    iconDragged = false;
-  });
-  bindDrag(
-    shortcut,
-    shortcut,
-    () => true,
-    (b, dx, dy) => {
-      const area = workArea();
-      shortcut.style.left = clamp(b.x + dx, 0, area.width - b.width) + "px";
-      shortcut.style.top = clamp(b.y + dy, 0, area.height - b.height) + "px";
-    },
-    () => {
-      iconDragged = true;
-    },
-  );
-  shortcut.onclick = (e) => {
-    if (e.detail === 0 || !iconDragged) {
-      showAbout();
-    }
-    iconDragged = false;
-  };
-
   function dismiss(restore = false) {
     if (menu.hidden) {
       return;
@@ -208,7 +135,7 @@
                 ? "Open Solitaire"
                 : "Close Solitaire"
               : "About…";
-    const sandbox = sandboxApps.find((a) => a.icon === contextShortcut);
+    const sandbox = utilityApps.find((a) => a.icon === contextShortcut);
     if (sandbox) {
       action.textContent = (sandbox.win.hidden ? "Open " : "Close ") + sandbox.icon.textContent.trim();
     }
@@ -242,7 +169,6 @@
   });
   addEventListener("resize", () => {
     dismiss();
-    fitAbout();
   });
   action.onclick = () => {
     dismiss(true);
@@ -258,17 +184,15 @@
       document.dispatchEvent(new Event(sol.hidden ? "solitaire-request-open" : "solitaire-request-close"));
       return;
     }
-    const sandbox = sandboxApps.find((a) => a.icon === contextShortcut);
+    const sandbox = utilityApps.find((a) => a.icon === contextShortcut);
     if (sandbox) {
       document.dispatchEvent(
         new Event(sandbox.id + (sandbox.win.hidden ? "-request-open" : "-request-close")),
       );
       return;
     }
-    if (contextShortcut === shortcut && !about.hidden) {
-      hideAbout();
-    } else {
-      showAbout();
-    }
+    document.dispatchEvent(new Event(contextShortcut === shortcut && !about.hidden ? "about-request-close" : "about-request-open"));
   };
+  document.addEventListener("about-show", () => bringToFront(about, true));
+  document.addEventListener("about-hide", () => restoreFront(shortcut));
 })();
