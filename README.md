@@ -2,7 +2,7 @@
 
 Open [Desktop Playground](https://desktop-playground.mozrin.com) to try a Windows-style desktop with Workbench, Calculator, Solitaire, Notepad, File Explorer and a tabbed Browser. Notes and preferences stay in local browser storage. The Browser opens HTTPS sites that allow embedding and offers a separate tab for sites that block it.
 
-Open **Paint** to draw freehand, make lines and shapes, and fill areas with eight colors. The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki) includes a quick tour, app guides and setup instructions.
+Draw in **Paint**, play **FreeCell** or **Minesweeper**, run a timer in **Clock**, format a note in **WordPad** or capture a clip in **Sound Recorder**. The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki) includes a quick tour, app guides and setup instructions.
 
 ## Run the site
 
