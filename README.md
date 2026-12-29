@@ -1,6 +1,6 @@
 # Desktop Playground
 
-An interactive desktop showcase for [windows.mozrin.com](https://windows.mozrin.com). The workbench, calculator, solitaire, Notepad and File Explorer run in the browser. Notes and preferences stay in local browser storage.
+Open [Desktop Playground](https://desktop-playground.mozrin.com) to try a Windows-style desktop with Workbench, Calculator, Solitaire, Notepad, File Explorer and a tabbed Browser. Notes and preferences stay in local browser storage. The Browser opens HTTPS sites that allow embedding and offers a separate tab for sites that block it.
 
 The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki) includes a quick tour, app guides and setup instructions.
 

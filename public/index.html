@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="sandbox-apps.css" />
     <link rel="stylesheet" href="app-layout.css" />
     <link rel="stylesheet" href="contact.css" />
+    <link rel="stylesheet" href="browser.css" />
     <script src="window-geometry.js" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js" defer></script>
@@ -29,6 +30,7 @@
     <script src="notepad.js" defer></script>
     <script src="sandbox-apps.js" defer></script>
     <script src="contact.js" defer></script>
+    <script src="browser.js" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -95,6 +97,11 @@
         <symbol id="folderIcon" viewBox="0 0 24 24">
           <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 3h18" />
         </symbol>
+        <symbol id="browserIcon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+          <path d="M3 12h18M5 6h14M5 18h14" />
+        </symbol>
         <symbol id="contactIcon" viewBox="0 0 24 24">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m4 7 8 6 8-6" />
@@ -145,6 +152,10 @@
         <span class="app-icon"
           ><svg aria-hidden="true"><use href="#contactIcon" /></svg></span
         ><span>Contact</span>
+      </button>
+      <button class="shortcut shortcut-browser" id="browserShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#browserIcon" /></svg></span>
+        <span>Browser</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -590,6 +601,48 @@
           <p id="contactStatus" role="status"></p>
         </div>
       </section>
+      <section id="browserWindow" class="window browser-window" aria-labelledby="browserCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="browserTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#browserIcon" /></svg></span>
+          <span id="browserCaption">Browser</span>
+          <div class="caption-buttons">
+            <button id="maxBrowser" type="button" aria-label="Maximize" title="Maximize">□</button>
+            <button id="closeBrowser" class="close" type="button" aria-label="Close Browser" title="Close">×</button>
+          </div>
+        </header>
+        <div class="browser-strip">
+          <div id="browserTabs" role="tablist" aria-label="Browser tabs"></div>
+          <button id="browserNew" type="button" aria-label="New tab" title="New tab">
+            <svg aria-hidden="true"><use href="#plus" /></svg>
+          </button>
+        </div>
+        <form id="browserNavigation" aria-label="Website navigation">
+          <button type="button" id="browserBack" title="Back" aria-label="Back">←</button>
+          <button type="button" id="browserForward" title="Forward" aria-label="Forward">→</button>
+          <button type="button" id="browserReload" title="Reload" aria-label="Reload">↻</button>
+          <input id="browserAddress" aria-label="Website address" placeholder="Enter a website address"
+            autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" required />
+          <button type="submit" id="browserGo">Go</button>
+          <a id="browserExternal" target="_blank" rel="noopener noreferrer" title="Open in new tab"
+            aria-label="Open in new tab" hidden>↗</a>
+        </form>
+        <div id="browserPages"></div>
+        <div class="browser-footer">
+          <span id="browserStatus" role="status"></span>
+          <a id="browserFallback" target="_blank" rel="noopener noreferrer" hidden>Open in new tab ↗</a>
+        </div>
+        <template id="browserHome">
+          <div class="browser-home">
+            <svg aria-hidden="true"><use href="#browserIcon" /></svg>
+            <h2>New tab</h2>
+            <p>Enter a website address above or try one of these sites.</p>
+            <div>
+              <button type="button" data-url="https://example.com/">Example</button>
+              <button type="button" data-url="https://www.wikipedia.org/">Wikipedia</button>
+            </div>
+          </div>
+        </template>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -608,6 +661,9 @@
           <svg aria-hidden="true"><use href="#folderIcon" /></svg> File Explorer</button
         ><button id="startContact" type="button">
           <svg aria-hidden="true"><use href="#contactIcon" /></svg> Contact
+        </button>
+        <button id="startBrowser" type="button">
+          <svg aria-hidden="true"><use href="#browserIcon" /></svg> Browser
         </button>
       </div>
       <footer class="taskbar">
@@ -672,6 +728,9 @@
             hidden
           >
             <svg aria-hidden="true"><use href="#contactIcon" /></svg>
+          </button>
+          <button id="browserTask" type="button" aria-label="Browser" title="Browser" aria-pressed="false" hidden>
+            <svg aria-hidden="true"><use href="#browserIcon" /></svg>
           </button>
         </div>
         <time id="clock"></time>
