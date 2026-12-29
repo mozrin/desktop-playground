@@ -1,0 +1,106 @@
+.shortcut-freecell .app-icon,
+.freecell-window .titleicon {
+  background: #296e66;
+}
+
+.freecell-window.window {
+  width: min(760px, 100%);
+  height: min(580px, calc(100% - var(--task)));
+  grid-template-rows: 44px auto minmax(0, 1fr) auto;
+}
+
+.freecell-toolbar,
+#freecellMessage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  background: var(--chrome);
+}
+
+#freecellMoves {
+  margin-right: auto;
+}
+
+.freecell-toolbar button {
+  padding: 6px 10px;
+}
+
+.freecell-board {
+  overflow: auto;
+  padding: 10px;
+  background: #125c52;
+  background-image: radial-gradient(ellipse at top, #257d73, #104741);
+  --gap: clamp(3px, 1cqw, 9px);
+  --step: clamp(24px, 4.2cqw, 34px);
+}
+
+#freecellTop,
+#freecellColumns {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+#freecellTop {
+  margin-bottom: 18px;
+}
+
+.freecell-board button {
+  display: block;
+  position: relative;
+  padding: 4px;
+  width: 100%;
+  aspect-ratio: 0.78;
+  border-radius: 6px;
+  font-size: clamp(13px, 3.2cqw, 21px);
+  font-weight: 650;
+  touch-action: manipulation;
+}
+
+.freecell-board .freecell-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  line-height: 1.1;
+  color: #182337;
+  background: #fff;
+  border: 1px solid #19384c5c;
+  box-shadow: 0 1px 4px #091b2240;
+  text-align: left;
+}
+
+.freecell-card.red {
+  color: #bd203d;
+}
+
+.freecell-board .freecell-card:hover {
+  background: #f2f7ff;
+}
+
+#freecellColumns .freecell-card + .freecell-card {
+  margin-top: calc(var(--step) - (100% / 0.78));
+}
+
+.freecell-board .freecell-slot {
+  border: 1px dashed #def5ed94;
+  background: #ffffff0e;
+  color: #d9f7ec;
+}
+
+.freecell-board button[aria-pressed="true"] {
+  background: #fff1ac;
+  box-shadow: inset 0 0 0 2px #da950a;
+}
+
+@container (max-width: 420px) {
+  .freecell-board {
+    padding: 6px;
+  }
+
+  .freecell-board button {
+    padding: 2px;
+    font-size: 13px;
+  }
+}
