@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname } from "node:path";
+import { basename, extname } from "node:path";
 
 const directory = new URL("../desktop/", import.meta.url);
 const contentTypes = new Map([
@@ -11,10 +11,14 @@ const contentTypes = new Map([
 ]);
 
 const assets = new Map<string, { type: string; data: Buffer }>();
-for (const file of readdirSync(directory)) {
+for (const file of readdirSync(directory, { recursive: true, encoding: "utf8" })) {
   const type = contentTypes.get(extname(file));
   if (type) {
-    assets.set("/" + file, { type, data: readFileSync(new URL(file, directory)) });
+    const path = "/" + basename(file);
+    if (assets.has(path)) {
+      throw new Error("Duplicate desktop asset " + path);
+    }
+    assets.set(path, { type, data: readFileSync(new URL(file, directory)) });
   }
 }
 if (!assets.has("/index.html")) {

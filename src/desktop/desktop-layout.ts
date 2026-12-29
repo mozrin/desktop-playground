@@ -1,0 +1,60 @@
+"use strict";
+
+const compactDesktop = matchMedia("(max-width:680px), (max-height:560px)");
+const desktopShortcuts = [...desk.querySelectorAll<HTMLElement>(".shortcut")];
+let lastDesktopWidth = desk.clientWidth;
+if (compactDesktop.matches) {
+  win.hidden = true;
+  $<HTMLButtonElement>("#task").classList.remove("running");
+  $<HTMLButtonElement>("#task").setAttribute("aria-pressed", "false");
+}
+addEventListener("resize", () => {
+  closeIconMenu();
+  fitWindow();
+  const area = workArea();
+  const isOutside = (b: Box) =>
+    b.x < 0 || b.y < 0 || b.x + b.width > area.width + 1 || b.y + b.height > area.height + 1;
+  if (
+    compactDesktop.matches &&
+    (lastDesktopWidth !== area.width || desktopShortcuts.some((i) => isOutside(bounds(i))))
+  ) {
+    shortcutBox = null;
+    for (const icon of desktopShortcuts) {
+      for (const side of ["left", "right", "top"]) {
+        icon.style.removeProperty(side);
+      }
+    }
+  } else {
+    if (shortcutBox) {
+      placeShortcut(shortcutBox.x, shortcutBox.y, bounds(shortcut));
+    }
+    for (const icon of desktopShortcuts) {
+      if (icon !== shortcut) {
+        const b = bounds(icon);
+        if (!isOutside(b)) {
+          continue;
+        }
+        icon.style.right = "auto";
+        icon.style.left = clamp(b.x, 0, area.width - b.width) + "px";
+        icon.style.top = clamp(b.y, 0, area.height - b.height) + "px";
+      }
+    }
+  }
+  lastDesktopWidth = area.width;
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) {
+    return;
+  }
+  if (moving) {
+    setMoveMode(null);
+  } else if (!iconMenu.hidden) {
+    closeIconMenu(true);
+  } else if (!$("#startMenu").hidden) {
+    setStart(false);
+    $<HTMLButtonElement>("#start").focus();
+  } else if (!prefs.hidden) {
+    setSettings(false);
+    $<HTMLButtonElement>("#appearance").focus();
+  }
+});

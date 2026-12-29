@@ -3,9 +3,11 @@
 type Note = { name: string; text: string; kind?: never };
 type SandboxEntry = Note | { kind: "folder"; name: string };
 
+const sandboxKey = "desktop-playground:sandbox-v1";
+
 function createSandboxDrive(
   storage: Pick<Storage, "getItem" | "setItem">,
-  key = "desktop-playground:sandbox-v1",
+  key = sandboxKey,
 ) {
   const lower = (x: string) => x.toLowerCase();
   const base = (path: string) => path.split("/").at(-1)!;

@@ -284,5 +284,19 @@ function createSandboxExplorer(
   });
   document.addEventListener("explorer-hide", () => dismiss());
   addEventListener("resize", () => dismiss());
-  return { render };
+  const explorer = $("#explorerWindow");
+  const app = makeUtilityWindow(
+    "explorer",
+    "startExplorer",
+    "explorerTitlebar",
+    "closeExplorer",
+    null,
+    render,
+  );
+  addEventListener("storage", (event) => {
+    if ((event.key === sandboxKey || event.key === null) && !explorer.hidden) {
+      render();
+    }
+  });
+  return { render, show: app.show };
 }
