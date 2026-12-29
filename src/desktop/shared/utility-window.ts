@@ -11,22 +11,9 @@ function makeUtilityWindow(
   const win = $("#" + id + "Window"),
     task = $("#" + id + "Task"),
     icon = $("#" + id + "Shortcut");
-  let position: Point | null = null,
-    iconDragged = false;
-  function move(x: number, y: number) {
-    const box = bounds(win),
-      area = workArea();
-    position = { x: clamp(x, 0, area.width - box.width), y: clamp(y, 0, area.height - box.height) };
-    win.style.left = position.x + "px";
-    win.style.top = position.y + "px";
-    win.style.right = "auto";
-  }
-  function fit() {
-    if (!win.hidden && !win.classList.contains("maximized")) {
-      const b = bounds(win);
-      move(position?.x ?? b.x, position?.y ?? b.y);
-    }
-  }
+  let iconDragged = false;
+  const fit = () => fitWindow(win);
+  bindWindowGeometry(win, $("#" + titleId));
   function show() {
     win.hidden = false;
     task.hidden = false;
@@ -56,13 +43,6 @@ function makeUtilityWindow(
       show();
     }
   }
-  addEventListener("resize", fit);
-  bindDrag(
-    $("#" + titleId),
-    win,
-    (e) => !win.classList.contains("maximized") && !(e.target as Element).closest<HTMLElement>("button"),
-    (box, dx, dy) => move(box.x + dx, box.y + dy),
-  );
   icon.addEventListener("pointerdown", () => {
     iconDragged = false;
   });

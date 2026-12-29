@@ -27,7 +27,7 @@ function moveBy(node: HTMLElement, box: Box, dx: number, dy: number) {
     return;
   }
   const area = workArea();
-  placeWindow({
+  placeWindow(win, {
     ...box,
     x: clamp(box.x + dx, 0, area.width - box.width),
     y: clamp(box.y + dy, 0, area.height - box.height),
@@ -38,7 +38,7 @@ function sizeByPinch(g: TouchGesture, scale: number) {
     area = workArea();
   const width = clamp(box.width * scale, Math.min(300, area.width), area.width);
   const height = clamp(box.height * scale, Math.min(235, area.height), area.height);
-  placeWindow({
+  placeWindow(win, {
     width,
     height,
     x: clamp(x - ((x - box.x) * width) / box.width, 0, area.width - width),

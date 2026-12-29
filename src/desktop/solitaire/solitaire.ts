@@ -13,7 +13,6 @@
   let state = readSolitaire(),
     selected: Pile | null = null,
     drag: Drag | null = null,
-    pos: Point | null = null,
     suppressClick = false;
   const past: Game[] = [];
   const ref = (node: HTMLElement) => ({
@@ -297,7 +296,7 @@
     task.hidden = false;
     task.classList.add("running");
     setStart(false);
-    fitSolitaire();
+    fitWindow(app);
     paint();
     document.dispatchEvent(new Event("solitaire-show"));
   }
@@ -307,48 +306,12 @@
     task.classList.remove("running");
     document.dispatchEvent(new Event("solitaire-hide"));
   }
-  function move(x: number, y: number) {
-    const area = workArea(),
-      b = bounds(app);
-    pos = { x: clamp(x, 0, area.width - b.width), y: clamp(y, 0, area.height - b.height) };
-    app.style.left = pos.x + "px";
-    app.style.top = pos.y + "px";
-  }
-  function fitSolitaire() {
-    if (app.hidden || app.classList.contains("maximized")) {
-      return;
-    }
-    const area = workArea(),
-      b = bounds(app);
-    const width = Math.min(b.width, area.width),
-      height = Math.min(b.height, area.height);
-    if (app.style.getPropertyValue("--sol-width") || b.width > width) {
-      app.style.setProperty("--sol-width", width + "px");
-    }
-    if (app.style.getPropertyValue("--sol-height") || b.height > height) {
-      app.style.setProperty("--sol-height", height + "px");
-    }
-    if (pos || b.x < 0 || b.y < 0 || b.x + width > area.width || b.y + height > area.height) {
-      move(pos?.x ?? b.x, pos?.y ?? b.y);
-    }
-  }
-  const isRestored = () => !app.classList.contains("maximized");
-  for (const handle of app.querySelectorAll<HTMLElement>(".resize-handle")) {
-    bindDrag(handle, app, isRestored, (box, dx, dy) => {
-      const { x, y, width, height } = resizedWindowBox(box, handle.dataset.edge!, dx, dy);
-      app.style.setProperty("--sol-width", width + "px");
-      app.style.setProperty("--sol-height", height + "px");
-      move(x, y);
-    });
-  }
+  bindWindowGeometry(app, $("#solTitlebar"));
   function maximizeSolitaire() {
     const maximized = app.classList.toggle("maximized"),
       b = $<HTMLButtonElement>("#maxSol");
-    if (maximized) {
-      app.style.left = "";
-      app.style.top = "";
-    } else {
-      fitSolitaire();
+    if (!maximized) {
+      fitWindow(app);
     }
     b.textContent = maximized ? "❐" : "□";
     b.title = maximized ? "Restore" : "Maximize";
@@ -360,12 +323,6 @@
       maximizeSolitaire();
     }
   };
-  bindDrag(
-    $("#solTitlebar"),
-    app,
-    (e) => !app.classList.contains("maximized") && !(e.target as Element).closest<HTMLElement>("button"),
-    (box, dx, dy) => move(box.x + dx, box.y + dy),
-  );
   let iconDragged = false;
   shortcut.addEventListener("pointerdown", () => {
     iconDragged = false;
@@ -394,5 +351,4 @@
   task.onclick = () => (app.classList.contains("front-window") ? close() : show());
   document.addEventListener("solitaire-request-open", show);
   document.addEventListener("solitaire-request-close", close);
-  addEventListener("resize", fitSolitaire);
 })();

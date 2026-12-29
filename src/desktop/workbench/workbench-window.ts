@@ -66,6 +66,7 @@ $<HTMLButtonElement>("#hideSettings").onclick = () => {
 };
 function openWindow() {
   win.hidden = false;
+  fitWindow(win);
   $<HTMLButtonElement>("#task").classList.add("running");
   setStart(false);
   document.dispatchEvent(new Event("workbench-show"));
@@ -95,7 +96,7 @@ function maximize() {
   const b = $<HTMLButtonElement>("#max"),
     isMax = win.classList.toggle("maximized");
   if (!isMax) {
-    fitWindow();
+    fitWindow(win);
   }
   const label = isMax ? "Restore" : "Maximize";
   b.title = label;
@@ -112,19 +113,7 @@ bar.ondblclick = (e) => {
     maximize();
   }
 };
-bindDrag(
-  bar,
-  win,
-  (e) => restored() && !(e.target as Element).closest<HTMLElement>("button"),
-  (box, dx, dy) => {
-    const area = workArea();
-    placeWindow({
-      ...box,
-      x: clamp(box.x + dx, 0, area.width - box.width),
-      y: clamp(box.y + dy, 0, area.height - box.height),
-    });
-  },
-);
+bindWindowGeometry(win, bar);
 const iconMenu = $("#iconMenu"),
   menuItems = [...iconMenu.querySelectorAll<HTMLElement>("button")];
 function closeIconMenu(returnFocus = false) {
@@ -229,32 +218,3 @@ bindDrag(
     iconDragged = true;
   },
 );
-
-function resizedWindowBox(box: Box, edge: string, dx: number, dy: number) {
-  const area = workArea(),
-    minW = Math.min(300, area.width),
-    minH = Math.min(235, area.height);
-  let { x, y, width, height } = box;
-  const right = x + width,
-    bottom = y + height;
-  if (edge.includes("w")) {
-    x = clamp(x + dx, 0, right - minW);
-    width = right - x;
-  }
-  if (edge.includes("e")) {
-    width = clamp(width + dx, minW, area.width - x);
-  }
-  if (edge.includes("n")) {
-    y = clamp(y + dy, 0, bottom - minH);
-    height = bottom - y;
-  }
-  if (edge.includes("s")) {
-    height = clamp(height + dy, minH, area.height - y);
-  }
-  return { x, y, width, height };
-}
-for (const handle of win.querySelectorAll<HTMLElement>(".resize-handle")) {
-  bindDrag(handle, win, restored, (box, dx, dy) =>
-    placeWindow(resizedWindowBox(box, handle.dataset.edge!, dx, dy)),
-  );
-}
