@@ -1,0 +1,84 @@
+.shortcut-minesweeper .app-icon,
+.minesweeper-window .titleicon {
+  background: #ad5632;
+}
+
+.minesweeper-window.window {
+  width: min(460px, 100%);
+  height: min(555px, calc(100% - var(--task)));
+  grid-template-rows: 44px auto minmax(0, 1fr) auto;
+}
+
+.mine-toolbar,
+#mineMessage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: var(--chrome);
+}
+
+#mineCount {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.mine-toolbar button {
+  padding: 6px 10px;
+}
+
+#mineFlag[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+
+.mine-field {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  min-height: 0;
+  padding: 8px;
+  background: var(--sub);
+}
+
+#mineBoard {
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  gap: 3px;
+}
+
+#mineBoard button {
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border-radius: 5px;
+  background: #b7cce7;
+  border: 1px solid #8aaaca;
+  box-shadow: inset 0 -3px #17395125;
+  color: #922b31;
+  font-weight: 700;
+  font-size: clamp(10px, 5cqw, 20px);
+  touch-action: manipulation;
+}
+
+#mineBoard button:not(:disabled):hover {
+  background: #d2e4fc;
+}
+
+#mineBoard .revealed {
+  background: #f1f5fb;
+  box-shadow: none;
+  border-color: #d7e0ec;
+  color: #24334a;
+}
+
+#mineBoard [data-count="1"] { color: #195fbd; }
+#mineBoard [data-count="2"] { color: #14704f; }
+#mineBoard [data-count="3"] { color: #b22943; }
+#mineBoard [data-count="4"] { color: #6434a6; }
+#mineBoard .mine { background: #e8d9d1; color: #202937; }
+#mineBoard .hit { background: #bc3144; color: white; }

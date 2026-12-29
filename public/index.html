@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="paint.css?v=0.5.0" />
     <link rel="stylesheet" href="welcome.css?v=0.6.0" />
     <link rel="stylesheet" href="freecell.css?v=0.7.0" />
+    <link rel="stylesheet" href="minesweeper.css?v=0.8.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -21,7 +22,7 @@
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js?v=0.7.0" defer></script>
+    <script src="window-manager.js?v=0.8.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
@@ -37,6 +38,7 @@
     <script src="paint.js?v=0.5.0" defer></script>
     <script src="welcome.js?v=0.6.0" defer></script>
     <script src="freecell.js?v=0.7.0" defer></script>
+    <script src="minesweeper.js?v=0.8.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -114,6 +116,7 @@
         </symbol>
         <symbol id="paintIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3s0-3 2-3h3c5 0 4-12-6-12Z"/><circle cx="7" cy="11" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/></symbol>
         <symbol id="freecellIcon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 6c-2 3-5 4-5 7 0 3 4 3 5 1 1 2 5 2 5-1 0-3-3-4-5-7ZM12 14v4M10 18h4"/></symbol>
+        <symbol id="minesweeperIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2M9 11l2-2"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -170,6 +173,9 @@
       </button>
       <button class="shortcut shortcut-freecell" id="freecellShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#freecellIcon" /></svg></span><span>FreeCell</span>
+      </button>
+      <button class="shortcut shortcut-minesweeper" id="minesweeperShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></span><span>Minesweeper</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -692,6 +698,23 @@
         </div>
         <div id="freecellMessage" role="status"></div>
       </section>
+      <section id="minesweeperWindow" class="window minesweeper-window" aria-labelledby="minesweeperCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="minesweeperTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></span><span id="minesweeperCaption">Minesweeper</span>
+          <div class="caption-buttons">
+            <button id="closeMinesweeper" class="close" type="button" aria-label="Close Minesweeper" title="Close">×</button>
+          </div>
+        </header>
+        <div class="mine-toolbar">
+          <span id="mineCount"></span>
+          <button type="button" id="mineFlag" aria-pressed="false">Flag</button>
+          <button type="button" id="mineNew">New game</button>
+        </div>
+        <div class="mine-field">
+          <div id="mineBoard" aria-label="Nine by nine minefield"></div>
+        </div>
+        <div id="mineMessage" role="status"></div>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -716,6 +739,7 @@
         </button>
         <button id="startPaint" type="button"><svg aria-hidden="true"><use href="#paintIcon" /></svg> Paint</button>
         <button id="startFreecell" type="button"><svg aria-hidden="true"><use href="#freecellIcon" /></svg> FreeCell</button>
+        <button id="startMinesweeper" type="button"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg> Minesweeper</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}}</span>
@@ -786,6 +810,7 @@
           </button>
           <button id="paintTask" type="button" aria-label="Paint" title="Paint" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#paintIcon" /></svg></button>
           <button id="freecellTask" type="button" aria-label="FreeCell" title="FreeCell" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#freecellIcon" /></svg></button>
+          <button id="minesweeperTask" type="button" aria-label="Minesweeper" title="Minesweeper" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></button>
         </div>
         <time id="clock"></time>
       </footer>
