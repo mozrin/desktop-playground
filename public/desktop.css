@@ -424,8 +424,15 @@ td button {
   border-top: 1px solid #eff6ff80;
   backdrop-filter: blur(22px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   place-items: center;
   color: #203552;
+}
+.release-name {
+  justify-self: start;
+  padding-inline: 15px;
+  font-size: 13px;
+  font-weight: 600;
 }
 .dock {
   display: flex;
@@ -454,12 +461,29 @@ td button {
   background: #1c67cd;
 }
 .taskbar time {
-  position: absolute;
-  right: 15px;
+  justify-self: end;
+  padding-right: 15px;
   font-size: 12px;
   text-align: right;
   white-space: pre-line;
   line-height: 1.35;
+}
+@media (max-width: 680px) {
+  .taskbar {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .release-name {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .dock {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .dock button {
+    flex: none;
+  }
 }
 .start-menu {
   position: absolute;
