@@ -1,0 +1,56 @@
+.shortcut-wordpad .app-icon,
+.wordpad-window .titleicon {
+  background: #4461b0;
+}
+
+.wordpad-window.window {
+  width: min(720px, 100%);
+  height: min(560px, calc(100% - var(--task)));
+  grid-template-rows: 44px auto minmax(0, 1fr) auto;
+}
+
+.wordpad-toolbar,
+.wordpad-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  background: var(--chrome);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.wordpad-toolbar button {
+  padding: 6px 10px;
+  min-width: 34px;
+}
+
+.wordpad-toolbar [aria-pressed="true"],
+#wordpadSave {
+  background: var(--accent);
+  color: white;
+}
+
+#wordpadSave {
+  margin-left: auto;
+}
+
+#wordpadEditor {
+  min-height: 0;
+  overflow: auto;
+  background: white;
+  color: #192b46;
+  padding: clamp(14px, 4cqw, 30px);
+  font: 17px/1.6 Georgia, serif;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+
+#wordpadEditor:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+.wordpad-status {
+  color: var(--muted);
+  justify-content: space-between;
+}
