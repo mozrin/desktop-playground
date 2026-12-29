@@ -78,7 +78,12 @@
       active.blocked.querySelector("a")!.href = url.href;
     } else {
       active.frame.title = "Website at " + url.hostname;
-      active.frame.src = url.href;
+      const destination = new URL(url);
+      if (destination.origin === location.origin && destination.pathname === "/") {
+        // Give each nested desktop a distinct URL so repeated frames can load.
+        destination.searchParams.set("desktop", crypto.randomUUID());
+      }
+      active.frame.src = destination.href;
     }
     renderControls();
   }

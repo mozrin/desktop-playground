@@ -3,6 +3,7 @@
 const compactDesktop = matchMedia("(max-width:680px), (max-height:560px)");
 const desktopShortcuts = [...desk.querySelectorAll<HTMLElement>(".shortcut")];
 let lastDesktopWidth = desk.clientWidth;
+let wasCompact = compactDesktop.matches;
 if (compactDesktop.matches) {
   win.hidden = true;
   $<HTMLButtonElement>("#task").classList.remove("running");
@@ -10,13 +11,13 @@ if (compactDesktop.matches) {
 }
 addEventListener("resize", () => {
   closeIconMenu();
-  fitWindow();
   const area = workArea();
   const isOutside = (b: Box) =>
     b.x < 0 || b.y < 0 || b.x + b.width > area.width + 1 || b.y + b.height > area.height + 1;
   if (
-    compactDesktop.matches &&
-    (lastDesktopWidth !== area.width || desktopShortcuts.some((i) => isOutside(bounds(i))))
+    wasCompact !== compactDesktop.matches ||
+    (compactDesktop.matches &&
+      (lastDesktopWidth !== area.width || desktopShortcuts.some((i) => isOutside(bounds(i)))))
   ) {
     shortcutBox = null;
     for (const icon of desktopShortcuts) {
@@ -41,6 +42,7 @@ addEventListener("resize", () => {
     }
   }
   lastDesktopWidth = area.width;
+  wasCompact = compactDesktop.matches;
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) {

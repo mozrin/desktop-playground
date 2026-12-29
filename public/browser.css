@@ -1,6 +1,6 @@
 .shortcut-browser {
   left: 110px;
-  top: 310px;
+  top: 284px;
   min-width: 85px;
 }
 
@@ -246,7 +246,7 @@
 
 @media (min-width: 600px) and (max-height: 560px) {
   #browserShortcut {
-    --wide-col: 3;
+    --wide-col: 4;
     --wide-row: 1;
   }
 }

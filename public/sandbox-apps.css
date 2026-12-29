@@ -1,11 +1,11 @@
 .shortcut-note {
   left: 110px;
-  top: 72px;
+  top: 23px;
   min-width: 85px;
 }
 .shortcut-explorer {
   left: 110px;
-  top: 148px;
+  top: 110px;
   min-width: 85px;
 }
 .shortcut-note .app-icon {
@@ -283,11 +283,11 @@
   }
   .shortcut-note {
     right: 12px;
-    top: 77px;
+    top: 82px;
   }
   .shortcut-explorer {
     right: 12px;
-    top: 155px;
+    top: 169px;
   }
 }
 .start-menu {

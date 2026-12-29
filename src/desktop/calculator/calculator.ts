@@ -229,8 +229,7 @@ function createCalculator() {
       drawHistory();
     }
   };
-  let pos: Point | null = null,
-    iconDragged = false;
+  let iconDragged = false;
   function redraw(key: string) {
     math.press(key);
     const data = math.read();
@@ -248,7 +247,7 @@ function createCalculator() {
     task.hidden = false;
     task.classList.add("running");
     setStart(false);
-    fit();
+    fitWindow(calc);
     document.dispatchEvent(new Event("calculator-show"));
   }
   function close() {
@@ -257,31 +256,7 @@ function createCalculator() {
     task.classList.remove("running");
     document.dispatchEvent(new Event("calculator-hide"));
   }
-  function move(x: number, y: number) {
-    const b = bounds(calc),
-      area = workArea();
-    pos = { x: clamp(x, 0, area.width - b.width), y: clamp(y, 0, area.height - b.height) };
-    calc.style.left = pos.x + "px";
-    calc.style.top = pos.y + "px";
-    calc.style.right = "auto";
-  }
-  function fit() {
-    if (calc.hidden) {
-      return;
-    }
-    const box = bounds(calc),
-      area = workArea();
-    if (pos || box.x < 0 || box.y < 0 || box.x + box.width > area.width || box.y + box.height > area.height) {
-      move(pos?.x ?? box.x, pos?.y ?? box.y);
-    }
-  }
-  addEventListener("resize", fit);
-  bindDrag(
-    title,
-    calc,
-    (e) => !(e.target as Element).closest<HTMLElement>("button"),
-    (b, dx, dy) => move(b.x + dx, b.y + dy),
-  );
+  bindWindowGeometry(calc, title);
   shortcut.addEventListener("pointerdown", () => {
     iconDragged = false;
   });

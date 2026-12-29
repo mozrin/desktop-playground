@@ -180,6 +180,17 @@ svg {
   max-width: 100%;
   max-height: max(0px, calc(100% - var(--task)));
 }
+#desktop > .window[data-positioned]:not(.maximized) {
+  translate: none;
+  left: var(--win-x);
+  top: var(--win-y);
+  right: auto;
+  width: var(--win-width);
+  height: var(--win-height);
+}
+.window.dragging iframe {
+  pointer-events: none;
+}
 .window.maximized {
   inset: 0 0 var(--task);
   width: auto;

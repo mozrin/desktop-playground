@@ -10,19 +10,13 @@
   const appModal = $("#applicationModal"),
     systemModal = $<HTMLDialogElement>("#systemModal");
   const positions = new Map<HTMLElement, { left: number; top: number }>();
-  let position: Point | null = null;
-  function placeWindowAt(x: number, y: number) {
-    const area = workArea(),
-      b = bounds(testing);
-    position = { x: clamp(x, 0, area.width - b.width), y: clamp(y, 0, area.height - b.height) };
-    testing.style.left = position.x + "px";
-    testing.style.top = position.y + "px";
-  }
+  bindWindowGeometry(testing, title, () => Boolean(appModal.hidden));
   function showTesting() {
     testing.hidden = false;
     task.hidden = false;
     task.classList.add("running");
     setStart(false);
+    fitWindow(testing);
     fit();
     document.dispatchEvent(new Event("testing-show"));
   }
@@ -64,13 +58,6 @@
   $<HTMLButtonElement>("#closeTesting").onclick = hideTesting;
   document.addEventListener("testing-request-open", showTesting);
   document.addEventListener("testing-request-close", hideTesting);
-  bindDrag(
-    title,
-    testing,
-    (e) => appModal.hidden && !(e.target as Element).closest<HTMLElement>("button"),
-    (b, dx, dy) => placeWindowAt(b.x + dx, b.y + dy),
-  );
-
   const cards = [...board.querySelectorAll<HTMLElement>(".test-card")],
     hard = $<HTMLButtonElement>("#hardBorders");
   const overlaps = (a0: number, a1: number, b0: number, b1: number) => a0 < b1 - 0.01 && a1 > b0 + 0.01;
@@ -161,11 +148,6 @@
   function fit() {
     if (testing.hidden) {
       return;
-    }
-    const b = bounds(testing),
-      area = workArea();
-    if (position || b.x < 0 || b.y < 0 || b.x + b.width > area.width || b.y + b.height > area.height) {
-      placeWindowAt(position?.x ?? b.x, position?.y ?? b.y);
     }
     for (const [card, p] of positions) {
       placeCard(card, p.left, p.top);
