@@ -1,0 +1,351 @@
+/* App layout responds to the app window, not just the desktop viewport. */
+.window {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.window * {
+  scroll-margin-block: 6px;
+}
+.titlebar {
+  min-inline-size: 0;
+}
+.titlebar > .titleicon,
+.caption-buttons {
+  flex: none;
+}
+.titlebar > span:nth-child(2) {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.window button:focus-visible {
+  outline-offset: -2px;
+}
+.app,
+.sidebar,
+.tablewrap,
+.testing-content,
+.testing-header > div:first-child,
+.about-body,
+.calc-content,
+.modal-panel,
+.explorer-chrome {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.sidebar,
+.tablewrap,
+.about-body,
+.calc-content,
+.sandbox-files,
+.sol-board,
+#explorerTree {
+  overscroll-behavior: contain;
+}
+.sidebar {
+  overflow: auto;
+}
+.modal-panel {
+  overflow-wrap: anywhere;
+}
+dialog {
+  max-block-size: calc(100dvh - 16px);
+  max-inline-size: calc(100dvw - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog label :is(input, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.form-actions {
+  flex-wrap: wrap;
+}
+.form-actions button {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#explorerMenu,
+.icon-menu {
+  max-inline-size: calc(100% - 12px);
+  max-block-size: calc(100dvh - var(--task, 52px) - 8px);
+  overflow: auto;
+}
+.icon-menu button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width:460px) {
+  .titlebar {
+    padding-inline-start: 9px;
+    gap: 6px;
+  }
+  .caption-buttons button {
+    inline-size: 40px;
+  }
+  .content {
+    padding: 8px 7px 0;
+    gap: 7px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .heading h1 {
+    font-size: 1.35rem;
+  }
+  .heading .eyebrow {
+    font-size: 0.69rem;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .search {
+    flex: 1 1 100px;
+    padding-inline: 5px;
+  }
+  .toolbar #density {
+    padding-inline: 5px;
+    white-space: normal;
+    max-inline-size: 100%;
+    font-size: 0.78rem;
+  }
+  .statusbar {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    padding-block-end: 5px;
+  }
+  .tablewrap table {
+    table-layout: fixed;
+    white-space: normal;
+  }
+  .tablewrap :is(th, td) {
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+  .tablewrap td:first-child {
+    text-overflow: initial;
+    overflow: visible;
+  }
+  .tablewrap th:nth-child(3) {
+    inline-size: 34%;
+  }
+  .tablewrap th:last-child {
+    inline-size: 36px;
+  }
+  .tablewrap td:last-child button {
+    padding: 4px 2px;
+    max-inline-size: 100%;
+    font-size: 0.78rem;
+  }
+  .tablewrap .badge {
+    padding-inline: 5px;
+    line-height: 1.2;
+    font-size: 0.73rem;
+  }
+  .settings {
+    padding: 10px;
+  }
+  #swatches {
+    flex-wrap: wrap;
+  }
+  .about-body {
+    padding: 12px;
+  }
+  .about-body h2,
+  .testing-content h2 {
+    font-size: 1.15rem;
+  }
+  .testing-content {
+    gap: 6px;
+    padding: 8px;
+  }
+  .test-card {
+    padding: 6px;
+    overflow-wrap: anywhere;
+    scroll-padding: 4px;
+  }
+  .test-card h3 {
+    font-size: 0.88rem;
+  }
+  .test-card p {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    margin-block: 2px 6px;
+  }
+  .test-card button {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .hard-borders [role="tooltip"] {
+    display: none;
+  }
+  .application-modal {
+    padding: 7px;
+  }
+  .modal-panel {
+    padding: 11px;
+  }
+  .calc-content {
+    padding: 7px;
+  }
+  .calc-mode {
+    font-size: 1rem;
+    padding-block-end: 2px;
+  }
+  .calc-display {
+    padding: 0 4px 5px;
+  }
+  #calcResult {
+    font-size: 2rem;
+  }
+  .calc-memory,
+  .calc-keys {
+    min-inline-size: 0;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .calc-memory {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .calc-keys button {
+    min-inline-size: 0;
+    min-block-size: 40px;
+  }
+  .sol-toolbar,
+  .sol-status {
+    padding: 4px 6px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .sol-toolbar strong {
+    font-size: 1rem;
+  }
+  .sol-actions {
+    flex-wrap: wrap;
+  }
+  .sol-status {
+    font-size: 0.73rem;
+  }
+  .sandbox-toolbar {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .sandbox-toolbar button {
+    padding: 4px 5px;
+    min-block-size: 34px;
+    font-size: 0.82rem;
+  }
+  #noteText {
+    padding: 8px;
+    font-size: 16px;
+  }
+  .explorer-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(34px, auto) minmax(0, 1fr);
+  }
+  #explorerTree {
+    max-block-size: clamp(34px, 16dvh, 112px);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 3px 4px;
+  }
+  #explorerTree li ul {
+    margin-inline-start: 5px;
+    padding-inline-start: 3px;
+  }
+  .explorer-tree-row {
+    min-inline-size: 0;
+  }
+  .explorer-tree-select {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .explorer-navigation {
+    padding: 4px 6px 0;
+  }
+  .explorer-navigation .sandbox-path {
+    overflow: hidden;
+  }
+  .explorer-navigation .sandbox-path > *:not(:last-child) {
+    display: none;
+  }
+  .explorer-navigation .sandbox-path button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}
+@media (max-height: 450px) {
+  .window {
+    grid-template-rows: 36px minmax(0, 1fr);
+  }
+  .about-window .titlebar,
+  .about-window .caption-buttons button {
+    min-block-size: 0;
+  }
+  .sandbox-window.window {
+    grid-template-rows: 36px auto minmax(0, 1fr) auto;
+  }
+  .content {
+    overflow: auto;
+    grid-template-rows: auto auto minmax(72px, 1fr) auto;
+    padding-block-start: 6px;
+    gap: 5px;
+  }
+  .sidebar {
+    padding-block: 4px;
+  }
+  .heading p,
+  .testing-header p {
+    display: none;
+  }
+  .testing-content {
+    padding: 6px;
+    gap: 5px;
+    overflow: auto;
+    grid-template-rows: auto minmax(95px, 1fr);
+  }
+  .test-card {
+    padding: 5px;
+  }
+  .sol-status {
+    padding-block: 3px;
+  }
+  .calc-mode {
+    font-size: 1rem;
+    padding: 0;
+  }
+  .calc-display {
+    padding-block: 0 3px;
+  }
+  #calcResult {
+    font-size: 1.65rem;
+  }
+  .calc-memory button {
+    padding: 3px 2px;
+  }
+  .calc-keys button {
+    min-block-size: 28px;
+    padding-block: 0;
+  }
+  .about-body {
+    padding-block: 8px;
+  }
+  .explorer-chrome .sandbox-toolbar button,
+  .note-window .sandbox-toolbar button {
+    min-block-size: 28px;
+  }
+  dialog {
+    padding: 12px;
+  }
+  dialog label {
+    margin-block: 6px;
+  }
+}
