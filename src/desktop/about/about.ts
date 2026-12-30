@@ -21,6 +21,7 @@
     document.dispatchEvent(new Event("about-hide"));
   }
   $<HTMLButtonElement>("#startAbout").onclick = showAbout;
+  $(".release-name").onclick = showAbout;
   aboutTask.onclick = () => (about.classList.contains("front-window") ? hideAbout() : showAbout());
   $<HTMLButtonElement>("#closeAbout").onclick = $<HTMLButtonElement>("#okayAbout").onclick = hideAbout;
 
