@@ -10,6 +10,8 @@ Sign in with a username and share it with a friend. In **Chat**, enter their log
 
 Use **Save** in Paint or WordPad to store a drawing or formatted document in **Sandbox (S:)**. Open it again in **File Explorer**. The virtual drive uses browser storage and keeps these files alongside folders and text notes.
 
+Open **Games** to play Solitaire, FreeCell or Minesweeper. For **Chess**, invite a second signed-in player by login ID. The server validates turns and moves with chess.js. Games live in memory and end when the website restarts.
+
 ## Run the site
 
 Copy `.env.example` to `.env` and supply the dedicated Cloudflare Tunnel token. Configure the approved hostname to route to `http://desktop-playground_website:3000`. Run `docker compose up -d --build` and check `docker compose ps`. The Node website serves `/healthz` on the internal network.

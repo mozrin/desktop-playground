@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="recorder.css?v=0.11.0" />
     <link rel="stylesheet" href="chat.css?v=0.16.0" />
     <link rel="stylesheet" href="profile.css?v=0.13.0" />
+    <link rel="stylesheet" href="games.css?v=0.17.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -27,29 +28,30 @@
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js?v=0.13.0" defer></script>
+    <script src="window-manager.js?v=0.17.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
     <script src="solitaire-game.js" defer></script>
-    <script src="solitaire.js?v=0.3.0" defer></script>
+    <script src="solitaire.js?v=0.17.0" defer></script>
     <script src="sandbox-drive.js?v=0.15.0" defer></script>
-    <script src="utility-window.js?v=0.3.0" defer></script>
+    <script src="utility-window.js?v=0.17.0" defer></script>
     <script src="file-explorer.js?v=0.15.0" defer></script>
     <script src="notepad.js?v=0.14.0" defer></script>
     <script src="sandbox-apps.js?v=0.15.0" defer></script>
     <script src="contact.js?v=0.6.0" defer></script>
     <script src="browser.js?v=0.13.0" defer></script>
     <script src="paint.js?v=0.14.0" defer></script>
-    <script src="welcome.js?v=0.12.0" defer></script>
+    <script src="welcome.js?v=0.17.0" defer></script>
     <script src="freecell.js?v=0.7.0" defer></script>
     <script src="minesweeper.js?v=0.8.0" defer></script>
     <script src="clock.js?v=0.9.0" defer></script>
     <script src="wordpad.js?v=0.15.0" defer></script>
     <script src="recorder.js?v=0.11.0" defer></script>
     <script src="chat-call.js?v=0.16.0" defer></script>
-    <script src="chat.js?v=0.16.0" defer></script>
+    <script src="chat.js?v=0.17.0" defer></script>
     <script src="profile.js?v=0.13.0" defer></script>
+    <script src="games.js?v=0.17.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -133,6 +135,7 @@
         <symbol id="recorderIcon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
         <symbol id="chatIcon" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3zM7 9h10M7 12h6"/></symbol>
         <symbol id="profileIcon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0z"/></symbol>
+        <symbol id="gamesIcon" viewBox="0 0 24 24"><path fill="#ffc453" stroke="#fbb64a" d="M2 5h8l2 2h10v13H2z"/><path fill="#1a4288" stroke="#1a4288" d="M7 10h10l2 6c0 2-2 2-4 0H9c-2 2-4 2-4 0z"/><path stroke="white" d="M8 13h3m-1.5-1.5v3M15 13h.1m1.5-1.5h.1"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -160,11 +163,6 @@
           ><svg><use href="#calcIcon" /></svg></span
         ><span>Calculator</span>
       </button>
-      <button class="shortcut shortcut-sol" id="solShortcut" type="button">
-        <span class="app-icon"
-          ><svg><use href="#cardsIcon" /></svg></span
-        ><span>Solitaire</span>
-      </button>
       <button class="shortcut shortcut-note" id="notepadShortcut" type="button">
         <span class="app-icon"
           ><svg aria-hidden="true"><use href="#noteIcon" /></svg></span
@@ -187,12 +185,6 @@
       <button class="shortcut shortcut-paint" id="paintShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#paintIcon" /></svg></span><span>Paint</span>
       </button>
-      <button class="shortcut shortcut-freecell" id="freecellShortcut" type="button">
-        <span class="app-icon"><svg aria-hidden="true"><use href="#freecellIcon" /></svg></span><span>FreeCell</span>
-      </button>
-      <button class="shortcut shortcut-minesweeper" id="minesweeperShortcut" type="button">
-        <span class="app-icon"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></span><span>Minesweeper</span>
-      </button>
       <button class="shortcut shortcut-clock" id="clockShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#clockIcon" /></svg></span><span>Clock</span>
       </button>
@@ -207,6 +199,9 @@
       </button>
       <button class="shortcut shortcut-profile" id="profileShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#profileIcon" /></svg></span><span>Profile</span>
+      </button>
+      <button class="shortcut shortcut-games" id="gamesShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#gamesIcon" /></svg></span><span>Games</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -905,6 +900,43 @@
           </dialog>
         </form>
       </section>
+      <section id="gamesWindow" class="window games-window" aria-labelledby="gamesCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="gamesTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#gamesIcon" /></svg></span><span id="gamesCaption">Games</span>
+          <div class="caption-buttons">
+            <button id="closeGames" class="close" type="button" aria-label="Close Games" title="Close">×</button>
+          </div>
+        </header>
+        <div class="games-list">
+          <button id="startSol"><svg aria-hidden="true"><use href="#cardsIcon" /></svg>Solitaire</button>
+          <button id="startFreecell"><svg aria-hidden="true"><use href="#freecellIcon" /></svg>FreeCell</button>
+          <button id="startMinesweeper"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg>Minesweeper</button>
+          <button id="startChess"><span aria-hidden="true">♞</span>Chess</button>
+        </div>
+      </section>
+      <section id="matchWindow" class="window match-window" aria-labelledby="matchCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="matchTitlebar">
+          <span class="titleicon" aria-hidden="true">♞</span><span id="matchCaption">Chess</span>
+          <div class="caption-buttons">
+            <button id="closeMatch" class="close" type="button" aria-label="Close game">×</button>
+          </div>
+        </header>
+        <div class="match-content">
+          <form id="matchInvite">
+            <label for="matchFriend">Who do you want to play?</label>
+            <input id="matchFriend" placeholder="Their login ID" required maxlength="24" autocomplete="off" autocapitalize="none" />
+            <button>Invite</button>
+          </form>
+          <div id="matchPlayers"></div>
+          <p id="matchStatus" role="status"></p>
+          <div id="matchActions" hidden>
+            <button id="matchAccept" type="button">Accept</button>
+            <button id="matchDecline" type="button">Decline</button>
+          </div>
+          <div id="matchBoard" role="group" aria-label="Game board" hidden></div>
+          <button id="matchLeave" type="button" hidden>Resign</button>
+        </div>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -915,8 +947,6 @@
           <svg><use href="#flask" /></svg> Testing</button
         ><button id="startCalc">
           <svg><use href="#calcIcon" /></svg> Calculator</button
-        ><button id="startSol">
-          <svg><use href="#cardsIcon" /></svg> Solitaire</button
         ><button id="startNotepad" type="button">
           <svg aria-hidden="true"><use href="#noteIcon" /></svg> Notepad</button
         ><button id="startExplorer" type="button">
@@ -928,13 +958,12 @@
           <svg aria-hidden="true"><use href="#browserIcon" /></svg> Browser
         </button>
         <button id="startPaint" type="button"><svg aria-hidden="true"><use href="#paintIcon" /></svg> Paint</button>
-        <button id="startFreecell" type="button"><svg aria-hidden="true"><use href="#freecellIcon" /></svg> FreeCell</button>
-        <button id="startMinesweeper" type="button"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg> Minesweeper</button>
         <button id="startClock" type="button"><svg aria-hidden="true"><use href="#clockIcon" /></svg> Clock</button>
         <button id="startWordpad" type="button"><svg aria-hidden="true"><use href="#wordpadIcon" /></svg> WordPad</button>
         <button id="startRecorder" type="button"><svg aria-hidden="true"><use href="#recorderIcon" /></svg> Sound Recorder</button>
         <button id="startChat" type="button"><svg aria-hidden="true"><use href="#chatIcon" /></svg> Chat</button>
         <button id="startProfile" type="button"><svg aria-hidden="true"><use href="#profileIcon" /></svg> Profile</button>
+        <button id="startGames" type="button"><svg aria-hidden="true"><use href="#gamesIcon" /></svg> Games</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}} <span>{{VERSION}}</span></span>
@@ -1011,12 +1040,23 @@
           <button id="recorderTask" type="button" aria-label="Sound Recorder" title="Sound Recorder" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#recorderIcon" /></svg></button>
           <button id="chatTask" type="button" aria-label="Chat" title="Chat" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#chatIcon" /></svg></button>
           <button id="profileTask" type="button" aria-label="Profile" title="Profile" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#profileIcon" /></svg></button>
+          <button id="gamesTask" type="button" aria-label="Games" title="Games" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#gamesIcon" /></svg></button>
+          <button id="matchTask" type="button" aria-label="Chess" title="Chess" aria-pressed="false" hidden>♞</button>
         </div>
         <button type="button" id="clockLauncher" title="Open Clock" aria-label="Open Clock">
           <time id="clock"></time>
         </button>
       </footer>
     </main>
+    <dialog id="promotion" aria-labelledby="promotionTitle">
+      <h2 id="promotionTitle">Promote pawn</h2>
+      <form method="dialog" class="form-actions">
+        <button value="q">Queen</button>
+        <button value="r">Rook</button>
+        <button value="b">Bishop</button>
+        <button value="n">Knight</button>
+      </form>
+    </dialog>
     <dialog id="incomingCall" aria-labelledby="incomingTitle" aria-describedby="incomingCaller">
       <h2 id="incomingTitle">Incoming call</h2>
       <p id="incomingCaller"></p>

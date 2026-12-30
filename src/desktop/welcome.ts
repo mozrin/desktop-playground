@@ -4,6 +4,7 @@ type ChatPeer = { id: string; name: string };
 type ChatEvent = { from: ChatPeer; kind: string; value: string; call: string; sequence: number };
 type ProfileDetails = { display: string; location: string; about: string };
 type ChatResponse = {
+  game?: MatchView | null;
   error?: string;
   expired?: boolean;
   deleted?: boolean;
