@@ -238,7 +238,7 @@
     }
   };
 
-  const app = makeUtilityWindow("browser", "startBrowser", "browserTitlebar", "closeBrowser", (hide) => {
+  makeUtilityWindow("browser", "startBrowser", "browserTitlebar", "closeBrowser", (hide) => {
     hide();
     for (const tab of tabs) {
       tab.view.close();
@@ -255,20 +255,4 @@
     address.select();
   });
   document.addEventListener("desktop-logout", () => tabs.forEach(tab => tab.view.close()));
-
-  const maximize = $<HTMLButtonElement>("#maxBrowser");
-  function toggleSize() {
-    const expanded = browser.classList.toggle("maximized");
-    const label = translate(expanded ? "Restore" : "Maximize");
-    maximize.title = label;
-    maximize.setAttribute("aria-label", label);
-    maximize.textContent = expanded ? "❐" : "□";
-    app.fit();
-  }
-  maximize.onclick = toggleSize;
-  $("#browserTitlebar").ondblclick = (event) => {
-    if (!(event.target as Element).closest("button")) {
-      toggleSize();
-    }
-  };
 })();

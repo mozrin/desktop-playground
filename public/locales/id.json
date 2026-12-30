@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "Desktop sekarang mendukung 20 bahasa.",
   "Unable to load this language. Try again.": "Tidak dapat menjangkau desktop. Coba lagi.",
   "Move limit: {0}. Free up a cell or column.": "Batas pemindahan: {0} kartu. Kosongkan satu sel atau kolom.",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell menjelaskan alasan pemindahan gagal dan mempertahankan pilihan kartu."
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell menjelaskan alasan pemindahan gagal dan mempertahankan pilihan kartu.",
+  "Double-click any app title bar to maximize or restore the window.": "Klik dua kali bilah judul aplikasi untuk memaksimalkan atau memulihkan jendela."
 }

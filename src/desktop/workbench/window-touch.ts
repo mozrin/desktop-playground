@@ -100,7 +100,7 @@ function setupTouch(node: HTMLElement, isIcon: boolean) {
       if (isIcon || active || fingers.length >= 2) {
         stop(e);
       }
-      if (fingers.length > 2 || (!isIcon && !restored())) {
+      if (fingers.length > 2 || (!isIcon && win.classList.contains("maximized"))) {
         gesture = null;
         return;
       }

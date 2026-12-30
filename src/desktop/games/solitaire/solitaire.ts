@@ -306,22 +306,6 @@
     document.dispatchEvent(new Event("solitaire-hide"));
   }
   bindWindowGeometry(app, $("#solTitlebar"));
-  function maximizeSolitaire() {
-    const maximized = app.classList.toggle("maximized"),
-      b = $<HTMLButtonElement>("#maxSol");
-    if (!maximized) {
-      fitWindow(app);
-    }
-    b.textContent = maximized ? "❐" : "□";
-    b.title = translate(maximized ? "Restore" : "Maximize");
-    b.setAttribute("aria-label", translate(maximized ? "Restore Solitaire" : "Maximize Solitaire"));
-  }
-  $<HTMLButtonElement>("#maxSol").onclick = maximizeSolitaire;
-  $("#solTitlebar").ondblclick = (e: MouseEvent) => {
-    if (!(e.target as Element).closest<HTMLElement>("button")) {
-      maximizeSolitaire();
-    }
-  };
   $<HTMLButtonElement>("#startSol").onclick = show;
   $<HTMLButtonElement>("#closeSol").onclick = close;
   task.onclick = () => (app.classList.contains("front-window") ? close() : show());

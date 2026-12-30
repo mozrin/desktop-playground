@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "El escritorio ahora admite 20 idiomas.",
   "Unable to load this language. Try again.": "No se puede llegar al escritorio. Intentar otra vez.",
   "Move limit: {0}. Free up a cell or column.": "Límite de cartas: {0}. Libera una celda o una columna.",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell explica por qué se bloquea un movimiento y mantiene la secuencia seleccionada."
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell explica por qué se bloquea un movimiento y mantiene la secuencia seleccionada.",
+  "Double-click any app title bar to maximize or restore the window.": "Haz doble clic en la barra de título de cualquier aplicación para maximizar o restaurar la ventana."
 }

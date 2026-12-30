@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "ယခုအခါ ဒက်စ်တော့သည် ဘာသာစကား 20 ကို အသုံးပြုနိုင်ပါပြီ။",
   "Unable to load this language. Try again.": "ဒက်စ်တော့သို့ မရောက်နိုင်ပါ။ ထပ်ကြိုးစားပါ။",
   "Move limit: {0}. Free up a cell or column.": "ကတ် {0} ချပ်အထိ ရွှေ့နိုင်သည်။ နေရာတစ်ခု သို့မဟုတ် ကော်လံတစ်ခုကို လွတ်အောင်လုပ်ပါ။",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell တွင် ရွှေ့မရသည့်အကြောင်းကို ရှင်းပြပြီး ရွေးထားသောကတ်များကို ဆက်လက်ထိန်းထားသည်။"
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell တွင် ရွှေ့မရသည့်အကြောင်းကို ရှင်းပြပြီး ရွေးထားသောကတ်များကို ဆက်လက်ထိန်းထားသည်။",
+  "Double-click any app title bar to maximize or restore the window.": "အက်ပ်၏ ခေါင်းစဉ်ဘားကို နှစ်ချက်နှိပ်၍ ဝင်းဒိုးကို အကျယ်ဆုံးချဲ့ပါ သို့မဟုတ် မူလအရွယ်သို့ ပြန်ထားပါ။"
 }

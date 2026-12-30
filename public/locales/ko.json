@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "이제 데스크탑은 20개 언어를 지원합니다.",
   "Unable to load this language. Try again.": "데스크탑에 연결할 수 없습니다. 다시 시도해 보세요.",
   "Move limit: {0}. Free up a cell or column.": "최대 {0}장까지 이동할 수 있습니다. 셀이나 열을 비우세요.",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell에서 이동할 수 없는 이유를 표시하고 선택한 카드 묶음을 유지합니다."
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell에서 이동할 수 없는 이유를 표시하고 선택한 카드 묶음을 유지합니다.",
+  "Double-click any app title bar to maximize or restore the window.": "앱 제목 표시줄을 두 번 클릭하여 창을 최대화하거나 원래 크기로 복원하세요."
 }

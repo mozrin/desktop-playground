@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "डेस्कटॉप अब 20 भाषाओं को सपोर्ट करता है।",
   "Unable to load this language. Try again.": "डेस्कटॉप तक पहुंचने में असमर्थ. पुनः प्रयास करें।",
   "Move limit: {0}. Free up a cell or column.": "अधिकतम {0} पत्ते चला सकते हैं। एक जगह या कॉलम खाली करें।",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell अब चाल रुकने का कारण बताता है और चुने हुए पत्ते बनाए रखता है।"
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell अब चाल रुकने का कारण बताता है और चुने हुए पत्ते बनाए रखता है।",
+  "Double-click any app title bar to maximize or restore the window.": "विंडो को बड़ा करने या पहले वाले आकार में लौटाने के लिए ऐप के शीर्षक बार पर दो बार क्लिक करें।"
 }

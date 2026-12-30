@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "ขณะนี้เดสก์ท็อปรองรับ 20 ภาษา",
   "Unable to load this language. Try again.": "ไม่สามารถเข้าถึงเดสก์ท็อปได้ ลองอีกครั้ง",
   "Move limit: {0}. Free up a cell or column.": "ย้ายได้สูงสุด {0} ใบ ทำให้ช่องพักหรือคอลัมน์ว่างก่อน",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell อธิบายสาเหตุที่ย้ายไม่ได้และคงชุดไพ่ที่เลือกไว้"
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell อธิบายสาเหตุที่ย้ายไม่ได้และคงชุดไพ่ที่เลือกไว้",
+  "Double-click any app title bar to maximize or restore the window.": "ดับเบิลคลิกแถบชื่อแอปเพื่อขยายหน้าต่างให้เต็มพื้นที่หรือคืนขนาดเดิม"
 }
