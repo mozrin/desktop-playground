@@ -4,7 +4,7 @@
 }
 
 .paint-window.window {
-  grid-template-rows: 44px auto minmax(0, 1fr);
+  grid-template-rows: 44px auto minmax(0, 1fr) auto;
   width: min(850px, 100%);
   height: min(640px, calc(100% - var(--task)));
 }
@@ -36,6 +36,13 @@
 .paint-tools [aria-pressed="true"] {
   background: var(--accent);
   color: white;
+}
+#paintSave {
+  background: var(--accent);
+  color: white;
+}
+#paintStatus:empty {
+  display: none;
 }
 
 #paintColors button {

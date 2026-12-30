@@ -12,7 +12,7 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
   let currentName: string | null = null,
     suggestedFolder = "",
     savedText = "",
-    overwrite: Note | null = null,
+    overwrite: SandboxFile | null = null,
     pending: (() => void) | null = null;
   const dirty = () => editor.value !== savedText;
   function noteTitle() {
@@ -85,7 +85,7 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
       hide();
     }),
   );
-  function saveSucceeded(file: Note) {
+  function saveSucceeded(file: SandboxFile) {
     currentName = file.name;
     savedText = editor.value;
     suggestedFolder = drive.parentOf(file.name);
