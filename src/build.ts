@@ -16,5 +16,9 @@ if (!releaseName) {
 }
 const index = new URL("desktop/index.html", output);
 const html = readFileSync(index, "utf8");
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version)) {
+  throw new Error("Missing desktop version");
+}
 const label = releaseName.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-writeFileSync(index, html.replace("{{RELEASE_NAME}}", () => label));
+writeFileSync(index, html.replace("{{RELEASE_NAME}}", () => label).replace("{{VERSION}}", version));

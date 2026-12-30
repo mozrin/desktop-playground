@@ -114,6 +114,11 @@ function createSandboxExplorer(
     pathBar.scrollLeft = pathBar.scrollWidth;
     up.disabled = !path;
   }
+  function fileInfo(kind?: string) {
+    return kind === "paint"
+      ? { app: "Paint", symbol: "paintIcon", label: "PNG drawing" }
+      : { app: "Notepad", symbol: "noteIcon", label: "Text document" };
+  }
   function render() {
     tree.replaceChildren();
     files.replaceChildren();
@@ -138,16 +143,18 @@ function createSandboxExplorer(
       const entries = drive.children(path);
       const add = (entry: SandboxEntry, isFolder: boolean) => {
         const li = document.createElement("li");
-        const item = button(drive.base(entry.name), null, isFolder ? "yellowFolder" : "noteIcon");
+        const info = fileInfo(entry.kind);
+        const item = button(drive.base(entry.name), null, isFolder ? "yellowFolder" : info.symbol);
         if (isFolder) {
           item.dataset.folder = entry.name;
         } else {
           item.dataset.file = entry.name;
+          item.dataset.kind = entry.kind ?? "";
         }
         const open = () => (isFolder ? navigate(entry.name) : actions.openFile(entry.name));
         item.onclick = open;
         const type = document.createElement("span");
-        type.textContent = isFolder ? "File folder" : "Text document";
+        type.textContent = isFolder ? "File folder" : info.label;
         li.append(item, type);
         table.append(li);
       };
@@ -213,7 +220,8 @@ function createSandboxExplorer(
   }
   function openMenu(event: MouseEvent) {
     const folder = (event.target as Element).closest<HTMLElement>("[data-folder]")?.dataset.folder;
-    const file = (event.target as Element).closest<HTMLElement>("[data-file]")?.dataset.file;
+    const fileButton = (event.target as Element).closest<HTMLElement>("[data-file]");
+    const file = fileButton?.dataset.file;
     const destination = folder ?? path;
     event.preventDefault();
     returnFocus =
@@ -232,7 +240,8 @@ function createSandboxExplorer(
       menu.append(b);
     };
     if (file) {
-      add("Open in Notepad", () => actions.openFile(file), "noteIcon");
+      const info = fileInfo(fileButton?.dataset.kind);
+      add("Open in " + info.app, () => actions.openFile(file), info.symbol);
     } else {
       if (folder !== undefined && folder !== path) {
         add("Open", () => navigate(folder), "yellowFolder");

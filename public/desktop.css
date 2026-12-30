@@ -484,6 +484,11 @@ td button {
   padding-inline: 15px;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+}
+.release-name span {
+  margin-left: 4px;
+  font-weight: 400;
 }
 .dock {
   display: flex;

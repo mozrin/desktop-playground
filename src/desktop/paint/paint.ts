@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  makeUtilityWindow("paint", "startPaint", "paintTitlebar", "closePaint");
+  const app = makeUtilityWindow("paint", "startPaint", "paintTitlebar", "closePaint");
   const canvas = $<HTMLCanvasElement>("#paintCanvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
   const { width, height } = canvas;
@@ -20,6 +20,54 @@
     ctx.fillRect(0, 0, width, height);
   }
   clear();
+  const status = $("#paintStatus");
+  let current: SandboxDocument | undefined;
+  let dirty = false;
+  let opening = 0;
+
+  function updateFile(file: SandboxDocument) {
+    current = file;
+    dirty = false;
+    $("#paintCaption").textContent = drive.base(file.name) + " — Paint";
+    status.textContent = "S:\\" + file.name.replaceAll("/", "\\");
+  }
+
+  $("#paintOpen").onclick = () => showExplorer();
+  $("#paintSave").onclick = () => {
+    try {
+      saveSandboxDocument("paint", canvas.toDataURL("image/png"), current, updateFile);
+    } catch (error) {
+      status.textContent = (error as Error).message;
+    }
+  };
+  document.addEventListener("paint-open-file", async event => {
+    const file: SandboxDocument = (event as CustomEvent<SandboxDocument>).detail;
+    if (dirty && !window.confirm("Discard unsaved changes to this drawing?")) {
+      return;
+    }
+    const request = ++opening;
+    try {
+      if (!file.text.startsWith("data:image/png;base64,")) {
+        throw new Error("Invalid drawing");
+      }
+      const image = new Image();
+      image.src = file.text;
+      await image.decode();
+      if (request !== opening || stroke) {
+        return;
+      }
+      if (image.width !== width || image.height !== height) {
+        throw new Error("Invalid dimensions");
+      }
+      ctx.drawImage(image, 0, 0);
+      history.length = 0;
+      undo.disabled = true;
+      updateFile(file);
+      app.show();
+    } catch {
+      $("#explorerStatus").textContent = "Unable to open this drawing.";
+    }
+  });
 
   function select(button: HTMLButtonElement) {
     for (const item of button.parentElement!.children) {
@@ -47,6 +95,8 @@
   }
 
   function remember(before: ImageData) {
+    dirty = true;
+    opening++;
     history.push(before);
     if (history.length > 12) {
       history.shift();
@@ -56,6 +106,8 @@
   undo.onclick = () => {
     const previous = history.pop();
     if (previous) {
+      dirty = true;
+      opening++;
       ctx.putImageData(previous, 0, 0);
     }
     undo.disabled = !history.length;
