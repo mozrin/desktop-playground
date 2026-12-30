@@ -143,6 +143,9 @@ svg {
   right: 16px;
   top: calc(50px + var(--row) * 76px);
 }
+.shortcut:nth-of-type(n + 17) {
+  right: 108px;
+}
 @media (max-width: 680px), (max-height: 560px) {
   #desktop {
     --icon-x: min(104px, calc((100vw - 12px) / var(--columns)));
@@ -472,6 +475,7 @@ td button {
   backdrop-filter: blur(22px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   color: #203552;
 }
@@ -509,6 +513,9 @@ td button {
 }
 #clockLauncher {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  height: 100%;
   margin-right: 8px;
   background: transparent;
   border: 0;
@@ -517,6 +524,9 @@ td button {
   text-align: right;
   white-space: pre-line;
   line-height: 1.35;
+}
+#clock {
+  display: block;
 }
 @media (max-width: 960px) {
   #clockLauncher {

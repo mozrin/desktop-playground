@@ -4,7 +4,9 @@ Open [Desktop Playground](https://desktop-playground.mozrin.com) to try a Window
 
 Draw in **Paint**, play **FreeCell** or **Minesweeper**, run a timer in **Clock**, format a note in **WordPad** or capture a clip in **Sound Recorder**. The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki) includes a quick tour, app guides and setup instructions.
 
-Sign in with a username and share it with a friend. In **Chat**, enter their login ID to send a message or start a voice or video call. Names are unique during a session and anyone can claim an available name. Messages stay in the open desktop and calls use direct WebRTC connections. Some networks block direct calls.
+Sign in with a username and share it with a friend. In **Chat**, enter their login ID to send a message or start a voice or video call. Messages stay in the open desktop and calls use direct WebRTC connections. Some networks block direct calls.
+
+**Profile** saves your display name, location and bio in the server’s `profiles` volume. The browser remembers your account with a private token. Use **Delete user** to release your login ID before clearing browser data. Losing the token means losing access to that account.
 
 ## Run the site
 

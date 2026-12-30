@@ -79,7 +79,11 @@
     } else {
       active.frame.title = "Website at " + url.hostname;
       const destination = new URL(url);
-      if (destination.origin === location.origin && destination.pathname === "/") {
+      const desktop = destination.origin === location.origin && destination.pathname === "/";
+      active.frame.setAttribute("sandbox", desktop
+        ? "allow-scripts allow-forms allow-same-origin"
+        : "allow-scripts allow-forms");
+      if (desktop) {
         // Give each nested desktop a distinct URL so repeated frames can load.
         destination.searchParams.set("desktop", crypto.randomUUID());
       }

@@ -7,6 +7,8 @@ services:
       context: .
       dockerfile: .docker/website/website.Dockerfile
     restart: unless-stopped
+    volumes:
+      - profiles:/app/profiles
     networks:
       - appnet
     healthcheck:
@@ -32,3 +34,6 @@ services:
 
 networks:
   appnet:
+
+volumes:
+  profiles:

@@ -2,11 +2,15 @@
 
 type ChatPeer = { id: string; name: string };
 type ChatEvent = { from: ChatPeer; kind: string; value: string; call: string; sequence: number };
+type ProfileDetails = { display: string; location: string; about: string };
 type ChatResponse = {
   error?: string;
   expired?: boolean;
+  deleted?: boolean;
   token?: string;
   peer?: ChatPeer;
+  cursor?: number;
+  details?: ProfileDetails;
   events?: ChatEvent[];
   offline?: string[];
 };
@@ -16,60 +20,61 @@ const desktopSession = (() => {
   const form = $<HTMLFormElement>("#desktopLogin");
   const input = $<HTMLInputElement>("#loginName");
   const error = $("#loginError");
+  const pageId = crypto.randomUUID();
+  const embedded = window.self !== window.top;
+  const key = "desktop-playground:user" + (embedded ? ":" + location.search : "");
+  const storage = embedded ? sessionStorage : localStorage;
   let token = "";
+  let cursor = 0;
+  let details: ProfileDetails | undefined;
 
   async function request(action: string, fields: Record<string, unknown> = {}) {
+    const current = token;
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, token, ...fields }),
+      body: JSON.stringify({ action, token, pageId, ...fields }),
       signal: AbortSignal.timeout(10000),
-      keepalive: action === "logout",
+      keepalive: action === "disconnect",
     });
     if (!response.ok) {
       throw new Error("Desktop unavailable");
     }
     const result: ChatResponse = await response.json();
-    if (result.expired && token) {
-      signOut("Your session ended. Sign in again.");
+    if (current === token && (result.expired || result.deleted)) {
+      if (storage.getItem(key) === token) {
+        storage.removeItem(key);
+      }
+      token = "";
+      location.reload();
+    }
+    if (current === token && result.details) {
+      details = result.details;
     }
     return result;
   }
 
-  function signOut(message = "") {
-    if (token) {
-      void request("logout").catch(() => {});
-      token = "";
-    }
-    document.dispatchEvent(new Event("desktop-logout"));
-    setStart(false);
-    error.textContent = message;
-    error.hidden = !message;
-    input.value = "";
-    if (!welcome.open) {
-      welcome.showModal();
-    }
-  }
-
-  welcome.addEventListener("cancel", event => event.preventDefault());
-  form.onsubmit = async event => {
-    event.preventDefault();
+  async function enter(contact = false) {
     if (input.disabled) {
       return;
     }
     input.disabled = true;
     error.hidden = true;
     try {
-      const result = await request("login", { name: input.value.trim() });
-      if (result.token && result.peer) {
-        token = result.token;
-        $("#chatSelf").textContent = result.peer.name;
+      const result = token ? await request("resume") : await request("login", { name: input.value.trim() });
+      if (result.peer) {
+        if (result.token) {
+          token = result.token;
+          storage.setItem(key, token);
+        }
+        cursor = result.cursor ?? 0;
+        $("#chatSelf").textContent = $("#profileName").textContent = result.peer.name;
         welcome.close();
         document.dispatchEvent(new Event("desktop-login"));
-        if (event.submitter === $("#welcomeContact")) {
+        if (contact) {
           document.dispatchEvent(new Event("contact-hiring"));
         }
-      } else {
+      } else if (!result.expired) {
         error.textContent = result.error ?? "Sign-in failed.";
         error.hidden = false;
       }
@@ -82,12 +87,42 @@ const desktopSession = (() => {
         input.focus();
       }
     }
+  }
+
+  welcome.addEventListener("cancel", event => event.preventDefault());
+  form.onsubmit = event => {
+    event.preventDefault();
+    void enter(event.submitter === $("#welcomeContact"));
   };
+  addEventListener("storage", event => {
+    if (event.key === key && event.newValue !== token) {
+      location.reload();
+    }
+  });
   addEventListener("pagehide", () => {
     if (token) {
-      signOut();
+      document.dispatchEvent(new Event("desktop-logout"));
+      void request("disconnect").catch(() => {});
+    }
+  });
+  addEventListener("pageshow", event => {
+    if (event.persisted) {
+      location.reload();
     }
   });
   welcome.showModal();
-  return { request };
+  try {
+    token = storage.getItem(key) ?? "";
+    if (token) {
+      input.required = false;
+      void enter();
+    } else {
+      storage.setItem(key, "");
+    }
+  } catch {
+    error.textContent = "Allow site storage to keep your login ID.";
+    error.hidden = false;
+    input.disabled = true;
+  }
+  return { request, get cursor() { return cursor; }, get details() { return details; } };
 })();

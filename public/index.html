@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="wordpad.css?v=0.10.0" />
     <link rel="stylesheet" href="recorder.css?v=0.11.0" />
     <link rel="stylesheet" href="chat.css?v=0.12.0" />
+    <link rel="stylesheet" href="profile.css?v=0.13.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -26,7 +27,7 @@
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js?v=0.12.0" defer></script>
+    <script src="window-manager.js?v=0.13.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
@@ -38,7 +39,7 @@
     <script src="notepad.js" defer></script>
     <script src="sandbox-apps.js" defer></script>
     <script src="contact.js?v=0.6.0" defer></script>
-    <script src="browser.js?v=0.3.0" defer></script>
+    <script src="browser.js?v=0.13.0" defer></script>
     <script src="paint.js?v=0.5.0" defer></script>
     <script src="welcome.js?v=0.12.0" defer></script>
     <script src="freecell.js?v=0.7.0" defer></script>
@@ -48,6 +49,7 @@
     <script src="recorder.js?v=0.11.0" defer></script>
     <script src="chat-call.js?v=0.12.0" defer></script>
     <script src="chat.js?v=0.12.0" defer></script>
+    <script src="profile.js?v=0.13.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -130,6 +132,7 @@
         <symbol id="wordpadIcon" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></symbol>
         <symbol id="recorderIcon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
         <symbol id="chatIcon" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3zM7 9h10M7 12h6"/></symbol>
+        <symbol id="profileIcon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0z"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -201,6 +204,9 @@
       </button>
       <button class="shortcut shortcut-chat" id="chatShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#chatIcon" /></svg></span><span>Chat</span>
+      </button>
+      <button class="shortcut shortcut-profile" id="profileShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#profileIcon" /></svg></span><span>Profile</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -865,6 +871,37 @@
           </form>
         </div>
       </section>
+      <section id="profileWindow" class="window profile-window" aria-labelledby="profileCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="profileTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#profileIcon" /></svg></span><span id="profileCaption">Profile</span>
+          <div class="caption-buttons">
+            <button id="closeProfile" class="close" type="button" aria-label="Close Profile" title="Close">×</button>
+          </div>
+        </header>
+        <form id="profileForm" class="profile-content">
+          <div class="profile-id">
+            <span>Login ID</span>
+            <strong id="profileName"></strong>
+          </div>
+          <label>Display name<input id="profileDisplay" maxlength="48" autocomplete="nickname" /></label>
+          <label>Location<input id="profileLocation" maxlength="64" autocomplete="off" /></label>
+          <label>About me<textarea id="profileAbout" rows="3" maxlength="280"></textarea></label>
+          <div class="profile-actions">
+            <button id="profileSave">Save changes</button>
+            <button type="button" id="profileDelete">Delete user</button>
+          </div>
+          <p id="profileStatus" role="status"></p>
+          <dialog id="deleteUser" aria-labelledby="deleteTitle">
+            <h2 id="deleteTitle">Delete your user?</h2>
+            <p>This permanently deletes your profile and releases <strong id="deleteName"></strong>. Your local desktop files and settings stay on this device.</p>
+            <div class="profile-actions">
+              <button type="button" id="deleteCancel" autofocus>Cancel</button>
+              <button type="button" id="deleteConfirm">Delete user</button>
+            </div>
+            <p id="deleteError" role="alert"></p>
+          </dialog>
+        </form>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -894,6 +931,7 @@
         <button id="startWordpad" type="button"><svg aria-hidden="true"><use href="#wordpadIcon" /></svg> WordPad</button>
         <button id="startRecorder" type="button"><svg aria-hidden="true"><use href="#recorderIcon" /></svg> Sound Recorder</button>
         <button id="startChat" type="button"><svg aria-hidden="true"><use href="#chatIcon" /></svg> Chat</button>
+        <button id="startProfile" type="button"><svg aria-hidden="true"><use href="#profileIcon" /></svg> Profile</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}}</span>
@@ -969,6 +1007,7 @@
           <button id="wordpadTask" type="button" aria-label="WordPad" title="WordPad" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#wordpadIcon" /></svg></button>
           <button id="recorderTask" type="button" aria-label="Sound Recorder" title="Sound Recorder" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#recorderIcon" /></svg></button>
           <button id="chatTask" type="button" aria-label="Chat" title="Chat" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#chatIcon" /></svg></button>
+          <button id="profileTask" type="button" aria-label="Profile" title="Profile" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#profileIcon" /></svg></button>
         </div>
         <button type="button" id="clockLauncher" title="Open Clock" aria-label="Open Clock">
           <time id="clock"></time>
@@ -986,7 +1025,7 @@
       <form id="desktopLogin">
         <label for="loginName">Username</label>
         <input id="loginName" autofocus required minlength="1" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="loginHelp" />
-        <p id="loginHelp">Share this login ID with friends to chat. Names are unique while signed in. Anyone can claim an available name.</p>
+        <p id="loginHelp">Share this login ID with friends to chat. This browser remembers your user. Delete it in Profile to release the name.</p>
         <p id="loginError" role="alert" hidden></p>
         <button id="enterDesktop">Sign in to the desktop <span aria-hidden="true">→</span></button>
         <div class="welcome-contact">
