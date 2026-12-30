@@ -63,7 +63,7 @@ function localize(root: ParentNode) {
     const original = node.textContent ?? "";
     const key = original.trim().replace(/\s+/g, " ");
     if (fixedLabels.has(key) || key.startsWith("GitHub:") || key.length < 2 || !/[a-z]/i.test(key) ||
-        node.parentElement?.closest("script,svg,[translate=no],.release-name,#aboutRelease")) {
+        node.parentElement?.closest("script,svg,[translate=no],.release-name")) {
       continue;
     }
     if (node.parentElement instanceof HTMLOptionElement && !node.parentElement.hasAttribute("value")) {
