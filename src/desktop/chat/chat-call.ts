@@ -6,27 +6,56 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
   const remote = $<HTMLVideoElement>("#chatRemote");
   const local = $<HTMLVideoElement>("#chatLocal");
   const media = $(".chat-media");
-  const answer = $("#chatAnswer");
+  const prompt = $<HTMLDialogElement>("#incomingCall");
   const mute = $("#chatMute");
   const camera = $("#chatCamera");
-  const end = $("#chatEnd");
+  const access = $("#mediaAccess");
+
   type Call = {
     peer: ChatPeer;
     id: string;
     video: boolean;
-    offer?: string;
+    incoming: boolean;
+    timer: number;
     stream?: MediaStream;
     connection?: RTCPeerConnection;
-    timer: number;
+    pending: RTCIceCandidateInit[];
+    outgoing: Promise<void>;
+    incomingSignals: Promise<void>;
   };
   let active: Call | undefined;
+
+  function permissionError(error: unknown) {
+    if (!navigator.mediaDevices) {
+      return "Calls require HTTPS and a browser with camera and microphone support.";
+    }
+    if (error instanceof DOMException && error.name === "NotFoundError") {
+      return "Check that your camera and microphone are connected.";
+    }
+    if (error instanceof DOMException && error.name === "NotReadableError") {
+      return "Another app may be using your camera or microphone.";
+    }
+    return "Allow camera and microphone access in your browser’s site settings, then try again.";
+  }
+
+  async function checkMedia() {
+    access.textContent = "Allow camera and microphone access for calls.";
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+      stream.getTracks().forEach(track => track.stop());
+      access.textContent = "";
+    } catch (error) {
+      access.textContent = permissionError(error);
+      report(access.textContent);
+    }
+  }
 
   async function signal(call: Call, kind: string, value = "") {
     const result = await desktopSession.request("send", {
       to: call.peer.id, kind, call: call.id, value,
     });
     if (result.error || result.expired) {
-      throw new Error("Call unavailable");
+      throw new Error(result.error ?? "Session ended.");
     }
   }
 
@@ -37,6 +66,7 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
     }
     active = undefined;
     clearTimeout(call.timer);
+    prompt.close();
     call.stream?.getTracks().forEach(track => track.stop());
     call.connection?.close();
     remote.srcObject = null;
@@ -48,87 +78,131 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
     }
   }
 
-  function begin(peer: ChatPeer, video: boolean, incoming?: ChatEvent) {
+  function fail(call: Call, message: string) {
+    if (active === call) {
+      stop(message);
+    }
+  }
+
+  function begin(peer: ChatPeer, video: boolean, invite?: ChatEvent) {
     const call: Call = {
-      peer, video, id: incoming?.call ?? crypto.randomUUID(), offer: incoming?.value,
-      timer: window.setTimeout(() => stop("Call timed out."), 45000),
+      peer, video, id: invite?.call ?? crypto.randomUUID(), incoming: !!invite,
+      pending: [], outgoing: Promise.resolve(), incomingSignals: Promise.resolve(),
+      timer: window.setTimeout(() => stop("No answer."), 45000),
     };
     active = call;
-    report("");
-    panel.hidden = false;
-    media.hidden = true;
-    mute.hidden = camera.hidden = true;
-    answer.hidden = !incoming;
-    end.textContent = incoming ? "Decline" : "End call";
-    status.textContent = (incoming ? "Incoming " : "Starting ") +
-      (video ? "video" : "voice") + " call · " + peer.name;
+    if (invite) {
+      $("#incomingTitle").textContent = video ? "Incoming video call" : "Incoming voice call";
+      $("#incomingCaller").textContent = peer.name + " is calling you.";
+      prompt.showModal();
+    } else {
+      report("");
+      panel.hidden = false;
+      media.hidden = mute.hidden = camera.hidden = true;
+      status.textContent = "Calling " + peer.name + "…";
+      void signal(call, video ? "video" : "voice").catch(error => fail(call, error.message));
+    }
     return call;
   }
 
-  async function connect(call: Call) {
-    answer.hidden = true;
-    end.textContent = "End call";
-    status.textContent = "Connecting · " + call.peer.name;
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: call.video });
+  function queueSignal(call: Call, kind: string, value: string) {
+    call.outgoing = call.outgoing.then(async () => {
+      if (active === call) {
+        await signal(call, kind, value);
+      }
+    }).catch(() => fail(call, "Unable to send call details. Try again."));
+  }
+
+  function connectionFor(call: Call) {
+    const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.cloudflare.com:3478" }] });
+    call.connection = pc;
+    pc.onicecandidate = event => {
+      if (event.candidate) {
+        queueSignal(call, "candidate", JSON.stringify(event.candidate.toJSON()));
+      }
+    };
+    pc.ontrack = event => {
+      if (active === call) {
+        remote.srcObject = event.streams[0] ?? new MediaStream([event.track]);
+        void remote.play().catch(() => report("Tap the call to play audio."));
+      }
+    };
+    pc.onconnectionstatechange = () => {
       if (active !== call) {
-        stream.getTracks().forEach(track => track.stop());
         return;
       }
-      call.stream = stream;
-      mute.hidden = false;
-      mute.textContent = "Mute";
-      camera.hidden = !call.video;
-      camera.textContent = "Camera off";
-      media.hidden = !call.video;
-      local.srcObject = call.video ? stream : null;
-      const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.cloudflare.com:3478" }] });
-      call.connection = pc;
-      pc.ontrack = event => {
-        if (active === call) {
-          remote.srcObject = event.streams[0];
-          void remote.play().catch(() => report("Tap the call to play audio."));
-        }
-      };
-      pc.onconnectionstatechange = () => {
-        if (active !== call) {
-          return;
-        }
-        if (pc.connectionState === "connected") {
-          clearTimeout(call.timer);
-          status.textContent = (call.video ? "Video" : "Voice") + " call · " + call.peer.name;
-        } else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") {
-          stop("Call disconnected.");
-        }
-      };
-      for (const track of stream.getTracks()) {
-        pc.addTrack(track, stream);
+      if (pc.connectionState === "connected") {
+        clearTimeout(call.timer);
+        status.textContent = (call.video ? "Video" : "Voice") + " call · " + call.peer.name;
+      } else if (pc.connectionState === "disconnected") {
+        status.textContent = "Reconnecting · " + call.peer.name;
+        clearTimeout(call.timer);
+        call.timer = window.setTimeout(() => stop("Call disconnected."), 15000);
+      } else if (pc.connectionState === "failed") {
+        stop("Couldn’t connect directly. Try another network or continue by text.");
       }
-      if (call.offer) {
-        await pc.setRemoteDescription({ type: "offer", sdp: call.offer });
+    };
+    return pc;
+  }
+
+  async function connect(call: Call) {
+    clearTimeout(call.timer);
+    call.timer = window.setTimeout(() => stop("Connection timed out. Check permissions and network."), 45000);
+    panel.hidden = false;
+    media.hidden = mute.hidden = camera.hidden = true;
+    status.textContent = "Connecting · " + call.peer.name;
+    const pc = connectionFor(call);
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: call.video });
+    if (active !== call) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    call.stream = stream;
+    mute.hidden = false;
+    mute.textContent = "Mute";
+    camera.hidden = !call.video;
+    camera.textContent = "Camera off";
+    media.hidden = !call.video;
+    local.srcObject = call.video ? stream : null;
+    for (const track of stream.getTracks()) {
+      pc.addTrack(track, stream);
+    }
+    if (call.incoming) {
+      await signal(call, "accept");
+    } else {
+      await pc.setLocalDescription(await pc.createOffer());
+      queueSignal(call, "offer", pc.localDescription!.sdp);
+    }
+  }
+
+  async function negotiate(call: Call, event: ChatEvent) {
+    if (active !== call) {
+      return;
+    }
+    if (event.kind === "accept" && !call.incoming && !call.connection) {
+      await connect(call);
+      return;
+    }
+    const pc = call.connection;
+    if (!pc) {
+      return;
+    }
+    if (event.kind === "candidate") {
+      const candidate: RTCIceCandidateInit = JSON.parse(event.value);
+      if (pc.remoteDescription) {
+        await pc.addIceCandidate(candidate);
+      } else {
+        call.pending.push(candidate);
       }
-      await pc.setLocalDescription();
-      if (pc.iceGatheringState !== "complete") {
-        await new Promise<void>(resolve => {
-          const timeout = setTimeout(resolve, 5000);
-          pc.onicegatheringstatechange = () => {
-            if (pc.iceGatheringState === "complete") {
-              clearTimeout(timeout);
-              resolve();
-            }
-          };
-        });
+    } else if (event.kind === (call.incoming ? "offer" : "answer") && !pc.remoteDescription) {
+      await pc.setRemoteDescription({ type: event.kind, sdp: event.value });
+      for (const candidate of call.pending) {
+        await pc.addIceCandidate(candidate);
       }
-      if (active === call && pc.localDescription) {
-        await signal(call, call.offer ? "answer" : call.video ? "video" : "voice", pc.localDescription.sdp);
-        if (active === call && !call.offer && !pc.remoteDescription) {
-          status.textContent = "Calling " + call.peer.name + "…";
-        }
-      }
-    } catch {
-      if (active === call) {
-        stop(call.stream ? "Unable to connect the call." : call.video ?
-          "Allow microphone and camera access to call." : "Allow microphone access to call.");
+      call.pending.length = 0;
+      if (call.incoming) {
+        await pc.setLocalDescription(await pc.createAnswer());
+        queueSignal(call, "answer", pc.localDescription!.sdp);
       }
     }
   }
@@ -136,28 +210,43 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
   function receive(event: ChatEvent) {
     if (event.kind === "voice" || event.kind === "video") {
       if (active) {
-        void signal({ peer: event.from, id: event.call, video: false, timer: 0 }, "end").catch(() => {});
-        return;
+        void desktopSession.request("send", {
+          to: event.from.id, kind: "decline", call: event.call, value: "",
+        }).catch(() => {});
+      } else {
+        begin(event.from, event.kind === "video", event);
       }
-      show(event.from);
-      begin(event.from, event.kind === "video", event);
-    } else if (active && active.id === event.call && active.peer.id === event.from.id) {
-      const call = active;
-      if (event.kind === "end") {
-        stop("Call ended.", false);
-      } else if (event.kind === "answer" && !call.offer) {
-        void call.connection?.setRemoteDescription({ type: "answer", sdp: event.value }).catch(() => {
-          if (active === call) {
-            stop("Unable to connect the call.");
-          }
-        });
-      }
+      return;
+    }
+    const call = active;
+    if (!call || call.id !== event.call || call.peer.id !== event.from.id) {
+      return;
+    }
+    if (event.kind === "end" || event.kind === "decline") {
+      stop(event.kind === "decline" ? "Call declined." : "Call ended.", false);
+    } else if (event.kind === "handled" && prompt.open) {
+      stop("Answered on another desktop.", false);
+    } else {
+      call.incomingSignals = call.incomingSignals.then(() => negotiate(call, event)).catch(error => {
+        fail(call, call.stream ? "Unable to connect the call." : permissionError(error));
+      });
     }
   }
 
-  answer.onclick = () => {
-    if (active && !active.stream) {
-      void connect(active);
+  prompt.addEventListener("cancel", event => event.preventDefault());
+  $("#chatAnswer").onclick = () => {
+    if (active && prompt.open) {
+      const call = active;
+      prompt.close();
+      show(call.peer);
+      void connect(call).catch(error => fail(call, call.stream ? "Unable to connect the call." : permissionError(error)));
+    }
+  };
+  $("#chatIgnore").onclick = () => stop("", false);
+  $("#chatDecline").onclick = () => {
+    if (active && prompt.open) {
+      void signal(active, "decline").catch(() => {});
+      stop("", false);
     }
   };
   mute.onclick = () => {
@@ -179,8 +268,9 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
       void remote.play().catch(() => report("Unable to play audio."));
     }
   };
-  end.onclick = () => stop("Call ended.");
+  $("#chatEnd").onclick = () => stop("Call ended.");
   document.addEventListener("chat-hide", () => stop());
+  void checkMedia();
   return {
     stop, receive,
     start(peer: ChatPeer, video: boolean) {
@@ -189,12 +279,12 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
       } else if (!navigator.mediaDevices || !window.RTCPeerConnection) {
         report("Calls require HTTPS and a browser with media support.");
       } else {
-        void connect(begin(peer, video));
+        begin(peer, video);
       }
     },
     offline(ids: string[]) {
       if (active && ids.includes(active.peer.id)) {
-        stop("The other person signed out.", false);
+        stop("The other person went offline.", false);
       }
     },
   };

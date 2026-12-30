@@ -115,6 +115,43 @@
   background: #b12b3a;
 }
 
+#incomingCall {
+  width: min(380px, calc(100% - 24px));
+  border-top: 4px solid var(--accent);
+}
+
+#incomingCall::backdrop {
+  background: #071c3c8c;
+  backdrop-filter: blur(5px);
+}
+
+#incomingCaller {
+  overflow-wrap: anywhere;
+}
+
+#incomingCall .form-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+#chatAnswer,
+#chatDecline {
+  color: white;
+  background: var(--accent);
+}
+
+#chatDecline {
+  background: #b12b3a;
+}
+
+#mediaAccess {
+  font-size: 14px;
+}
+
+#mediaAccess:empty {
+  display: none;
+}
+
 .chat-media {
   position: relative;
   background: #101d32;

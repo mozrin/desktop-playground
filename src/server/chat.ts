@@ -45,17 +45,23 @@ function deliver(sender: Session, data: Record<string, unknown>) {
   }
   const valid = kind === "text"
     ? value.trim().length > 0 && value.length <= 2000 && call === ""
-    : ["voice", "video", "answer", "end"].includes(kind) && call.length === 36 &&
-      value.length <= 16000 && (kind === "end" ? value === "" : value.startsWith("v=0"));
+    : call.length === 36 && (
+      (["voice", "video", "accept", "decline", "end"].includes(kind) && value === "") ||
+      (["offer", "answer"].includes(kind) && value.startsWith("v=0") && value.length <= 16000) ||
+      (kind === "candidate" && value.startsWith("{") && value.length <= 2048)
+    );
   if (!valid) {
     return { error: "Invalid message." };
   }
   const now = Date.now();
   sender.sent = sender.sent.filter(time => now - time < 10_000);
-  if (sender.sent.length >= 30 || recipient.queue.length >= 100) {
+  if (sender.sent.length >= 60 || recipient.queue.length >= 100) {
     return { error: "Please wait a moment before sending again." };
   }
   sender.sent.push(now);
+  if (kind === "accept" || kind === "decline") {
+    sender.queue.push({ from: recipient.peer, kind: "handled", value: "", call, sequence: sender.next++ });
+  }
   recipient.queue.push({ from: sender.peer, kind, value, call, sequence: recipient.next++ });
   return {};
 }

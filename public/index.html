@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="clock.css?v=0.9.0" />
     <link rel="stylesheet" href="wordpad.css?v=0.15.0" />
     <link rel="stylesheet" href="recorder.css?v=0.11.0" />
-    <link rel="stylesheet" href="chat.css?v=0.12.0" />
+    <link rel="stylesheet" href="chat.css?v=0.16.0" />
     <link rel="stylesheet" href="profile.css?v=0.13.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
@@ -47,8 +47,8 @@
     <script src="clock.js?v=0.9.0" defer></script>
     <script src="wordpad.js?v=0.15.0" defer></script>
     <script src="recorder.js?v=0.11.0" defer></script>
-    <script src="chat-call.js?v=0.12.0" defer></script>
-    <script src="chat.js?v=0.12.0" defer></script>
+    <script src="chat-call.js?v=0.16.0" defer></script>
+    <script src="chat.js?v=0.16.0" defer></script>
     <script src="profile.js?v=0.13.0" defer></script>
   </head>
   <body>
@@ -861,7 +861,6 @@
               <video id="chatLocal" muted autoplay playsinline></video>
             </div>
             <div class="chat-row">
-              <button type="button" id="chatAnswer" hidden>Answer</button>
               <button type="button" id="chatMute" hidden>Mute</button>
               <button type="button" id="chatCamera" hidden>Camera off</button>
               <button type="button" id="chatEnd">End call</button>
@@ -1018,6 +1017,15 @@
         </button>
       </footer>
     </main>
+    <dialog id="incomingCall" aria-labelledby="incomingTitle" aria-describedby="incomingCaller">
+      <h2 id="incomingTitle">Incoming call</h2>
+      <p id="incomingCaller"></p>
+      <div class="form-actions">
+        <button id="chatAnswer" type="button" autofocus>Answer</button>
+        <button id="chatIgnore" type="button">Ignore</button>
+        <button id="chatDecline" type="button">Decline</button>
+      </div>
+    </dialog>
     <dialog id="welcome" aria-labelledby="welcomeTitle">
       <div class="welcome-signature">
         <img src="workbench.svg" width="38" height="38" alt="" />
@@ -1031,6 +1039,7 @@
         <input id="loginName" autofocus required minlength="1" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="loginHelp" />
         <p id="loginHelp">Share this login ID with friends to chat. This browser remembers your user. Delete it in Profile to release the name.</p>
         <p id="loginError" role="alert" hidden></p>
+        <p id="mediaAccess" role="status"></p>
         <button id="enterDesktop">Sign in to the desktop <span aria-hidden="true">→</span></button>
         <div class="welcome-contact">
           <span>Interested in hiring me?</span>
