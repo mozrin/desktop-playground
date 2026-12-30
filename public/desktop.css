@@ -141,7 +141,7 @@ svg {
 .shortcut:nth-of-type(n + 11) {
   left: auto;
   right: 16px;
-  top: calc(78px + var(--row) * 81px);
+  top: calc(50px + var(--row) * 76px);
 }
 @media (max-width: 680px), (max-height: 560px) {
   #desktop {
@@ -518,7 +518,7 @@ td button {
   white-space: pre-line;
   line-height: 1.35;
 }
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   #clockLauncher {
     display: none;
   }
@@ -540,6 +540,8 @@ td button {
 }
 .start-menu {
   position: absolute;
+  max-height: calc(100% - var(--task) - 20px);
+  overflow-y: auto;
   left: 50%;
   transform: translateX(-50%);
   bottom: calc(var(--task) + 10px);

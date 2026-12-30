@@ -4,6 +4,8 @@ Open [Desktop Playground](https://desktop-playground.mozrin.com) to try a Window
 
 Draw in **Paint**, play **FreeCell** or **Minesweeper**, run a timer in **Clock**, format a note in **WordPad** or capture a clip in **Sound Recorder**. The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki) includes a quick tour, app guides and setup instructions.
 
+Sign in with a username and share it with a friend. In **Chat**, enter their login ID to send a message or start a voice or video call. Names are unique during a session and anyone can claim an available name. Messages stay in the open desktop and calls use direct WebRTC connections. Some networks block direct calls.
+
 ## Run the site
 
 Copy `.env.example` to `.env` and supply the dedicated Cloudflare Tunnel token. Configure the approved hostname to route to `http://desktop-playground_website:3000`. Run `docker compose up -d --build` and check `docker compose ps`. The Node website serves `/healthz` on the internal network.

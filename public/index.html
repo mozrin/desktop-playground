@@ -6,26 +6,27 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark light" />
     <title>Desktop Playground</title>
-    <link rel="stylesheet" href="desktop.css?v=0.9.0" />
+    <link rel="stylesheet" href="desktop.css?v=0.12.0" />
     <link rel="stylesheet" href="sandbox-apps.css?v=0.5.0" />
     <link rel="stylesheet" href="app-layout.css" />
     <link rel="stylesheet" href="contact.css?v=0.5.0" />
     <link rel="stylesheet" href="browser.css?v=0.5.0" />
     <link rel="stylesheet" href="paint.css?v=0.5.0" />
-    <link rel="stylesheet" href="welcome.css?v=0.6.0" />
+    <link rel="stylesheet" href="welcome.css?v=0.12.0" />
     <link rel="stylesheet" href="freecell.css?v=0.7.0" />
     <link rel="stylesheet" href="minesweeper.css?v=0.8.0" />
     <link rel="stylesheet" href="clock.css?v=0.9.0" />
     <link rel="stylesheet" href="wordpad.css?v=0.10.0" />
     <link rel="stylesheet" href="recorder.css?v=0.11.0" />
+    <link rel="stylesheet" href="chat.css?v=0.12.0" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
-    <script src="desktop-layout.js?v=0.5.0" defer></script>
+    <script src="desktop-layout.js?v=0.12.0" defer></script>
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
-    <script src="window-manager.js?v=0.11.0" defer></script>
+    <script src="window-manager.js?v=0.12.0" defer></script>
     <script src="about.js?v=0.3.0" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
@@ -39,12 +40,14 @@
     <script src="contact.js?v=0.6.0" defer></script>
     <script src="browser.js?v=0.3.0" defer></script>
     <script src="paint.js?v=0.5.0" defer></script>
-    <script src="welcome.js?v=0.6.0" defer></script>
+    <script src="welcome.js?v=0.12.0" defer></script>
     <script src="freecell.js?v=0.7.0" defer></script>
     <script src="minesweeper.js?v=0.8.0" defer></script>
     <script src="clock.js?v=0.9.0" defer></script>
     <script src="wordpad.js?v=0.10.0" defer></script>
     <script src="recorder.js?v=0.11.0" defer></script>
+    <script src="chat-call.js?v=0.12.0" defer></script>
+    <script src="chat.js?v=0.12.0" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
@@ -126,6 +129,7 @@
         <symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
         <symbol id="wordpadIcon" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></symbol>
         <symbol id="recorderIcon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+        <symbol id="chatIcon" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3zM7 9h10M7 12h6"/></symbol>
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
@@ -194,6 +198,9 @@
       </button>
       <button class="shortcut shortcut-recorder" id="recorderShortcut" type="button">
         <span class="app-icon"><svg aria-hidden="true"><use href="#recorderIcon" /></svg></span><span>Recorder</span>
+      </button>
+      <button class="shortcut shortcut-chat" id="chatShortcut" type="button">
+        <span class="app-icon"><svg aria-hidden="true"><use href="#chatIcon" /></svg></span><span>Chat</span>
       </button>
       <section id="window" class="window front-window" aria-labelledby="caption" tabindex="-1">
         <header class="titlebar" id="titlebar">
@@ -814,6 +821,50 @@
           </div>
         </div>
       </section>
+      <section id="chatWindow" class="window chat-window" aria-labelledby="chatCaption" tabindex="-1" hidden>
+        <header class="titlebar" id="chatTitlebar">
+          <span class="titleicon"><svg aria-hidden="true"><use href="#chatIcon" /></svg></span><span id="chatCaption">Chat</span>
+          <div class="caption-buttons">
+            <button id="closeChat" class="close" type="button" aria-label="Close Chat" title="Close">×</button>
+          </div>
+        </header>
+        <div class="chat-content">
+          <div class="chat-account">
+            <span>Signed in as <strong id="chatSelf"></strong></span>
+          </div>
+          <form id="chatLookup">
+            <label for="chatFriend">Who do you want to chat with?</label>
+            <div class="chat-row">
+              <input id="chatFriend" placeholder="Their login ID" autocomplete="off" autocapitalize="none" maxlength="24" required />
+              <button>Chat</button>
+            </div>
+          </form>
+          <nav id="chatThreads" aria-label="Conversations" hidden></nav>
+          <div id="chatControls" class="chat-row" hidden>
+            <button type="button" id="chatVoice">Voice</button>
+            <button type="button" id="chatVideo">Video</button>
+          </div>
+          <section id="chatCall" hidden>
+            <span id="chatCallStatus"></span>
+            <div class="chat-media" hidden>
+              <video id="chatRemote" autoplay playsinline></video>
+              <video id="chatLocal" muted autoplay playsinline></video>
+            </div>
+            <div class="chat-row">
+              <button type="button" id="chatAnswer" hidden>Answer</button>
+              <button type="button" id="chatMute" hidden>Mute</button>
+              <button type="button" id="chatCamera" hidden>Camera off</button>
+              <button type="button" id="chatEnd">End call</button>
+            </div>
+          </section>
+          <div id="chatLog" role="log" aria-label="Messages"></div>
+          <div id="chatStatus" role="status"></div>
+          <form id="chatSend" class="chat-row" hidden>
+            <input id="chatText" aria-label="Message" placeholder="Write a message" autocomplete="off" maxlength="2000" required />
+            <button>Send</button>
+          </form>
+        </div>
+      </section>
       <div id="startMenu" class="start-menu" hidden>
         <span>PINNED</span
         ><button id="startApp">
@@ -842,6 +893,7 @@
         <button id="startClock" type="button"><svg aria-hidden="true"><use href="#clockIcon" /></svg> Clock</button>
         <button id="startWordpad" type="button"><svg aria-hidden="true"><use href="#wordpadIcon" /></svg> WordPad</button>
         <button id="startRecorder" type="button"><svg aria-hidden="true"><use href="#recorderIcon" /></svg> Sound Recorder</button>
+        <button id="startChat" type="button"><svg aria-hidden="true"><use href="#chatIcon" /></svg> Chat</button>
       </div>
       <footer class="taskbar">
         <span class="release-name">{{RELEASE_NAME}}</span>
@@ -916,6 +968,7 @@
           <button id="clockTask" type="button" aria-label="Clock" title="Clock" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#clockIcon" /></svg></button>
           <button id="wordpadTask" type="button" aria-label="WordPad" title="WordPad" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#wordpadIcon" /></svg></button>
           <button id="recorderTask" type="button" aria-label="Sound Recorder" title="Sound Recorder" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#recorderIcon" /></svg></button>
+          <button id="chatTask" type="button" aria-label="Chat" title="Chat" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#chatIcon" /></svg></button>
         </div>
         <button type="button" id="clockLauncher" title="Open Clock" aria-label="Open Clock">
           <time id="clock"></time>
@@ -930,11 +983,17 @@
       <h1 id="welcomeTitle">Desktop Playground</h1>
       <p>I built this desktop with my personal AI Harness to showcase my engineering skills and explore what’s possible in a browser.</p>
       <p>It’s a hands-on demo. Try the apps, move the windows and see how they work together.</p>
-      <button type="button" id="enterDesktop" autofocus>Explore the desktop <span aria-hidden="true">→</span></button>
-      <div class="welcome-contact">
-        <span>Interested in hiring me?</span>
-        <button type="button" id="welcomeContact">Open Contact</button>
-      </div>
+      <form id="desktopLogin">
+        <label for="loginName">Username</label>
+        <input id="loginName" autofocus required minlength="1" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="loginHelp" />
+        <p id="loginHelp">Share this login ID with friends to chat. Names are unique while signed in. Anyone can claim an available name.</p>
+        <p id="loginError" role="alert" hidden></p>
+        <button id="enterDesktop">Sign in to the desktop <span aria-hidden="true">→</span></button>
+        <div class="welcome-contact">
+          <span>Interested in hiring me?</span>
+          <button id="welcomeContact">Sign in and open Contact</button>
+        </div>
+      </form>
     </dialog>
     <dialog id="editor" aria-labelledby="dialogTitle">
       <form id="itemForm">

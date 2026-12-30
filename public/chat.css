@@ -1,0 +1,150 @@
+.shortcut-chat .app-icon,
+#chatWindow .titleicon {
+  background: #176cb5;
+}
+
+.chat-window {
+  width: min(490px, 100%);
+  height: min(600px, calc(100% - var(--task)));
+}
+
+.chat-content {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.chat-account,
+.chat-row,
+#chatThreads {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.chat-account {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.chat-content button {
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.chat-content input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 7px 10px;
+  font-size: 16px;
+}
+
+#chatLookup label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+#chatThreads {
+  overflow-x: auto;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+#chatThreads [aria-pressed="true"],
+.chat-row button:not([type]),
+.chat-own {
+  background: var(--accent);
+  color: white;
+}
+
+#chatLog {
+  flex: 1;
+  min-height: 74px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#chatLog p {
+  margin: 0;
+  background: var(--sub);
+  align-self: flex-start;
+  border-radius: 12px;
+  padding: 8px 12px;
+  max-width: 88%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#chatLog .chat-own {
+  background: var(--accent);
+  align-self: flex-end;
+}
+
+#chatStatus {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#chatStatus:empty {
+  display: none;
+}
+
+#chatCall {
+  border-radius: 10px;
+  background: var(--chrome);
+  padding: 10px;
+}
+
+#chatCall .chat-row {
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+#chatEnd {
+  color: #fff;
+  background: #b12b3a;
+}
+
+.chat-media {
+  position: relative;
+  background: #101d32;
+  height: clamp(100px, 22dvh, 175px);
+  border-radius: 8px;
+}
+
+#chatRemote {
+  width: 100%;
+  height: 100%;
+}
+
+#chatLocal {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 25%;
+  border-radius: 6px;
+  transform: scaleX(-1);
+}
+
+#chatShortcut[data-unread]:not([data-unread=""])::after,
+#chatTask[data-unread]:not([data-unread=""])::before {
+  content: attr(data-unread);
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  border-radius: 12px;
+  background: #b12b3a;
+  color: white;
+  padding: 1px 6px;
+  font-size: 12px;
+}

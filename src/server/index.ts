@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { basename, extname } from "node:path";
+import { handleChat } from "./chat.js";
 
 const directory = new URL("../desktop/", import.meta.url);
 const contentTypes = new Map([
@@ -28,6 +29,10 @@ if (!assets.has("/index.html")) {
 const server = createServer((request, response) => {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Cache-Control", "no-cache");
+  if (request.url === "/api/chat") {
+    void handleChat(request, response);
+    return;
+  }
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
     return;
