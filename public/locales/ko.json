@@ -547,5 +547,7 @@
   "FreeCell": "프리셀",
   "Select the globe beside the clock to change the desktop language.": "데스크탑 언어를 변경하려면 시계 옆에 있는 지구본을 선택하세요.",
   "The desktop now supports 20 languages.": "이제 데스크탑은 20개 언어를 지원합니다.",
-  "Unable to load this language. Try again.": "데스크탑에 연결할 수 없습니다. 다시 시도해 보세요."
+  "Unable to load this language. Try again.": "데스크탑에 연결할 수 없습니다. 다시 시도해 보세요.",
+  "Move limit: {0}. Free up a cell or column.": "최대 {0}장까지 이동할 수 있습니다. 셀이나 열을 비우세요.",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell에서 이동할 수 없는 이유를 표시하고 선택한 카드 묶음을 유지합니다."
 }

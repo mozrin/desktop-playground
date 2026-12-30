@@ -547,5 +547,7 @@
   "FreeCell": "FreeCell",
   "Select the globe beside the clock to change the desktop language.": "ជ្រើសរើសពិភពលោកក្បែរនាឡិកា ដើម្បីផ្លាស់ប្តូរភាសាកុំព្យូទ័រ។",
   "The desktop now supports 20 languages.": "ឥឡូវនេះផ្ទៃតុអាចគាំទ្របាន 20 ភាសា។",
-  "Unable to load this language. Try again.": "មិនអាចទៅដល់ផ្ទៃតុបានទេ។ ព្យាយាមម្តងទៀត។"
+  "Unable to load this language. Try again.": "មិនអាចទៅដល់ផ្ទៃតុបានទេ។ ព្យាយាមម្តងទៀត។",
+  "Move limit: {0}. Free up a cell or column.": "អាចផ្លាស់ទីបានត្រឹម {0} សន្លឹក។ សូមទុកប្រអប់ ឬជួរឈរមួយឱ្យទំនេរ។",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell បង្ហាញមូលហេតុដែលមិនអាចផ្លាស់ទីបាន និងរក្សាសន្លឹកបៀដែលបានជ្រើស។"
 }

@@ -547,5 +547,7 @@
   "FreeCell": "FreeCell",
   "Select the globe beside the clock to change the desktop language.": "Выберите глобус рядом с часами, чтобы изменить язык рабочего стола.",
   "The desktop now supports 20 languages.": "Рабочий стол теперь поддерживает 20 языков.",
-  "Unable to load this language. Try again.": "Невозможно добраться до рабочего стола. Попробуйте еще раз."
+  "Unable to load this language. Try again.": "Невозможно добраться до рабочего стола. Попробуйте еще раз.",
+  "Move limit: {0}. Free up a cell or column.": "Можно переместить не более {0} карт. Освободите ячейку или столбец.",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell объясняет причину блокировки хода и сохраняет выделенную последовательность."
 }

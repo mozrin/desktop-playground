@@ -547,5 +547,7 @@
   "FreeCell": "ฟรีเซลล์",
   "Select the globe beside the clock to change the desktop language.": "เลือกลูกโลกข้างนาฬิกาเพื่อเปลี่ยนภาษาเดสก์ท็อป",
   "The desktop now supports 20 languages.": "ขณะนี้เดสก์ท็อปรองรับ 20 ภาษา",
-  "Unable to load this language. Try again.": "ไม่สามารถเข้าถึงเดสก์ท็อปได้ ลองอีกครั้ง"
+  "Unable to load this language. Try again.": "ไม่สามารถเข้าถึงเดสก์ท็อปได้ ลองอีกครั้ง",
+  "Move limit: {0}. Free up a cell or column.": "ย้ายได้สูงสุด {0} ใบ ทำให้ช่องพักหรือคอลัมน์ว่างก่อน",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell อธิบายสาเหตุที่ย้ายไม่ได้และคงชุดไพ่ที่เลือกไว้"
 }

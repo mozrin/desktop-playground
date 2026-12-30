@@ -547,5 +547,7 @@
   "FreeCell": "ফ্রিসেল",
   "Select the globe beside the clock to change the desktop language.": "ডেস্কটপ ভাষা পরিবর্তন করতে ঘড়ির পাশের গ্লোবটি নির্বাচন করুন।",
   "The desktop now supports 20 languages.": "ডেস্কটপ এখন 20টি ভাষা সমর্থন করে।",
-  "Unable to load this language. Try again.": "ডেস্কটপে পৌঁছাতে অক্ষম। আবার চেষ্টা করুন"
+  "Unable to load this language. Try again.": "ডেস্কটপে পৌঁছাতে অক্ষম। আবার চেষ্টা করুন",
+  "Move limit: {0}. Free up a cell or column.": "সর্বোচ্চ {0}টি তাস সরানো যাবে। একটি ঘর বা কলাম খালি করুন।",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell এখন চাল আটকে যাওয়ার কারণ জানায় এবং নির্বাচিত তাসগুলো ধরে রাখে।"
 }
