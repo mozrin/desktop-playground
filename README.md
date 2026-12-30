@@ -18,6 +18,8 @@ Open **Games** to play Solitaire, FreeCell or Minesweeper. For **Chess** or **Ch
 
 Only the owner can initiate a major release. The release name stays with its major version. The build reads the current name from `RELEASE_NAME` and the version from `package.json`.
 
+Select the version on the taskbar to open About and read the release history. For each release, prepend a heading such as `## Transom 1.3.0` and a bulleted list to `RELEASE_NOTES.md`. The build checks the current release and the order of older versions.
+
 | Major | Release name |
 | --- | --- |
 | 1.x | Transom |
