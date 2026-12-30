@@ -2,7 +2,7 @@
 
 type MatchView = {
   id: string;
-  kind: "chess";
+  kind: "chess" | "checkers";
   revision: number;
   side: number;
   accepted: boolean;
@@ -11,7 +11,7 @@ type MatchView = {
   turn: number;
   board: string;
   check: boolean;
-  moves: { from: number; to: number; promotion: boolean }[];
+  moves: { from: number; to: number; promotion: boolean; captured?: number }[];
 };
 
 (() => {
@@ -35,10 +35,26 @@ type MatchView = {
     board.append(button);
     return button;
   });
+  let kind: MatchView["kind"] = "chess";
   let game: MatchView | null = null;
   let selected = -1;
   let pending = false;
   let promoteTo = -1;
+
+  function openGame(choice: MatchView["kind"]) {
+    kind = game?.kind ?? choice;
+    const title = kind === "chess" ? "Chess" : "Checkers";
+    const symbol = kind === "chess" ? "♞" : "◉";
+    $("#matchCaption").textContent = title;
+    $("#matchTitlebar .titleicon").textContent = symbol;
+    $("#matchTask").textContent = symbol;
+    $("#matchTask").setAttribute("aria-label", title);
+    board.dataset.game = kind;
+    app.show();
+  }
+
+  $("#startChess").onclick = () => openGame("chess");
+  $("#startCheckers").onclick = () => openGame("checkers");
 
   function draw() {
     if (!game) {
@@ -57,9 +73,16 @@ type MatchView = {
       button.classList.toggle("white-piece", white);
       button.classList.toggle("target", target);
       button.setAttribute("aria-pressed", String(selected === square));
-      button.setAttribute("aria-label", coordinate + (piece === "." ? " empty" :
-        (white ? " white " : " black ") + names[piece.toLowerCase()]));
-      button.textContent = pieces[piece.toLowerCase()] ?? "";
+      if (view.kind === "checkers") {
+        const color = white ? "red" : "black";
+        const rank = piece.toLowerCase() === "k" ? "king" : "checker";
+        button.textContent = piece === "." ? "" : rank === "king" ? "♛" : "●";
+        button.setAttribute("aria-label", coordinate + (piece === "." ? " empty" : " " + color + " " + rank));
+      } else {
+        button.setAttribute("aria-label", coordinate + (piece === "." ? " empty" :
+          (white ? " white " : " black ") + names[piece.toLowerCase()]));
+        button.textContent = pieces[piece.toLowerCase()] ?? "";
+      }
       button.disabled = !target && !movable;
       button.onclick = () => choose(square);
     });
@@ -80,7 +103,8 @@ type MatchView = {
     $("#matchActions").hidden = !invited;
     board.hidden = !view?.accepted;
     leave.hidden = !view || !!invited;
-    $("#matchPlayers").textContent = view ? view.names.join("  vs  ") : "";
+    const colors = view?.kind === "checkers" ? ["Red", "Black"] : ["White", "Black"];
+    $("#matchPlayers").textContent = view ? view.names.map((name, i) => name + " · " + colors[i]).join("  /  ") : "";
     if (!view) {
       status.textContent = "";
       return;
@@ -89,15 +113,17 @@ type MatchView = {
     if (view.result) {
       status.textContent = view.result;
     } else if (!view.accepted) {
-      status.textContent = invited ? view.names[0] + " invited you to play chess." :
+      status.textContent = invited ? view.names[0] + " invited you to play " + view.kind + "." :
         "Waiting for " + view.names[1] + " to accept…";
+    } else if (view.kind === "checkers" && view.moves.some(move => move.captured !== undefined)) {
+      status.textContent = "Your move · Capture required";
     } else {
       status.textContent = (view.turn === view.side ? "Your move" : view.names[view.turn] + " to move") +
         (view.check ? " · Check" : "");
     }
     draw();
     if (invited) {
-      app.show();
+      openGame(view.kind);
     }
   }
 
@@ -144,7 +170,7 @@ type MatchView = {
   };
   invite.onsubmit = event => {
     event.preventDefault();
-    void send("invite", { kind: "chess", name: friend.value.trim() });
+    void send("invite", { kind, name: friend.value.trim() });
   };
   $("#matchAccept").onclick = () => void send("accept");
   $("#matchDecline").onclick = () => void send("decline");
