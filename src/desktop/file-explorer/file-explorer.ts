@@ -69,7 +69,7 @@ function createSandboxExplorer(
     expand.className = "explorer-disclosure";
     expand.disabled = !children.length;
     expand.setAttribute("aria-expanded", String(isOpen && children.length > 0));
-    expand.setAttribute("aria-label", (isOpen ? "Collapse " : "Expand ") + name);
+    expand.setAttribute("aria-label", translate(isOpen ? "Collapse {0}" : "Expand {0}", name));
     const select = button(
       name,
       () => {
@@ -137,9 +137,9 @@ function createSandboxExplorer(
       expandAncestors(destination);
       document.dispatchEvent(new CustomEvent("sandbox-moved", { detail: moved }));
       render();
-      status.textContent = "Moved to S:\\" + moved.to.replaceAll("/", "\\");
+      setMessage(status, "Moved to {0}", "S:\\" + moved.to.replaceAll("/", "\\"));
     } catch (error) {
-      status.textContent = (error as Error).message;
+      setMessage(status, (error as Error).message);
     }
   }
 
@@ -236,7 +236,7 @@ function createSandboxExplorer(
         const open = () => (isFolder ? navigate(entry.name) : actions.openFile(entry.name));
         item.onclick = open;
         const type = document.createElement("span");
-        type.textContent = isFolder ? "File folder" : info.label;
+        type.textContent = translate(isFolder ? "File folder" : info.label);
         li.append(item, type);
         table.append(li);
       };
@@ -246,8 +246,8 @@ function createSandboxExplorer(
       head.className = "explorer-details-head";
       const name = document.createElement("span"),
         type = document.createElement("span");
-      name.textContent = "Name";
-      type.textContent = "Type";
+      setMessage(name, "Name");
+      setMessage(type, "Type");
       head.append(name, type);
       files.append(head);
       dirs.forEach((d) => add(d, true));
@@ -256,13 +256,13 @@ function createSandboxExplorer(
         files.append(table);
       } else {
         const empty = document.createElement("p");
-        empty.textContent = "This folder is empty.";
+        setMessage(empty, "This folder is empty.");
         files.append(empty);
       }
       status.textContent =
-        entries.length + (entries.length === 1 ? " item" : " items") + " · Stored in this browser";
+        countMessage(entries.length, "{0} item", "{0} items") + " · " + translate("Stored in this browser");
     } catch (err) {
-      status.textContent = (err as Error).message;
+      setMessage(status, (err as Error).message);
     }
   }
   function showFolderDialog(folder: string) {
@@ -283,7 +283,7 @@ function createSandboxExplorer(
         .find((x) => x.dataset.folder === newFolder)
         ?.focus();
     } catch (err) {
-      $("#explorerFolderError").textContent = (err as Error).message;
+      setMessage($("#explorerFolderError"), (err as Error).message);
     }
   };
   $<HTMLButtonElement>("#explorerFolderCancel").onclick = () => dialog.close();
@@ -323,13 +323,13 @@ function createSandboxExplorer(
     };
     if (file) {
       const info = fileInfo(fileButton?.dataset.kind);
-      add("Open in " + info.app, () => actions.openFile(file), info.symbol);
+      add(translate("Open in {0}", translate(info.app)), () => actions.openFile(file), info.symbol);
     } else {
       if (folder !== undefined && folder !== path) {
-        add("Open", () => navigate(folder), "yellowFolder");
+        add(translate("Open…"), () => navigate(folder), "yellowFolder");
       }
-      add("New folder…", () => showFolderDialog(destination), "yellowFolder");
-      add("New note", () => actions.newNote(destination), "noteIcon");
+      add(translate("New folder…"), () => showFolderDialog(destination), "yellowFolder");
+      add(translate("New note"), () => actions.newNote(destination), "noteIcon");
     }
     menu.hidden = false;
     const rect = (event.target as Element).getBoundingClientRect(),
@@ -389,5 +389,6 @@ function createSandboxExplorer(
       render();
     }
   });
+  document.addEventListener("language-change", render);
   return { render, show: app.show };
 }

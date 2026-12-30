@@ -38,13 +38,13 @@
       });
       if (result.error) {
         edited = true;
-        status.textContent = result.error;
+        setMessage(status, result.error);
       } else if (!edited) {
-        status.textContent = "Profile saved.";
+        setMessage(status, "Profile saved.");
       }
     } catch {
       edited = true;
-      status.textContent = "Unable to save. Try again.";
+      setMessage(status, "Unable to save. Try again.");
     } finally {
       save.disabled = false;
     }
@@ -69,9 +69,9 @@
       if (result.deleted || result.expired) {
         return;
       }
-      $("#deleteError").textContent = result.error ?? "Unable to delete your user.";
+      setMessage($("#deleteError"), result.error ?? "Unable to delete your user.");
     } catch {
-      $("#deleteError").textContent = "Unable to confirm deletion. Try again.";
+      setMessage($("#deleteError"), "Unable to confirm deletion. Try again.");
     }
     confirm.disabled = false;
     $<HTMLButtonElement>("#deleteCancel").disabled = false;

@@ -27,9 +27,9 @@ function guestDraft(subject: string, body = "") {
   async function copyText(text: string, output: HTMLElement) {
     try {
       await navigator.clipboard.writeText(text);
-      output.textContent = "Copied.";
+      setMessage(output, "Copied.");
     } catch {
-      output.textContent = "Copy isn’t available here. Use the email link instead.";
+      setMessage(output, "Copy isn’t available here. Use the email link instead.");
     }
   }
   $<HTMLButtonElement>("#contactCopy").onclick = () => copyText(guestAddress, $("#contactStatus"));

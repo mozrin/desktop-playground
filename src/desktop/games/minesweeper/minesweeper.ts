@@ -60,7 +60,7 @@
   }
 
   function render() {
-    $("#mineCount").textContent = (mineTotal - flags.size) + " flags left";
+    $("#mineCount").textContent = countMessage(mineTotal - flags.size, "{0} flag left", "{0} flags left");
     tiles.forEach((tile, i) => {
       const open = revealed.has(i);
       const mine = ended && mines.has(i);
@@ -71,8 +71,8 @@
       tile.dataset.count = String(count);
       tile.textContent = mine ? "✹" : flags.has(i) ? "⚑" : count ? String(count) : "";
       tile.disabled = ended || open;
-      const state = mine ? "Mine" : flags.has(i) ? "Flagged" : open ? count + " nearby mines" : "Covered";
-      tile.setAttribute("aria-label", "Row " + (Math.floor(i / side) + 1) + ", column " + (i % side + 1) + ", " + state);
+      const state = open ? countMessage(count, "{0} nearby mine", "{0} nearby mines") : translate(mine ? "Mine" : flags.has(i) ? "Flagged" : "Covered");
+      tile.setAttribute("aria-label", translate("Row {0}, column {1}, {2}", Math.floor(i / side) + 1, i % side + 1, state));
     });
   }
 
@@ -85,10 +85,10 @@
     } else if (flags.size < mineTotal) {
       flags.add(index);
     } else {
-      message.textContent = "Remove a flag before placing another.";
+      setMessage(message, "Remove a flag before placing another.");
       return;
     }
-    message.textContent = "Flag suspected mines. Reveal the safe squares.";
+    setMessage(message, "Flag suspected mines. Reveal the safe squares.");
     render();
   }
 
@@ -102,7 +102,7 @@
     if (mines.has(index)) {
       hit = index;
       ended = true;
-      message.textContent = "You hit a mine. Try a new game.";
+      setMessage(message, "You hit a mine. Try a new game.");
     } else {
       const queue = [index];
       while (queue.length) {
@@ -116,7 +116,7 @@
         }
       }
       ended = revealed.size === tiles.length - mineTotal;
-      message.textContent = ended ? "You won! Every safe square is open." : "Numbers count nearby mines.";
+      setMessage(message, ended ? "You won! Every safe square is open." : "Numbers count nearby mines.");
     }
     render();
   }
@@ -125,7 +125,7 @@
     const active = flag.getAttribute("aria-pressed") !== "true";
     flag.setAttribute("aria-pressed", String(active));
     if (!ended) {
-      message.textContent = active ? "Tap to place or remove a flag." : "Tap to reveal a square.";
+      setMessage(message, active ? "Tap to place or remove a flag." : "Tap to reveal a square.");
     }
   };
   function reset() {
@@ -135,9 +135,10 @@
     ended = false;
     hit = -1;
     flag.setAttribute("aria-pressed", "false");
-    message.textContent = "Tap a square to start. Your first move is safe.";
+    setMessage(message, "Tap a square to start. Your first move is safe.");
     render();
   }
   $("#mineNew").onclick = reset;
+  document.addEventListener("language-change", render);
   reset();
 })();

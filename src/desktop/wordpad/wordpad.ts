@@ -25,7 +25,7 @@
 
   function updateCount() {
     const words = editor.innerText.trim().split(/\s+/).filter(Boolean).length;
-    $("#wordpadCount").textContent = words + (words === 1 ? " word" : " words");
+    $("#wordpadCount").textContent = countMessage(words, "{0} word", "{0} words");
   }
   let current: SandboxDocument | undefined;
   let dirty = false;
@@ -33,7 +33,7 @@
     const move = (event as CustomEvent<SandboxMove>).detail;
     if (current && movedPath(current.name, move) !== current.name) {
       current.name = movedPath(current.name, move);
-      status.textContent = (dirty ? "Unsaved changes · " : "") + "S:\\" + current.name.replaceAll("/", "\\");
+      status.textContent = (dirty ? translate("Unsaved changes") + " · " : "") + "S:\\" + current.name.replaceAll("/", "\\");
     }
   });
 
@@ -49,21 +49,22 @@
     if (saved) {
       editor.replaceChildren(safeContent(saved).content);
       dirty = true;
-      status.textContent = "Draft restored. Save it to Sandbox (S:).";
+      setMessage(status, "Draft restored. Save it to Sandbox (S:).");
     }
   } catch {
-    status.textContent = "Browser storage unavailable";
+    setMessage(status, "Browser storage unavailable");
   }
   updateCount();
 
+  document.addEventListener("language-change", updateCount);
   editor.oninput = () => {
     updateCount();
     dirty = true;
-    status.textContent = "Unsaved changes · Sandbox (S:)";
+    setMessage(status, "Unsaved changes · Sandbox (S:)");
   };
   document.addEventListener("wordpad-open-file", event => {
     const file = (event as CustomEvent<SandboxDocument>).detail;
-    if (dirty && !window.confirm("Discard unsaved changes to this document?")) {
+    if (dirty && !window.confirm(translate("Discard unsaved changes to this document?"))) {
       return;
     }
     editor.replaceChildren(safeContent(file.text).content);
@@ -107,7 +108,7 @@
         }
       });
     } catch (error) {
-      status.textContent = (error as Error).message;
+      setMessage(status, (error as Error).message);
     }
   };
   addEventListener("beforeunload", event => {

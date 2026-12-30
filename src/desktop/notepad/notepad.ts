@@ -20,12 +20,12 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
     suggestedFolder = movedPath(suggestedFolder, move);
     if (currentName && movedPath(currentName, move) !== currentName) {
       currentName = movedPath(currentName, move);
-      status((dirty() ? "Unsaved changes · " : "") + location(currentName));
+      status((dirty() ? translate("Unsaved changes") + " · " : "") + location(currentName));
     }
   });
   function noteTitle() {
     $("#noteCaption").textContent =
-      (dirty() ? "* " : "") + (currentName ? drive.base(currentName) : "Untitled") + " — Notepad";
+      (dirty() ? "* " : "") + (currentName ? drive.base(currentName) : translate("Untitled")) + " — " + translate("Notepad");
   }
   function status(msg: string) {
     $("#noteStatus").textContent = msg;
@@ -39,7 +39,7 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
     editor.value = file?.text ?? "";
     savedText = editor.value;
     noteTitle();
-    status(currentName ? location(currentName) : "Unsaved · Sandbox (S:)");
+    status(currentName ? location(currentName) : translate("Unsaved · Sandbox (S:)"));
     noteApp.show();
     editor.focus({ preventScroll: true });
   }
@@ -75,10 +75,10 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
           load(fresh);
         } else {
           refreshExplorer();
-          $("#explorerStatus").textContent = "That file is no longer in the sandbox.";
+          setMessage($("#explorerStatus"), "That file is no longer in the sandbox.");
         }
       } catch (err) {
-        $("#explorerStatus").textContent = (err as Error).message;
+        setMessage($("#explorerStatus"), (err as Error).message);
       }
     });
   }
@@ -89,7 +89,7 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
       savedText = "";
       editor.value = "";
       noteTitle();
-      status("Unsaved · Sandbox (S:)");
+      status(translate("Unsaved · Sandbox (S:)"));
       hide();
     }),
   );
@@ -98,14 +98,14 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
     savedText = editor.value;
     suggestedFolder = drive.parentOf(file.name);
     noteTitle();
-    status("Saved · " + location(file.name));
+    status(translate("Saved") + " · " + location(file.name));
     refreshExplorer();
   }
   function showSaveAs() {
     overwrite = null;
     filename.value = currentName ? drive.base(currentName) : "";
     saveMessage.textContent = "";
-    saveButton.textContent = "Save";
+    setMessage(saveButton, "Save");
     try {
       folderChoice.replaceChildren(new Option("Sandbox (S:)", ""));
       for (const path of drive.folders()) {
@@ -153,36 +153,37 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
       if (result.conflict) {
         overwrite = result.conflict;
         saveMessage.textContent =
-          "A file named " + drive.base(overwrite.name) + " already exists here. Replace it?";
-        saveButton.textContent = "Replace file";
+          translate("A file named {0} already exists here. Replace it?", drive.base(overwrite.name));
+        setMessage(saveButton, "Replace file");
         return;
       }
       saveDialog.close();
       saveSucceeded(result.file);
     } catch (err) {
-      saveMessage.textContent = (err as Error).message;
+      setMessage(saveMessage, (err as Error).message);
     }
   };
   folderChoice.onchange = filename.oninput = () => {
     overwrite = null;
     saveMessage.textContent = "";
-    saveButton.textContent = "Save";
+    setMessage(saveButton, "Save");
   };
   $<HTMLButtonElement>("#cancelNoteSave").onclick = () => saveDialog.close();
   $<HTMLButtonElement>("#saveNote").onclick = saveCurrent;
   $<HTMLButtonElement>("#saveNoteAs").onclick = showSaveAs;
   $<HTMLButtonElement>("#newNote").onclick = () => guard(() => load(null));
   $<HTMLButtonElement>("#openNoteBrowser").onclick = () => showExplorer();
-  editor.addEventListener("input", () => {
+  function updateNote() {
     noteTitle();
     status(
       dirty()
-        ? "Unsaved changes · Sandbox (S:)"
+        ? translate("Unsaved changes · Sandbox (S:)")
         : currentName
           ? location(currentName)
-          : "Unsaved · Sandbox (S:)",
+          : translate("Unsaved · Sandbox (S:)"),
     );
-  });
+  }
+  editor.addEventListener("input", updateNote);
   note.addEventListener("keydown", (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== "s") {
       return;
@@ -200,6 +201,7 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
       e.returnValue = "";
     }
   });
+  document.addEventListener("language-change", updateNote);
   return {
     openFile,
     newNote: (folder: string) => guard(() => load(null, folder)),

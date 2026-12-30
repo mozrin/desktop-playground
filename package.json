@@ -1,6 +1,6 @@
 {
   "name": "desktop-playground",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,9 @@
     "start": "node dist/server/index.js"
   },
   "devDependencies": {
+    "@fontsource/noto-sans-khmer": "6.0.0",
+    "@fontsource/noto-sans-lao": "6.0.0",
+    "@fontsource/noto-sans-myanmar": "6.0.0",
     "@types/node": "24.19.5",
     "typescript": "6.0.3"
   },
