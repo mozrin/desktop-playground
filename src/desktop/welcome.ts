@@ -4,6 +4,8 @@ type ChatPeer = { id: string; name: string };
 type ChatEvent = { from: ChatPeer; kind: string; value: string; call: string; sequence: number };
 type ProfileDetails = { display: string; location: string; about: string };
 type ChatResponse = {
+  image?: string;
+  address?: string;
   game?: MatchView | null;
   error?: string;
   expired?: boolean;
@@ -35,8 +37,8 @@ const desktopSession = (() => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, token, pageId, ...fields }),
-      signal: AbortSignal.timeout(10000),
-      keepalive: action === "disconnect",
+      signal: AbortSignal.timeout(action === "browser" ? 15000 : 10000),
+      keepalive: action === "disconnect" || (action === "browser" && fields.command === "close"),
     });
     if (!response.ok) {
       throw new Error("Desktop unavailable");
