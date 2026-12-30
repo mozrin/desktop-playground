@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="recorder.css?v=0.11.0" />
     <link rel="stylesheet" href="chat.css?v=0.16.0" />
     <link rel="stylesheet" href="profile.css?v=0.13.0" />
-    <link rel="stylesheet" href="games.css?v=0.18.0" />
+    <link rel="stylesheet" href="games.css?v=0.18.1" />
     <script src="window-geometry.js?v=0.3.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
@@ -908,11 +908,24 @@
           </div>
         </header>
         <div class="games-list">
-          <button id="startSol"><svg aria-hidden="true"><use href="#cardsIcon" /></svg>Solitaire</button>
-          <button id="startFreecell"><svg aria-hidden="true"><use href="#freecellIcon" /></svg>FreeCell</button>
-          <button id="startMinesweeper"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg>Minesweeper</button>
-          <button id="startChess"><span aria-hidden="true">♞</span>Chess</button>
-          <button id="startCheckers"><span aria-hidden="true">◉</span>Checkers</button>
+          <button id="startSol">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#cardsIcon" /></svg></span>Solitaire
+          </button>
+          <button id="startFreecell" class="shortcut-freecell">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#freecellIcon" /></svg></span>FreeCell
+          </button>
+          <button id="startMinesweeper" class="shortcut-minesweeper">
+            <span class="app-icon"><svg aria-hidden="true"><use href="#minesweeperIcon" /></svg></span>Minesweeper
+          </button>
+          <button id="startChess"><span class="app-icon" aria-hidden="true">♞</span>Chess</button>
+          <button id="startCheckers">
+            <span class="app-icon">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="8" cy="8" r="6" fill="#f45a64" />
+                <circle cx="16" cy="16" r="6" fill="#17202a" />
+              </svg>
+            </span>Checkers
+          </button>
         </div>
       </section>
       <section id="matchWindow" class="window match-window" aria-labelledby="matchCaption" tabindex="-1" hidden>
