@@ -226,6 +226,9 @@
 .sandbox-files [data-file] {
   cursor: grab;
   user-select: none;
+  touch-action: pan-y;
+}
+.sandbox-files [data-file] svg {
   touch-action: none;
 }
 .sandbox-files [data-file].dragging {

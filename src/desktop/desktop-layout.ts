@@ -15,6 +15,13 @@ function arrangeShortcuts() {
   });
 }
 arrangeShortcuts();
+new ResizeObserver(() => {
+  const height = taskbar.offsetHeight + "px";
+  if (desk.style.getPropertyValue("--task") !== height) {
+    desk.style.setProperty("--task", height);
+    desk.querySelectorAll<HTMLElement>(".window:not([hidden])").forEach(fitWindow);
+  }
+}).observe(taskbar);
 let lastDesktopWidth = desk.clientWidth;
 let wasCompact = compactDesktop.matches;
 if (compactDesktop.matches) {
