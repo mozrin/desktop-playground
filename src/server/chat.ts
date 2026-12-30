@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 
 import { deleteProfile, findProfile, register, saveProfile } from "./profiles.js";
 import { gameAction, gameView, removePlayer } from "./games/matches.js";
+import { browserView } from "./browser-view.js";
 
 type Peer = { id: string; name: string };
 type Delivery = { from: Peer; kind: string; value: string; call: string; sequence: number };
@@ -81,6 +82,9 @@ function processChat(data: Record<string, unknown>) {
     return { expired: true };
   }
   const { peer, details } = profile;
+  if (data.action === "browser") {
+    return browserView(peer.id, data);
+  }
   let session = users.get(peer.id);
   if (data.action === "delete") {
     removePlayer(peer.id);
@@ -156,7 +160,7 @@ export async function handleChat(request: IncomingMessage, response: ServerRespo
       chunks.push(chunk);
     }
     const data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
-    response.end(JSON.stringify(processChat(data)));
+    response.end(JSON.stringify(await processChat(data)));
   } catch {
     response.writeHead(400).end();
   }

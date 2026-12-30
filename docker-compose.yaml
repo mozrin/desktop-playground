@@ -7,8 +7,12 @@ services:
       context: .
       dockerfile: .docker/website/website.Dockerfile
     restart: unless-stopped
+    depends_on:
+      browser:
+        condition: service_started
     volumes:
       - profiles:/app/profiles
+      - browser-socket:/run/browser
     networks:
       - appnet
     healthcheck:
@@ -16,6 +20,28 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+
+  browser:
+    container_name: desktop-playground_browser
+    build:
+      context: .
+      dockerfile: .docker/browser/browser.Dockerfile
+    restart: unless-stopped
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+      - /home/pwuser:size=128m,uid=1001,gid=1001
+    mem_limit: 2g
+    pids_limit: 256
+    volumes:
+      - browser-socket:/run/browser
+    networks:
+      - browsernet
 
   tunnel:
     container_name: desktop-playground_tunnel
@@ -34,6 +60,8 @@ services:
 
 networks:
   appnet:
+  browsernet:
 
 volumes:
   profiles:
+  browser-socket:

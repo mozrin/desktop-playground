@@ -6,7 +6,8 @@
     close: HTMLButtonElement;
     panel: HTMLElement;
     home: HTMLElement;
-    blocked: HTMLElement;
+    view: ReturnType<typeof createDesktopView>;
+    desktopView: boolean;
     frame: HTMLIFrameElement;
     history: URL[];
     position: number;
@@ -17,7 +18,7 @@
   const strip = $("#browserTabs");
   const pages = $("#browserPages");
   const home = $<HTMLTemplateElement>("#browserHome");
-  const blocked = $<HTMLTemplateElement>("#browserBlocked");
+  const mode = $<HTMLButtonElement>("#browserMode");
   const address = $<HTMLInputElement>("#browserAddress");
   const back = $<HTMLButtonElement>("#browserBack");
   const forward = $<HTMLButtonElement>("#browserForward");
@@ -37,14 +38,16 @@
     reload.disabled = !url;
     external.hidden = !url;
     fallback.hidden = !url;
+    mode.hidden = !url || url.origin === location.origin;
+    mode.textContent = active.desktopView ? "Embedded page" : "Desktop view";
     if (url) {
       external.href = url.href;
       fallback.href = url.href;
-      status.textContent = active.blocked.hidden ? "Page blank? Some sites block this simulated browser." : "";
+      status.textContent = active.desktopView ? "Desktop view · Firefox" : "Page blocked? Try Desktop view.";
     } else {
       external.removeAttribute("href");
       fallback.removeAttribute("href");
-      status.textContent = "This browser is a simulation. Some sites, like Google, block embedding.";
+      status.textContent = "Desktop view opens websites in a separate Firefox session.";
     }
   }
 
@@ -57,26 +60,26 @@
       item.panel.hidden = !selected;
     }
     renderControls();
+    tab.view.refresh();
     if (!browser.hidden) {
       tab.button.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
   }
 
-  function visit() {
+  function visit(useDesktop = true) {
     const url = active.history[active.position];
     active.draft = url.href;
     active.button.textContent = url.hostname;
     active.button.title = url.href;
     active.close.setAttribute("aria-label", "Close " + url.hostname);
     active.home.hidden = true;
-    const hostname = url.hostname.replace(/\.$/, "");
-    const isGoogle = hostname === "google.com" || hostname === "www.google.com";
-    active.blocked.hidden = !isGoogle;
-    active.frame.hidden = isGoogle;
-    if (isGoogle) {
+    active.desktopView = useDesktop && url.origin !== location.origin;
+    active.frame.hidden = active.desktopView;
+    if (active.desktopView) {
       active.frame.removeAttribute("src");
-      active.blocked.querySelector("a")!.href = url.href;
+      active.view.open(url.href);
     } else {
+      active.view.close();
       active.frame.title = "Website at " + url.hostname;
       const destination = new URL(url);
       const desktop = destination.origin === location.origin && destination.pathname === "/";
@@ -110,6 +113,7 @@
   function closeTab(tab: Tab) {
     const index = tabs.indexOf(tab);
     tabs.splice(index, 1);
+    tab.view.close();
     tab.button.parentElement!.remove();
     tab.panel.remove();
     if (!tabs.length) {
@@ -143,8 +147,7 @@
     panel.setAttribute("aria-labelledby", button.id);
     button.setAttribute("aria-controls", panel.id);
     const startPage = home.content.firstElementChild!.cloneNode(true) as HTMLElement;
-    const notice = blocked.content.firstElementChild!.cloneNode(true) as HTMLElement;
-    panel.append(startPage, notice);
+    panel.append(startPage);
     const frame = document.createElement("iframe");
     frame.hidden = true;
     frame.title = "Website";
@@ -153,8 +156,26 @@
     panel.append(frame);
     pages.append(panel);
 
+    const view = createDesktopView(panel, (value, initial) => {
+      if (tab.history[tab.position]?.href !== value && URL.canParse(value)) {
+        if (!initial) {
+          tab.history.splice(tab.position + 1);
+          tab.position++;
+        }
+        tab.history[tab.position] = new URL(value);
+        tab.draft = value;
+        tab.button.textContent = tab.history[tab.position].hostname;
+        if (tab === active) {
+          const draft = address.value;
+          renderControls();
+          if (document.activeElement === address) {
+            address.value = draft;
+          }
+        }
+      }
+    });
     const tab: Tab = {
-      button, close, panel, frame, home: startPage, blocked: notice, history: [], position: -1, draft: "",
+      button, close, panel, frame, view, desktopView: false, home: startPage, history: [], position: -1, draft: "",
     };
     tabs.push(tab);
     button.onclick = () => select(tab);
@@ -184,7 +205,8 @@
     active.position++;
     visit();
   };
-  reload.onclick = visit;
+  reload.onclick = () => visit(active.desktopView);
+  mode.onclick = () => visit(!active.desktopView);
   strip.onkeydown = (event) => {
     if (event.target !== active.button) {
       return;
@@ -204,6 +226,7 @@
   const app = makeUtilityWindow("browser", "startBrowser", "browserTitlebar", "closeBrowser", (hide) => {
     hide();
     for (const tab of tabs) {
+      tab.view.close();
       tab.panel.remove();
     }
     tabs.length = 0;
@@ -212,9 +235,11 @@
   });
   newTab();
   document.addEventListener("browser-show", () => {
+    active.view.refresh();
     address.focus();
     address.select();
   });
+  document.addEventListener("desktop-logout", () => tabs.forEach(tab => tab.view.close()));
 
   const maximize = $<HTMLButtonElement>("#maxBrowser");
   function toggleSize() {

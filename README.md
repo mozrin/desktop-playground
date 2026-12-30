@@ -1,6 +1,6 @@
 # Desktop Playground
 
-Open [Desktop Playground](https://desktop-playground.mozrin.com) to try a Windows-style desktop with Workbench, Calculator, Solitaire, Notepad, File Explorer and a tabbed Browser. Notes and preferences stay in local browser storage. The Browser opens HTTPS sites that allow embedding and offers a separate tab for sites that block it.
+Open [Desktop Playground](https://desktop-playground.mozrin.com) to try a Windows-style desktop with Workbench, Calculator, Solitaire, Notepad, File Explorer and a tabbed Browser. Notes and preferences stay in local browser storage. The Browser opens public HTTPS sites in a temporary Firefox desktop view. Use **Embedded page** for sites that allow framing.
 
 Draw in **Paint**, play **FreeCell** or **Minesweeper**, run a timer in **Clock**, format a note in **WordPad** or capture a clip in **Sound Recorder**. The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki) includes a quick tour, app guides and setup instructions.
 
@@ -14,7 +14,7 @@ Open **Games** to play Solitaire, FreeCell or Minesweeper. For **Chess** or **Ch
 
 ## Run the site
 
-Copy `.env.example` to `.env` and supply the dedicated Cloudflare Tunnel token. Configure the approved hostname to route to `http://desktop-playground_website:3000`. Run `docker compose up -d --build` and check `docker compose ps`. The Node website serves `/healthz` on the internal network.
+Copy `.env.example` to `.env` and supply the dedicated Cloudflare Tunnel token. Configure the approved hostname to route to `http://desktop-playground_website:3000`. Run `docker compose up -d --build` and check `docker compose ps`. The Browser worker runs on a separate network and provides the website with page images over a local socket. The Node website serves `/healthz` on the internal network.
 
 The [container guide](.docker/README.md) covers the services. Each app has its own folder in `src/desktop`. Shared window controls and the sandbox drive live in `src/desktop/shared`. The build compiles the desktop and the Node server, then copies the static files from `public` into `dist/desktop`.
 

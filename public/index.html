@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="sandbox-apps.css?v=0.19.1" />
     <link rel="stylesheet" href="app-layout.css" />
     <link rel="stylesheet" href="contact.css?v=0.5.0" />
-    <link rel="stylesheet" href="browser.css?v=0.19.1" />
+    <link rel="stylesheet" href="browser.css?v=0.20.0" />
     <link rel="stylesheet" href="paint.css?v=0.14.0" />
     <link rel="stylesheet" href="welcome.css?v=0.12.0" />
     <link rel="stylesheet" href="freecell.css?v=0.7.0" />
@@ -40,9 +40,10 @@
     <script src="notepad.js?v=0.19.0" defer></script>
     <script src="sandbox-apps.js?v=0.15.0" defer></script>
     <script src="contact.js?v=0.6.0" defer></script>
-    <script src="browser.js?v=0.13.0" defer></script>
+    <script src="desktop-view.js?v=0.20.0" defer></script>
+    <script src="browser.js?v=0.20.0" defer></script>
     <script src="paint.js?v=0.19.0" defer></script>
-    <script src="welcome.js?v=0.17.0" defer></script>
+    <script src="welcome.js?v=0.20.0" defer></script>
     <script src="freecell.js?v=0.7.0" defer></script>
     <script src="minesweeper.js?v=0.8.0" defer></script>
     <script src="clock.js?v=0.9.0" defer></script>
@@ -661,16 +662,9 @@
         <div id="browserPages"></div>
         <div class="browser-footer">
           <span id="browserStatus" role="status"></span>
+          <button id="browserMode" type="button" hidden>Desktop view</button>
           <a id="browserFallback" target="_blank" rel="noopener noreferrer" hidden>Open in new tab ↗</a>
         </div>
-        <template id="browserBlocked">
-          <div class="browser-home browser-blocked" hidden>
-            <svg aria-hidden="true"><use href="#browserIcon" /></svg>
-            <h2>Google blocks this view</h2>
-            <p>Desktop Playground simulates a browser inside a web page. Some sites, including Google, only allow their pages to appear inside their own site.</p>
-            <a target="_blank" rel="noopener noreferrer">Open Google in a new tab ↗</a>
-          </div>
-        </template>
         <template id="browserHome">
           <div class="browser-home">
             <svg aria-hidden="true"><use href="#browserIcon" /></svg>
