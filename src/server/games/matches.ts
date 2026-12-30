@@ -1,16 +1,17 @@
 import { randomUUID } from "node:crypto";
+import { checkersGame } from "./checkers.js";
 import { chessGame } from "./chess.js";
 
 type Player = { id: string; name: string };
 type Match = {
   id: string;
   players: [Player, Player];
-  kind: "chess";
+  kind: "chess" | "checkers";
   revision: number;
   expires: number;
   accepted: boolean;
   result: string;
-  engine: ReturnType<typeof chessGame>;
+  engine: ReturnType<typeof chessGame> | ReturnType<typeof checkersGame>;
   position: ReturnType<ReturnType<typeof chessGame>["position"]>;
 };
 
@@ -67,10 +68,10 @@ export function gameAction(player: Player, data: Record<string, unknown>, oppone
     if ((match && !match.result) || (matches.has(opponent.id) && !matches.get(opponent.id)?.result)) {
       return { error: "One of you already has a game or invitation." };
     }
-    if (data.kind !== "chess") {
+    if (data.kind !== "chess" && data.kind !== "checkers") {
       return { error: "Unknown game." };
     }
-    const engine = chessGame();
+    const engine = data.kind === "chess" ? chessGame() : checkersGame();
     const created: Match = {
       id: randomUUID(), kind: data.kind, players: [player, opponent],
       revision: 0, accepted: false, expires: Date.now() + 90_000,

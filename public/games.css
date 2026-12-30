@@ -159,6 +159,22 @@
   outline-offset: -3px;
 }
 
+#matchBoard[data-game="checkers"] button {
+  font-size: 10cqw;
+  color: #162238;
+  text-shadow: 0 2px 0 #101929;
+}
+
+#matchBoard[data-game="checkers"] .white-piece {
+  color: #df3648;
+  text-shadow: 0 2px 0 #982536;
+  -webkit-text-stroke: 0;
+}
+
+#matchBoard[data-game="checkers"] .target::after {
+  background: #ffe891;
+}
+
 #promotion .form-actions {
   flex-wrap: wrap;
 }
