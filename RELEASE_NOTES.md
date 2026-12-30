@@ -1,3 +1,6 @@
+## Transom 1.3.1
+- The public desktop now includes the full release history in About.
+
 ## Transom 1.3.0
 - About now shows release notes for every version, newest first.
 
