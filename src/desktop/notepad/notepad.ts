@@ -15,6 +15,14 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
     overwrite: SandboxFile | null = null,
     pending: (() => void) | null = null;
   const dirty = () => editor.value !== savedText;
+  document.addEventListener("sandbox-file-moved", event => {
+    const { from, to } = (event as CustomEvent<SandboxMove>).detail;
+    if (currentName === from) {
+      currentName = to;
+      suggestedFolder = drive.parentOf(to);
+      status((dirty() ? "Unsaved changes · " : "") + location(to));
+    }
+  });
   function noteTitle() {
     $("#noteCaption").textContent =
       (dirty() ? "* " : "") + (currentName ? drive.base(currentName) : "Untitled") + " — Notepad";

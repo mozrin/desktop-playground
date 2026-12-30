@@ -223,6 +223,35 @@
   padding: 3px 4px;
   overflow-wrap: anywhere;
 }
+.sandbox-files [data-file] {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.sandbox-files [data-file].dragging {
+  cursor: grabbing;
+}
+.sandbox-files .drop-target,
+#explorerTree .drop-target {
+  background: var(--hover);
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.explorer-drag-label {
+  position: fixed;
+  z-index: 110;
+  pointer-events: none;
+  max-width: min(240px, 90vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-size: 13px;
+}
 .sandbox-files li > span,
 .sandbox-files p {
   color: var(--muted);

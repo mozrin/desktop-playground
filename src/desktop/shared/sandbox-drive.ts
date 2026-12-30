@@ -4,6 +4,7 @@ type Note = { name: string; text: string; kind?: never };
 type SandboxDocument = { name: string; text: string; kind: "paint" | "wordpad" };
 type SandboxFile = Note | SandboxDocument;
 type SandboxEntry = SandboxFile | { kind: "folder"; name: string };
+type SandboxMove = { from: string; to: string };
 
 const sandboxKey = "desktop-playground:sandbox-v1";
 
@@ -99,6 +100,26 @@ function createSandboxDrive(
       const rows = readAll(),
         row = rows[find(rows, name)];
       return row && !row.kind ? row : null;
+    },
+    moveFile(source: string, destination: string): SandboxMove {
+      const rows = readAll();
+      const index = find(rows, source);
+      const file = rows[index];
+      if (!file || file.kind === "folder") {
+        throw new Error("This file is no longer in the folder.");
+      }
+      const folder = folderPath(rows, destination);
+      const name = base(file.name);
+      const to = folder ? folder + "/" + name : name;
+      if (lower(to) === lower(file.name)) {
+        throw new Error("This file is already in that folder.");
+      }
+      if (find(rows, to) >= 0) {
+        throw new Error("The destination already contains " + name + ".");
+      }
+      rows[index] = { ...file, name: to };
+      put(rows, "The file couldn’t be moved.");
+      return { from: file.name, to };
     },
     makeFolder(input: string, parent = "") {
       const rows = readAll(),

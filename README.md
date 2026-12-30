@@ -8,7 +8,7 @@ Sign in with a username and share it with a friend. In **Chat**, enter their log
 
 **Profile** saves your display name, location and bio in the server’s `profiles` volume. The browser remembers your account with a private token. Use **Delete user** to release your login ID before clearing browser data. Losing the token means losing access to that account.
 
-Use **Save** in Paint or WordPad to store a drawing or formatted document in **Sandbox (S:)**. Open it again in **File Explorer**. The virtual drive uses browser storage and keeps these files alongside folders and text notes.
+Use **Save** in Paint or WordPad to store a drawing or formatted document in **Sandbox (S:)**. Open it again in **File Explorer**. Drag a file onto a folder in the list or sidebar to move it. The virtual drive uses browser storage and keeps these files alongside folders and text notes.
 
 Open **Games** to play Solitaire, FreeCell or Minesweeper. For **Chess** or **Checkers**, invite a second signed-in player by login ID. The server validates all turns and moves. Chess uses chess.js. Checkers uses mandatory captures, multiple jumps and kings. Accepted matches survive website restarts and expire after 24 hours without a move.
 
