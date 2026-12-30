@@ -550,5 +550,6 @@
   "Unable to load this language. Try again.": "Impossible d'accéder au bureau. Essayer à nouveau.",
   "Move limit: {0}. Free up a cell or column.": "Limite de cartes : {0}. Libérez une case ou une colonne.",
   "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell explique pourquoi un déplacement est bloqué et conserve la suite sélectionnée.",
-  "Double-click any app title bar to maximize or restore the window.": "Double-cliquez sur la barre de titre d’une application pour agrandir la fenêtre ou rétablir sa taille précédente."
+  "Double-click any app title bar to maximize or restore the window.": "Double-cliquez sur la barre de titre d’une application pour agrandir la fenêtre ou rétablir sa taille précédente.",
+  "Desktop shortcuts now leave more room below the title.": "Les raccourcis du bureau sont désormais plus espacés du titre."
 }

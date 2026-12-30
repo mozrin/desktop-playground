@@ -1,1 +1,1 @@
-- Double-click any app title bar to maximize or restore the window.
+- Desktop shortcuts now leave more room below the title.

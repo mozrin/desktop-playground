@@ -550,5 +550,6 @@
   "Unable to load this language. Try again.": "Tidak dapat mencapai desktop. Cuba lagi.",
   "Move limit: {0}. Free up a cell or column.": "Had pindahan: {0} kad. Kosongkan satu petak atau lajur.",
   "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell menerangkan sebab pindahan disekat dan mengekalkan pilihan kad.",
-  "Double-click any app title bar to maximize or restore the window.": "Klik dua kali bar tajuk aplikasi untuk memaksimumkan atau memulihkan tetingkap."
+  "Double-click any app title bar to maximize or restore the window.": "Klik dua kali bar tajuk aplikasi untuk memaksimumkan atau memulihkan tetingkap.",
+  "Desktop shortcuts now leave more room below the title.": "Pintasan desktop kini mempunyai lebih banyak ruang di bawah tajuk."
 }

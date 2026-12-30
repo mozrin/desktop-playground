@@ -550,5 +550,6 @@
   "Unable to load this language. Try again.": "Không thể truy cập vào máy tính để bàn. Hãy thử lại.",
   "Move limit: {0}. Free up a cell or column.": "Chỉ có thể di chuyển {0} lá. Hãy để trống một ô hoặc một cột.",
   "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell giải thích lý do không thể di chuyển và giữ nguyên dãy bài đã chọn.",
-  "Double-click any app title bar to maximize or restore the window.": "Nhấp đúp vào thanh tiêu đề của ứng dụng để phóng to hoặc khôi phục cửa sổ."
+  "Double-click any app title bar to maximize or restore the window.": "Nhấp đúp vào thanh tiêu đề của ứng dụng để phóng to hoặc khôi phục cửa sổ.",
+  "Desktop shortcuts now leave more room below the title.": "Các lối tắt trên màn hình nền cách tiêu đề xa hơn."
 }

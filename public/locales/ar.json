@@ -550,5 +550,6 @@
   "Unable to load this language. Try again.": "غير قادر على الوصول إلى سطح المكتب. حاول ثانية.",
   "Move limit: {0}. Free up a cell or column.": "يمكن نقل {0} من الأوراق كحد أقصى. أفرغ خلية أو عمودًا.",
   "FreeCell now explains blocked moves and keeps the selected run.": "يوضح FreeCell الآن سبب تعذر النقل ويحتفظ بمجموعة الأوراق المحددة.",
-  "Double-click any app title bar to maximize or restore the window.": "انقر مرتين على شريط عنوان أي تطبيق لتكبير النافذة أو استعادة حجمها السابق."
+  "Double-click any app title bar to maximize or restore the window.": "انقر مرتين على شريط عنوان أي تطبيق لتكبير النافذة أو استعادة حجمها السابق.",
+  "Desktop shortcuts now leave more room below the title.": "أصبح هناك فراغ أكبر بين عنوان سطح المكتب والاختصارات."
 }
