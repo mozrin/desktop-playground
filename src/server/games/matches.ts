@@ -1,14 +1,19 @@
 import { randomUUID } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { checkersGame } from "./checkers.js";
 import { chessGame } from "./chess.js";
 
 type Player = { id: string; name: string };
-type Match = {
+type PlayedMove = { from: number; to: number; promotion?: string };
+type SavedMatch = {
   id: string;
   players: [Player, Player];
   kind: "chess" | "checkers";
   revision: number;
   expires: number;
+  history: PlayedMove[];
+};
+type Match = SavedMatch & {
   accepted: boolean;
   result: string;
   engine: ReturnType<typeof chessGame> | ReturnType<typeof checkersGame>;
@@ -16,8 +21,56 @@ type Match = {
 };
 
 const matches = new Map<string, Match>();
+const directory = "/app/profiles/matches";
+const inactivity = 24 * 60 * 60 * 1000;
+
+function filename(match: SavedMatch) {
+  return directory + "/" + match.id + ".json";
+}
+
+function save(match: SavedMatch) {
+  const { id, players, kind, revision, expires, history } = match;
+  const file = filename(match);
+  writeFileSync(file + ".tmp", JSON.stringify({ id, players, kind, revision, expires, history }), {
+    mode: 0o600, flush: true,
+  });
+  renameSync(file + ".tmp", file);
+}
+
+function restore(saved: SavedMatch): Match {
+  const engine = saved.kind === "chess" ? chessGame() : checkersGame();
+  for (const move of saved.history) {
+    if (!engine.play(move.from, move.to, move.promotion)) {
+      throw new Error("Invalid saved move");
+    }
+  }
+  return { ...saved, accepted: true, result: "", engine, position: engine.position() };
+}
+
+mkdirSync(directory, { recursive: true, mode: 0o700 });
+for (const file of readdirSync(directory)) {
+  if (!file.endsWith(".json")) {
+    continue;
+  }
+  try {
+    const saved: SavedMatch = JSON.parse(readFileSync(directory + "/" + file, "utf8"));
+    if (saved.id + ".json" !== file || saved.players.length !== 2 ||
+        saved.players.some(player => matches.has(player.id))) {
+      throw new Error("Invalid match");
+    }
+    const match = restore(saved);
+    for (const player of match.players) {
+      matches.set(player.id, match);
+    }
+  } catch {
+    console.error("Could not restore match file", file);
+  }
+}
 
 function finish(match: Match, result: string) {
+  if (match.accepted) {
+    unlinkSync(filename(match));
+  }
   match.result = result;
   match.revision++;
   match.expires = Date.now() + 300_000;
@@ -31,7 +84,11 @@ setInterval(() => {
     if (match.result) {
       matches.delete(id);
     } else {
-      finish(match, match.accepted ? "Game expired." : "Invitation expired.");
+      try {
+        finish(match, match.accepted ? "Game expired." : "Invitation expired.");
+      } catch {
+        console.error("Could not expire a saved match.");
+      }
     }
   }
 }, 5000).unref();
@@ -75,7 +132,7 @@ export function gameAction(player: Player, data: Record<string, unknown>, oppone
     const created: Match = {
       id: randomUUID(), kind: data.kind, players: [player, opponent],
       revision: 0, accepted: false, expires: Date.now() + 90_000,
-      result: "", engine, position: engine.position(),
+      result: "", engine, position: engine.position(), history: [],
     };
     matches.set(player.id, created);
     matches.set(opponent.id, created);
@@ -86,9 +143,11 @@ export function gameAction(player: Player, data: Record<string, unknown>, oppone
   } else if (match.result) {
     return { error: "This game has ended." };
   } else if (!match.accepted && data.command === "accept" && player.id === match.players[1].id) {
+    const expires = Date.now() + inactivity;
+    save({ ...match, revision: match.revision + 1, expires });
     match.accepted = true;
     match.revision++;
-    match.expires = Date.now() + 3600_000;
+    match.expires = expires;
   } else if (!match.accepted && data.command === "decline") {
     finish(match, player.id === match.players[0].id ? "Invitation canceled." : "Invitation declined.");
   } else if (match.accepted && data.command === "resign") {
@@ -103,13 +162,24 @@ export function gameAction(player: Player, data: Record<string, unknown>, oppone
         !match.engine.play(from, to, promotion)) {
       return { error: "That move is illegal." };
     }
-    match.position = match.engine.position();
-    match.revision++;
-    match.expires = Date.now() + 3600_000;
-    if (match.position.result) {
-      const winner = match.players[1 - match.position.turn].name;
-      finish(match, match.position.result === "Draw" ? "Draw." : match.position.result + " · " + winner + " wins.");
+    const position = match.engine.position();
+    const move = { from, to, promotion: typeof promotion === "string" ? promotion : undefined };
+    const next = {
+      ...match, position, history: [...match.history, move],
+      revision: match.revision + 1, expires: Date.now() + inactivity,
+    };
+    try {
+      if (position.result) {
+        const winner = match.players[1 - position.turn].name;
+        finish(next, position.result === "Draw" ? "Draw." : position.result + " · " + winner + " wins.");
+      } else {
+        save(next);
+      }
+    } catch {
+      match.engine = restore(match).engine;
+      return { error: "Could not save this move. Try again." };
     }
+    Object.assign(match, next);
   } else {
     return { error: "This action is unavailable." };
   }
