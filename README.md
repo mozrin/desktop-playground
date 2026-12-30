@@ -8,7 +8,7 @@ Sign in with a username and share it with a friend. In **Chat**, enter their log
 
 **Profile** saves your display name, location and bio in the server’s `profiles` volume. The browser remembers your account with a private token. Use **Delete user** to release your login ID before clearing browser data. Losing the token means losing access to that account.
 
-Use **Save** in Paint to store a PNG drawing in **Sandbox (S:)**. Open it again in **File Explorer**. The virtual drive uses browser storage and keeps drawings alongside folders and text notes.
+Use **Save** in Paint or WordPad to store a drawing or formatted document in **Sandbox (S:)**. Open it again in **File Explorer**. The virtual drive uses browser storage and keeps these files alongside folders and text notes.
 
 ## Run the site
 

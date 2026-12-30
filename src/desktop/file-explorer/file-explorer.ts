@@ -115,6 +115,9 @@ function createSandboxExplorer(
     up.disabled = !path;
   }
   function fileInfo(kind?: string) {
+    if (kind === "wordpad") {
+      return { app: "WordPad", symbol: "wordpadIcon", label: "WordPad document" };
+    }
     return kind === "paint"
       ? { app: "Paint", symbol: "paintIcon", label: "PNG drawing" }
       : { app: "Notepad", symbol: "noteIcon", label: "Text document" };

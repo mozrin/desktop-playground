@@ -5,7 +5,7 @@
   const status = $("#wordpadStatus");
   const key = "desktop-playground:wordpad";
   const formats = [...$("#wordpadWindow").querySelectorAll<HTMLButtonElement>("[data-format]")];
-  makeUtilityWindow("wordpad", "startWordpad", "wordpadTitlebar", "closeWordpad");
+  const app = makeUtilityWindow("wordpad", "startWordpad", "wordpadTitlebar", "closeWordpad");
 
   function safeContent(html: string) {
     const template = document.createElement("template");
@@ -27,11 +27,22 @@
     const words = editor.innerText.trim().split(/\s+/).filter(Boolean).length;
     $("#wordpadCount").textContent = words + (words === 1 ? " word" : " words");
   }
+  let current: SandboxDocument | undefined;
+  let dirty = false;
+
+  function updateFile(file: SandboxDocument) {
+    current = file;
+    dirty = false;
+    $("#wordpadCaption").textContent = drive.base(file.name) + " — WordPad";
+    status.textContent = "S:\\" + file.name.replaceAll("/", "\\");
+  }
+
   try {
     const saved = localStorage.getItem(key);
     if (saved) {
       editor.replaceChildren(safeContent(saved).content);
-      status.textContent = "Draft restored";
+      dirty = true;
+      status.textContent = "Draft restored. Save it to Sandbox (S:).";
     }
   } catch {
     status.textContent = "Browser storage unavailable";
@@ -40,13 +51,19 @@
 
   editor.oninput = () => {
     updateCount();
-    try {
-      localStorage.setItem(key, safeContent(editor.innerHTML).innerHTML);
-      status.textContent = "Draft saved in this browser";
-    } catch {
-      status.textContent = "Save HTML to keep your work";
-    }
+    dirty = true;
+    status.textContent = "Unsaved changes · Sandbox (S:)";
   };
+  document.addEventListener("wordpad-open-file", event => {
+    const file = (event as CustomEvent<SandboxDocument>).detail;
+    if (dirty && !window.confirm("Discard unsaved changes to this document?")) {
+      return;
+    }
+    editor.replaceChildren(safeContent(file.text).content);
+    updateCount();
+    updateFile(file);
+    app.show();
+  });
   editor.onpaste = (event) => {
     event.preventDefault();
     document.execCommand("insertText", false, event.clipboardData?.getData("text/plain") ?? "");
@@ -72,16 +89,25 @@
       updateButtons();
     };
   }
+  $("#wordpadOpen").onclick = () => showExplorer();
   $("#wordpadSave").onclick = () => {
-    const content = safeContent(editor.innerHTML).innerHTML;
-    const html = '<!doctype html><html lang="en"><meta charset="utf-8"><title>WordPad document</title><body>' +
-      content + "</body></html>";
-    const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "WordPad document.html";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    try {
+      const content = safeContent(editor.innerHTML).innerHTML;
+      saveSandboxDocument("wordpad", content, current, file => {
+        updateFile(file);
+        if (localStorage.getItem(key) === content) {
+          localStorage.removeItem(key);
+        }
+      });
+    } catch (error) {
+      status.textContent = (error as Error).message;
+    }
   };
+  addEventListener("beforeunload", event => {
+    if (dirty) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
   document.addEventListener("wordpad-show", () => editor.focus());
 })();

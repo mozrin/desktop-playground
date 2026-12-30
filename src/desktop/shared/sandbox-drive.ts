@@ -1,7 +1,7 @@
 "use strict";
 
 type Note = { name: string; text: string; kind?: never };
-type SandboxDocument = { name: string; text: string; kind: "paint" };
+type SandboxDocument = { name: string; text: string; kind: "paint" | "wordpad" };
 type SandboxFile = Note | SandboxDocument;
 type SandboxEntry = SandboxFile | { kind: "folder"; name: string };
 
@@ -21,7 +21,7 @@ function createSandboxDrive(
     if (!name || /[<>:"/\\|?*\x00-\x1f]/u.test(name) || /[. ]$/.test(name)) {
       throw new Error("Use a name without slashes, special characters, or a trailing dot.");
     }
-    const extension = kind === "paint" ? ".png" : ".txt";
+    const extension = kind === "paint" ? ".png" : kind === "wordpad" ? ".html" : ".txt";
     if (!folder && !lower(name).endsWith(extension)) {
       name += extension;
     }
@@ -93,7 +93,7 @@ function createSandboxDrive(
     openDocument(name: string) {
       const rows = readAll();
       const row = rows[find(rows, name)];
-      return row?.kind === "paint" ? row : null;
+      return row?.kind === "paint" || row?.kind === "wordpad" ? row : null;
     },
     open(name: string) {
       const rows = readAll(),
@@ -130,8 +130,8 @@ function createSandboxDrive(
       if (i >= 0 && (expected === null || (rows[i] as SandboxFile).text !== expected)) {
         return { conflict: rows[i] as SandboxFile };
       }
-      if (!kind && text.length > 500000) {
-        throw new Error("This note is too large. The limit is 500,000 characters per file.");
+      if (kind !== "paint" && text.length > 500000) {
+        throw new Error("This document is too large. The limit is 500,000 characters per file.");
       }
       const filename = i >= 0 ? rows[i].name : name;
       const file: SandboxFile = kind ? { name: filename, text, kind } : { name: filename, text };
@@ -140,7 +140,7 @@ function createSandboxDrive(
       } else {
         rows[i] = file;
       }
-      put(rows, kind ? "The drawing couldn’t be saved." : "The note couldn’t be saved.");
+      put(rows, "The file couldn’t be saved.");
       return { file };
     },
   };
