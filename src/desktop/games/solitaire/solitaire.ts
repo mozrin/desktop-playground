@@ -2,7 +2,6 @@
 
 (() => {
   const app = $("#solWindow"),
-    shortcut = $<HTMLButtonElement>("#solShortcut"),
     task = $<HTMLButtonElement>("#solTask"),
     board = $("#solBoard");
   const top = $("#solTop"),
@@ -322,29 +321,6 @@
     if (!(e.target as Element).closest<HTMLElement>("button")) {
       maximizeSolitaire();
     }
-  };
-  let iconDragged = false;
-  shortcut.addEventListener("pointerdown", () => {
-    iconDragged = false;
-  });
-  bindDrag(
-    shortcut,
-    shortcut,
-    () => true,
-    (b, dx, dy) => {
-      const area = workArea();
-      shortcut.style.left = clamp(b.x + dx, 0, area.width - b.width) + "px";
-      shortcut.style.top = clamp(b.y + dy, 0, area.height - b.height) + "px";
-    },
-    () => {
-      iconDragged = true;
-    },
-  );
-  shortcut.onclick = (e: PointerEvent) => {
-    if (e.detail === 0 || !iconDragged) {
-      show();
-    }
-    iconDragged = false;
   };
   $<HTMLButtonElement>("#startSol").onclick = show;
   $<HTMLButtonElement>("#closeSol").onclick = close;

@@ -11,13 +11,12 @@
     testingTask = $<HTMLButtonElement>("#testingTask");
   const calc = $("#calcWindow"),
     calcShortcut = $<HTMLButtonElement>("#calcShortcut");
-  const sol = $("#solWindow"),
-    solShortcut = $<HTMLButtonElement>("#solShortcut");
-  const utilityApps = ["notepad", "explorer", "contact", "browser", "paint", "freecell", "minesweeper", "clock", "wordpad", "recorder", "chat", "profile"].map((id) => ({
+  const sol = $("#solWindow");
+  const utilityApps = ["notepad", "explorer", "contact", "browser", "paint", "freecell", "minesweeper", "clock", "wordpad", "recorder", "chat", "profile", "games", "match"].map((id) => ({
     id,
     win: $("#" + id + "Window"),
     task: $("#" + id + "Task"),
-    icon: $("#" + id + "Shortcut"),
+    icon: document.getElementById(id + "Shortcut"),
   }));
   const apps = [
     [win, $<HTMLButtonElement>("#task")],
@@ -83,10 +82,10 @@
   document.addEventListener("calculator-show", () => bringToFront(calc, true));
   document.addEventListener("calculator-hide", () => restoreFront(calcShortcut));
   document.addEventListener("solitaire-show", () => bringToFront(sol, true));
-  document.addEventListener("solitaire-hide", () => restoreFront(solShortcut));
+  document.addEventListener("solitaire-hide", () => restoreFront($("#gamesShortcut")));
   for (const a of utilityApps) {
     document.addEventListener(a.id + "-show", () => bringToFront(a.win, true));
-    document.addEventListener(a.id + "-hide", () => restoreFront(a.icon));
+    document.addEventListener(a.id + "-hide", () => restoreFront(a.icon ?? $("#gamesShortcut")));
   }
   function dismiss(restore = false) {
     if (menu.hidden) {
@@ -128,13 +127,9 @@
             ? calc.hidden
               ? "Open Calculator"
               : "Close Calculator"
-            : contextShortcut === solShortcut
-              ? sol.hidden
-                ? "Open Solitaire"
-                : "Close Solitaire"
-              : "About…";
-    const sandbox = utilityApps.find((a) => a.icon === contextShortcut);
-    if (sandbox) {
+            : "About…";
+    const sandbox = utilityApps.find((a) => a.icon && a.icon === contextShortcut);
+    if (sandbox?.icon) {
       action.textContent = (sandbox.win.hidden ? "Open " : "Close ") + sandbox.icon.textContent.trim();
     }
     menu.hidden = false;
@@ -178,11 +173,7 @@
       document.dispatchEvent(new Event(calc.hidden ? "calculator-request-open" : "calculator-request-close"));
       return;
     }
-    if (contextShortcut === solShortcut) {
-      document.dispatchEvent(new Event(sol.hidden ? "solitaire-request-open" : "solitaire-request-close"));
-      return;
-    }
-    const sandbox = utilityApps.find((a) => a.icon === contextShortcut);
+    const sandbox = utilityApps.find((a) => a.icon && a.icon === contextShortcut);
     if (sandbox) {
       document.dispatchEvent(
         new Event(sandbox.id + (sandbox.win.hidden ? "-request-open" : "-request-close")),

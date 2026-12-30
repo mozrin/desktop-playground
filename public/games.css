@@ -1,0 +1,164 @@
+.shortcut-games .app-icon,
+#gamesWindow .titleicon {
+  background: #233d75;
+}
+
+.shortcut-games .app-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.games-window {
+  width: min(450px, 100%);
+  height: min(340px, calc(100% - var(--task)));
+}
+
+.games-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow-y: auto;
+  gap: 12px;
+  padding: 16px;
+}
+
+.games-list button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  background: var(--sub);
+  padding: 10px 4px;
+}
+
+.games-list button:hover {
+  background: var(--hover);
+}
+
+.games-list svg,
+.games-list span {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  font-size: 34px;
+  color: var(--accent);
+}
+
+.match-window {
+  width: min(540px, 100%);
+  height: min(660px, calc(100% - var(--task)));
+}
+
+.match-content {
+  padding: 12px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+#matchInvite {
+  width: min(100%, 370px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+#matchInvite label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+#matchFriend {
+  min-width: 0;
+  font-size: 16px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--sub);
+}
+
+#matchInvite button,
+#matchAccept {
+  color: white;
+  background: var(--accent);
+}
+
+#matchPlayers,
+#matchStatus {
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#matchPlayers {
+  font-weight: 600;
+}
+
+#matchBoard {
+  display: grid;
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  container-type: inline-size;
+  flex-shrink: 0;
+  border: 3px solid #27475a;
+  border-radius: 6px;
+}
+
+#matchBoard button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #e7ede4;
+  color: #162438;
+  font-size: 9cqw;
+  line-height: 1;
+  font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  cursor: default;
+}
+
+#matchBoard button:enabled {
+  cursor: pointer;
+}
+
+#matchBoard .dark-square {
+  background: #62938e;
+}
+
+#matchBoard .white-piece {
+  color: #fff;
+  -webkit-text-stroke: 1px #263448;
+}
+
+#matchBoard [aria-pressed="true"] {
+  background: #f8d96e;
+}
+
+#matchBoard .target::after {
+  content: "";
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: #174a8c99;
+}
+
+#matchBoard .target:not(:empty)::after {
+  inset: 5%;
+  border: 3px solid #174a8c;
+  background: transparent;
+}
+
+#matchBoard button:focus-visible {
+  outline-offset: -3px;
+}
+
+#promotion .form-actions {
+  flex-wrap: wrap;
+}

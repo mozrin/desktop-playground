@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 import { deleteProfile, findProfile, register, saveProfile } from "./profiles.js";
+import { gameAction, gameView, removePlayer } from "./games/matches.js";
 
 type Peer = { id: string; name: string };
 type Delivery = { from: Peer; kind: string; value: string; call: string; sequence: number };
@@ -29,6 +30,7 @@ setInterval(() => {
       }
     }
     if (!session.windows.size) {
+      removePlayer(session.peer.id);
       remove(session);
     }
   }
@@ -83,6 +85,7 @@ function processChat(data: Record<string, unknown>) {
   let session = users.get(peer.id);
   if (data.action === "delete") {
     deleteProfile(profile);
+    removePlayer(peer.id);
     if (session) {
       remove(session);
     }
@@ -116,13 +119,20 @@ function processChat(data: Record<string, unknown>) {
     }
     return friend ? { peer: friend.peer } : { error: "That login ID is offline or unavailable." };
   }
+  if (data.action === "game") {
+    const opponent = typeof data.name === "string" ? names.get(data.name.toLowerCase()) : undefined;
+    return gameAction(peer, data, opponent?.peer);
+  }
   if (data.action === "poll") {
     const cursor = typeof data.cursor === "number" ? data.cursor : 0;
     page.cursor = Math.max(page.cursor, cursor);
     const oldest = Math.min(...[...session.windows.values()].map(item => item.cursor));
     session.queue = session.queue.filter(item => item.sequence > oldest);
     const ids = Array.isArray(data.ids) ? data.ids.slice(0, 100) : [];
-    return { events: session.queue.filter(item => item.sequence > page.cursor), details, offline: ids.filter(id => !users.has(id)) };
+    return {
+      events: session.queue.filter(item => item.sequence > page.cursor),
+      details, offline: ids.filter(id => !users.has(id)), game: gameView(peer.id),
+    };
   }
   return data.action === "send" ? deliver(session, data) : { error: "Unknown action." };
 }

@@ -101,6 +101,7 @@
         cursor = event.sequence;
       }
       calls.offline(result.offline ?? []);
+      document.dispatchEvent(new CustomEvent("game-update", { detail: result.game }));
       for (const id of result.offline ?? []) {
         const thread = chats.get(id);
         if (thread) {

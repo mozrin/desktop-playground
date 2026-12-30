@@ -10,7 +10,7 @@ function makeUtilityWindow(
 ) {
   const win = $("#" + id + "Window"),
     task = $("#" + id + "Task"),
-    icon = $("#" + id + "Shortcut");
+    icon = document.getElementById(id + "Shortcut");
   let iconDragged = false;
   const fit = () => fitWindow(win);
   bindWindowGeometry(win, $("#" + titleId));
@@ -43,29 +43,31 @@ function makeUtilityWindow(
       show();
     }
   }
-  icon.addEventListener("pointerdown", () => {
-    iconDragged = false;
-  });
-  bindDrag(
-    icon,
-    icon,
-    () => true,
-    (box, dx, dy) => {
-      const area = workArea();
-      icon.style.right = "auto";
-      icon.style.left = clamp(box.x + dx, 0, area.width - box.width) + "px";
-      icon.style.top = clamp(box.y + dy, 0, area.height - box.height) + "px";
-    },
-    () => {
-      iconDragged = true;
-    },
-  );
-  icon.onclick = (e) => {
-    if (e.detail === 0 || !iconDragged) {
-      show();
-    }
-    iconDragged = false;
-  };
+  if (icon) {
+    icon.addEventListener("pointerdown", () => {
+      iconDragged = false;
+    });
+    bindDrag(
+      icon,
+      icon,
+      () => true,
+      (box, dx, dy) => {
+        const area = workArea();
+        icon.style.right = "auto";
+        icon.style.left = clamp(box.x + dx, 0, area.width - box.width) + "px";
+        icon.style.top = clamp(box.y + dy, 0, area.height - box.height) + "px";
+      },
+      () => {
+        iconDragged = true;
+      },
+    );
+    icon.onclick = (e) => {
+      if (e.detail === 0 || !iconDragged) {
+        show();
+      }
+      iconDragged = false;
+    };
+  }
   $("#" + startId).onclick = show;
   $("#" + closeId).onclick = close;
   task.onclick = toggle;
