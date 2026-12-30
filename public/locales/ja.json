@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "デスクトップは 20 の言語をサポートするようになりました。",
   "Unable to load this language. Try again.": "デスクトップに到達できません。もう一度やり直してください。",
   "Move limit: {0}. Free up a cell or column.": "移動できるのは最大{0}枚です。セルか列を空けてください。",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell は移動できない理由を表示し、選択したカードをそのまま保持します。"
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell は移動できない理由を表示し、選択したカードをそのまま保持します。",
+  "Double-click any app title bar to maximize or restore the window.": "アプリのタイトルバーをダブルクリックすると、ウィンドウを最大化または元のサイズに戻せます。"
 }

@@ -96,30 +96,8 @@ function closeWindow() {
   hideWindow();
 }
 $<HTMLButtonElement>("#close").onclick = closeWindow;
-function maximize() {
-  if (moving === win) {
-    setMoveMode(null);
-  }
-  const b = $<HTMLButtonElement>("#max"),
-    isMax = win.classList.toggle("maximized");
-  if (!isMax) {
-    fitWindow(win);
-  }
-  const label = translate(isMax ? "Restore" : "Maximize");
-  b.title = label;
-  b.setAttribute("aria-label", label);
-  b.textContent = isMax ? "❐" : "□";
-}
-$<HTMLButtonElement>("#max").onclick = maximize;
-
 const bar = $("#titlebar"),
   shortcut = $<HTMLButtonElement>("#shortcut");
-const restored = () => !win.classList.contains("maximized");
-bar.ondblclick = (e) => {
-  if (!(e.target as Element).closest<HTMLElement>("button")) {
-    maximize();
-  }
-};
 bindWindowGeometry(win, bar);
 const iconMenu = $("#iconMenu"),
   menuItems = [...iconMenu.querySelectorAll<HTMLElement>("button")];

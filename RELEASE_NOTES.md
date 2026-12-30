@@ -1,1 +1,1 @@
-- FreeCell now explains blocked moves and keeps the selected run.
+- Double-click any app title bar to maximize or restore the window.

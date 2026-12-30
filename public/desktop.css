@@ -252,7 +252,7 @@ svg {
 .window.dragging iframe {
   pointer-events: none;
 }
-.window.maximized {
+#desktop > .window.maximized {
   inset: 0 0 var(--task);
   width: auto;
   height: auto;
@@ -1549,11 +1549,6 @@ dialog::backdrop {
 .sol-column .sol-card:not(:last-child) .sol-corner {
   top: 1px;
   font-size: min(var(--rank-size), max(1px, calc(var(--face-step) - 3px)));
-}
-.sol-window.window.maximized {
-  inset: 0 0 var(--task);
-  width: auto;
-  height: auto;
 }
 .sol-board .sol-ghost {
   pointer-events: none;

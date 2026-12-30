@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "桌面现在支持 20 种语言。",
   "Unable to load this language. Try again.": "无法到达桌面。再试一次。",
   "Move limit: {0}. Free up a cell or column.": "最多可移动 {0} 张牌。请腾出一个空位或一列。",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell 现在会说明无法移动的原因，并保留选中的牌组。"
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell 现在会说明无法移动的原因，并保留选中的牌组。",
+  "Double-click any app title bar to maximize or restore the window.": "双击任意应用的标题栏即可最大化或还原窗口。"
 }

@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "ឥឡូវនេះផ្ទៃតុអាចគាំទ្របាន 20 ភាសា។",
   "Unable to load this language. Try again.": "មិនអាចទៅដល់ផ្ទៃតុបានទេ។ ព្យាយាមម្តងទៀត។",
   "Move limit: {0}. Free up a cell or column.": "អាចផ្លាស់ទីបានត្រឹម {0} សន្លឹក។ សូមទុកប្រអប់ ឬជួរឈរមួយឱ្យទំនេរ។",
-  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell បង្ហាញមូលហេតុដែលមិនអាចផ្លាស់ទីបាន និងរក្សាសន្លឹកបៀដែលបានជ្រើស។"
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell បង្ហាញមូលហេតុដែលមិនអាចផ្លាស់ទីបាន និងរក្សាសន្លឹកបៀដែលបានជ្រើស។",
+  "Double-click any app title bar to maximize or restore the window.": "ចុចពីរដងលើរបារចំណងជើងកម្មវិធី ដើម្បីពង្រីកបង្អួចឱ្យពេញ ឬត្រឡប់ទៅទំហំដើម។"
 }

@@ -549,5 +549,6 @@
   "The desktop now supports 20 languages.": "Sinusuportahan na ngayon ng desktop ang 20 wika.",
   "Unable to load this language. Try again.": "Hindi maabot ang desktop. Subukan muli.",
   "Move limit: {0}. Free up a cell or column.": "Hanggang {0} baraha lang. Magbakante ng isang selda o hanay.",
-  "FreeCell now explains blocked moves and keeps the selected run.": "Ipinapaliwanag ng FreeCell kung bakit hindi mailipat ang mga baraha at pinapanatili ang napiling mga ito."
+  "FreeCell now explains blocked moves and keeps the selected run.": "Ipinapaliwanag ng FreeCell kung bakit hindi mailipat ang mga baraha at pinapanatili ang napiling mga ito.",
+  "Double-click any app title bar to maximize or restore the window.": "I-double click ang title bar ng app para palakihin o ibalik ang window."
 }
