@@ -40,7 +40,7 @@ function saveSandboxDocument(
   }
   folder.value = current ? drive.parentOf(current.name) : "";
   name.value = current ? drive.base(current.name) : "";
-  name.placeholder = "Drawing.png";
+  name.placeholder = kind === "paint" ? "Drawing.png" : "Document.html";
   function reset() {
     replace = undefined;
     message.textContent = "";
