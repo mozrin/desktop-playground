@@ -122,6 +122,71 @@ function createSandboxExplorer(
       ? { app: "Paint", symbol: "paintIcon", label: "PNG drawing" }
       : { app: "Notepad", symbol: "noteIcon", label: "Text document" };
   }
+  function moveFile(source: string, destination: string) {
+    try {
+      const moved = drive.moveFile(source, destination);
+      document.dispatchEvent(new CustomEvent("sandbox-file-moved", { detail: moved }));
+      render();
+      status.textContent = "Moved to S:\\" + moved.to.replaceAll("/", "\\");
+    } catch (error) {
+      status.textContent = (error as Error).message;
+    }
+  }
+
+  function bindFileDrag(item: HTMLButtonElement, source: string) {
+    let ghost: HTMLElement | undefined;
+    let target: HTMLElement | undefined;
+    let dragged = false;
+    function folderAt(event: PointerEvent) {
+      const hit = document.elementFromPoint(event.clientX, event.clientY);
+      const folder = hit?.closest<HTMLElement>("[data-folder]") ??
+        hit?.closest("li")?.querySelector<HTMLElement>("[data-folder]");
+      if (folder && (files.contains(folder) || tree.contains(folder)) && folder.dataset.folder !== path) {
+        return folder;
+      }
+    }
+    function clear() {
+      ghost?.remove();
+      ghost = undefined;
+      target?.classList.remove("drop-target");
+      target = undefined;
+    }
+    item.addEventListener("pointerdown", () => {
+      dragged = false;
+    });
+    item.addEventListener("click", event => {
+      if (dragged && event.detail !== 0) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    bindDrag(item, item, () => true, (_box, _dx, _dy, event) => {
+      if (!ghost) {
+        dragged = true;
+        ghost = document.createElement("span");
+        ghost.className = "explorer-drag-label";
+        ghost.textContent = drive.base(source);
+        ghost.setAttribute("aria-hidden", "true");
+        desk.append(ghost);
+      }
+      ghost.style.left = Math.min(event.clientX + 14, innerWidth - ghost.offsetWidth) + "px";
+      ghost.style.top = Math.min(event.clientY + 14, innerHeight - ghost.offsetHeight) + "px";
+      const folder = folderAt(event);
+      if (folder !== target) {
+        target?.classList.remove("drop-target");
+        target = folder;
+        target?.classList.add("drop-target");
+      }
+    }, event => {
+      const destination = folderAt(event)?.dataset.folder;
+      clear();
+      if (destination !== undefined) {
+        moveFile(source, destination);
+      }
+    });
+    item.addEventListener("pointercancel", clear);
+    item.addEventListener("lostpointercapture", clear);
+  }
+
   function render() {
     tree.replaceChildren();
     files.replaceChildren();
@@ -153,6 +218,7 @@ function createSandboxExplorer(
         } else {
           item.dataset.file = entry.name;
           item.dataset.kind = entry.kind ?? "";
+          bindFileDrag(item, entry.name);
         }
         const open = () => (isFolder ? navigate(entry.name) : actions.openFile(entry.name));
         item.onclick = open;

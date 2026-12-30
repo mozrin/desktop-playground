@@ -29,6 +29,13 @@
   }
   let current: SandboxDocument | undefined;
   let dirty = false;
+  document.addEventListener("sandbox-file-moved", event => {
+    const { from, to } = (event as CustomEvent<SandboxMove>).detail;
+    if (current?.name === from) {
+      current.name = to;
+      status.textContent = (dirty ? "Unsaved changes · " : "") + "S:\\" + to.replaceAll("/", "\\");
+    }
+  });
 
   function updateFile(file: SandboxDocument) {
     current = file;

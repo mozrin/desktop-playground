@@ -87,8 +87,8 @@ function bindDrag(
   handle: HTMLElement,
   node: HTMLElement,
   canStart: (event: PointerEvent) => boolean,
-  move: (box: Box, dx: number, dy: number) => void,
-  onDragEnd?: () => void,
+  move: (box: Box, dx: number, dy: number, event: PointerEvent) => void,
+  onDragEnd?: (event: PointerEvent) => void,
 ) {
   let gesture: (Point & { id: number; box: Box; moved: boolean; epoch: number }) | null = null;
   handle.addEventListener("pointerdown", (e) => {
@@ -125,7 +125,7 @@ function bindDrag(
       return;
     }
     gesture.moved = true;
-    move(gesture.box, dx, dy);
+    move(gesture.box, dx, dy, e);
   });
   const finish = (e: PointerEvent) => {
     if (!gesture || gesture.id !== e.pointerId) {
@@ -135,7 +135,7 @@ function bindDrag(
     gesture = null;
     node.classList.remove("dragging");
     if (moved && e.type === "pointerup") {
-      onDragEnd?.();
+      onDragEnd?.(e);
     }
   };
   for (const event of ["pointerup", "pointercancel", "lostpointercapture"] as const) {
