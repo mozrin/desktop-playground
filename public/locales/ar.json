@@ -547,5 +547,7 @@
   "FreeCell": "الخلية الحرة",
   "Select the globe beside the clock to change the desktop language.": "حدد الكرة الأرضية بجانب الساعة لتغيير لغة سطح المكتب.",
   "The desktop now supports 20 languages.": "يدعم سطح المكتب الآن 20 لغة.",
-  "Unable to load this language. Try again.": "غير قادر على الوصول إلى سطح المكتب. حاول ثانية."
+  "Unable to load this language. Try again.": "غير قادر على الوصول إلى سطح المكتب. حاول ثانية.",
+  "Move limit: {0}. Free up a cell or column.": "يمكن نقل {0} من الأوراق كحد أقصى. أفرغ خلية أو عمودًا.",
+  "FreeCell now explains blocked moves and keeps the selected run.": "يوضح FreeCell الآن سبب تعذر النقل ويحتفظ بمجموعة الأوراق المحددة."
 }

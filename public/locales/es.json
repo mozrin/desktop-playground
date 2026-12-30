@@ -547,5 +547,7 @@
   "FreeCell": "celda libre",
   "Select the globe beside the clock to change the desktop language.": "Seleccione el globo al lado del reloj para cambiar el idioma del escritorio.",
   "The desktop now supports 20 languages.": "El escritorio ahora admite 20 idiomas.",
-  "Unable to load this language. Try again.": "No se puede llegar al escritorio. Intentar otra vez."
+  "Unable to load this language. Try again.": "No se puede llegar al escritorio. Intentar otra vez.",
+  "Move limit: {0}. Free up a cell or column.": "Límite de cartas: {0}. Libera una celda o una columna.",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell explica por qué se bloquea un movimiento y mantiene la secuencia seleccionada."
 }

@@ -547,5 +547,7 @@
   "FreeCell": "FreeCell",
   "Select the globe beside the clock to change the desktop language.": "Select the globe beside the clock to change the desktop language.",
   "The desktop now supports 20 languages.": "The desktop now supports 20 languages.",
-  "Unable to load this language. Try again.": "Unable to load this language. Try again."
+  "Unable to load this language. Try again.": "Unable to load this language. Try again.",
+  "Move limit: {0}. Free up a cell or column.": "Move limit: {0}. Free up a cell or column.",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell now explains blocked moves and keeps the selected run."
 }

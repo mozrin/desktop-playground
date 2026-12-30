@@ -84,7 +84,13 @@
       const target = game.columns[to.index];
       const vacant = game.cells.filter(cell => cell === null).length;
       const empty = game.columns.filter(column => !column.length).length - Number(!target.length);
-      if (run.length > (vacant + 1) * 2 ** empty || (target.length && !fits(card, target.at(-1)!))) {
+      if (target.length && !fits(card, target.at(-1)!)) {
+        setMessage(message, "That card doesn’t fit there.");
+        return false;
+      }
+      const limit = (vacant + 1) * 2 ** empty;
+      if (run.length > limit) {
+        setMessage(message, "Move limit: {0}. Free up a cell or column.", limit);
         return false;
       }
     }
@@ -109,6 +115,9 @@
 
   function choose(place: Location) {
     if (selected && move(selected, place)) {
+      return;
+    }
+    if (selected && place.kind === "column" && (selected.kind !== "column" || selected.index !== place.index)) {
       return;
     }
     if (selected && selected.kind === place.kind && selected.index === place.index && selected.row === place.row) {

@@ -547,5 +547,7 @@
   "FreeCell": "FreeCell",
   "Select the globe beside the clock to change the desktop language.": "ເລືອກໂລກຂ້າງໂມງເພື່ອປ່ຽນພາສາເດັສທັອບ.",
   "The desktop now supports 20 languages.": "ດຽວນີ້ desktop ຮອງຮັບ 20 ພາສາ.",
-  "Unable to load this language. Try again.": "ບໍ່ສາມາດເຂົ້າຫາ desktop ໄດ້. ລອງອີກຄັ້ງ."
+  "Unable to load this language. Try again.": "ບໍ່ສາມາດເຂົ້າຫາ desktop ໄດ້. ລອງອີກຄັ້ງ.",
+  "Move limit: {0}. Free up a cell or column.": "ຍ້າຍໄດ້ສູງສຸດ {0} ໃບ. ໃຫ້ມີຊ່ອງ ຫຼື ຖັນຫວ່າງໜຶ່ງ.",
+  "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell ອະທິບາຍວ່າເປັນຫຍັງຈຶ່ງຍ້າຍບໍ່ໄດ້ ແລະ ຮັກສາໄພ້ທີ່ເລືອກໄວ້."
 }

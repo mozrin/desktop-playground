@@ -1,2 +1,1 @@
-- The desktop now supports 20 languages.
-- Select the globe beside the clock to change the desktop language.
+- FreeCell now explains blocked moves and keeps the selected run.
