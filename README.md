@@ -12,6 +12,21 @@ Use **Save** in Paint or WordPad to store a drawing or formatted document in **S
 
 Open **Games** to play Solitaire, FreeCell or Minesweeper. For **Chess** or **Checkers**, invite a second signed-in player by login ID. The server validates all turns and moves. Chess uses chess.js. Checkers uses mandatory captures, multiple jumps and kings. Accepted matches survive website restarts and expire after 24 hours without a move.
 
+## Releases
+
+Only the owner can initiate a major release. The release name stays with its major version. The build reads the current name from `RELEASE_NAME` and the version from `package.json`.
+
+| Major | Release name |
+| --- | --- |
+| 1.x | Transom |
+| 2.x | Jalousie |
+| 3.x | Picture |
+| 4.x | Bay |
+| 5.x | Casement |
+| 6.x | Palladian |
+
+Integrate changes into `develop` by pull request. The development desktop runs on the workstation with a separate Cloudflare Tunnel. The owner promotes a verified candidate to `main` for production on BMAX4 at [desktop-playground.mozrin.com](https://desktop-playground.mozrin.com).
+
 ## Run the site
 
 Copy `.env.example` to `.env` and supply the dedicated Cloudflare Tunnel token. Configure the approved hostname to route to `http://desktop-playground_website:3000`. Run `docker compose up -d --build` and check `docker compose ps`. The Browser worker runs on a separate network and provides the website with page images over a local socket. The Node website serves `/healthz` on the internal network.

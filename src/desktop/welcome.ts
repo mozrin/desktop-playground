@@ -20,8 +20,8 @@ type ChatResponse = {
 
 const desktopSession = (() => {
   const welcome = $<HTMLDialogElement>("#welcome");
-  const form = $<HTMLFormElement>("#desktopLogin");
-  const input = $<HTMLInputElement>("#loginName");
+  const form = $<HTMLFormElement>("#desktopEntry");
+  const input = $<HTMLInputElement>("#desktopName");
   const error = $("#loginError");
   const pageId = crypto.randomUUID();
   const embedded = window.self !== window.top;

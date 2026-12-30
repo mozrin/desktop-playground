@@ -40,7 +40,7 @@ export function register(name: unknown) {
     return { error: "Use 1–24 letters, numbers, dots, hyphens or underscores." };
   }
   if (names.has(name.toLowerCase())) {
-    return { error: "That username is already taken. Choose another." };
+    return { error: "That desktop name is already taken. Choose another." };
   }
   if (profiles.size >= 5000) {
     return { error: "The desktop is full. Please try again later." };
