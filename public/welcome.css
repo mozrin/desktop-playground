@@ -40,6 +40,32 @@
   line-height: 1.55;
 }
 
+#desktopLogin label {
+  font-weight: 600;
+}
+
+#loginName {
+  display: block;
+  width: 100%;
+  margin: 6px 0 8px;
+  background: #fff;
+  color: #10274b;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+}
+
+#welcome #loginHelp,
+#welcome #loginError {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+#welcome #loginError {
+  color: #ffcfb4;
+}
+
 #enterDesktop {
   display: inline-flex;
   align-items: center;
