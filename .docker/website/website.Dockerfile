@@ -2,7 +2,7 @@ FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
-COPY tsconfig.json RELEASE_NAME ./
+COPY tsconfig.json RELEASE_NAME RELEASE_NOTES.md ./
 COPY src ./src
 COPY public ./public
 RUN npm run build

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark light" />
     <title>Desktop Playground</title>
-    <link rel="stylesheet" href="desktop.css?v=0.19.1" />
+    <link rel="stylesheet" href="desktop.css?v=1.0.2" />
     <link rel="stylesheet" href="sandbox-apps.css?v=0.20.1" />
     <link rel="stylesheet" href="app-layout.css" />
     <link rel="stylesheet" href="contact.css?v=0.5.0" />
@@ -29,7 +29,7 @@
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
     <script src="window-manager.js?v=0.17.0" defer></script>
-    <script src="about.js?v=0.3.0" defer></script>
+    <script src="about.js?v=1.0.2" defer></script>
     <script src="testing.js?v=0.3.0" defer></script>
     <script src="calculator.js?v=0.3.0" defer></script>
     <script src="solitaire-game.js" defer></script>
@@ -322,6 +322,11 @@
             behave. When the design is ready, give it to Codex as a reference for building the actual Windows
             app.
           </p>
+          <section class="about-release" aria-labelledby="aboutRelease">
+            <h3 id="aboutRelease">{{RELEASE_NAME}} {{VERSION}}</h3>
+            <h4>Release notes</h4>
+            <ul>{{RELEASE_NOTES}}</ul>
+          </section>
           <div class="form-actions"><button id="okayAbout" class="primary" type="button">OK</button></div>
         </div>
       </section>
@@ -976,7 +981,9 @@
         <button id="startGames" type="button"><svg aria-hidden="true"><use href="#gamesIcon" /></svg> Games</button>
       </div>
       <footer class="taskbar">
-        <span class="release-name">{{RELEASE_NAME}} <span>{{VERSION}}</span></span>
+        <button type="button" class="release-name" title="Open About" aria-haspopup="dialog" aria-controls="aboutWindow">
+          {{RELEASE_NAME}} <span>{{VERSION}}</span>
+        </button>
         <div class="dock">
           <button id="start" aria-label="Start" title="Start" aria-expanded="false">
             <svg><use href="#grid" /></svg></button
