@@ -30,7 +30,6 @@ setInterval(() => {
       }
     }
     if (!session.windows.size) {
-      removePlayer(session.peer.id);
       remove(session);
     }
   }
@@ -84,8 +83,8 @@ function processChat(data: Record<string, unknown>) {
   const { peer, details } = profile;
   let session = users.get(peer.id);
   if (data.action === "delete") {
-    deleteProfile(profile);
     removePlayer(peer.id);
+    deleteProfile(profile);
     if (session) {
       remove(session);
     }

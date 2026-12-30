@@ -96,6 +96,7 @@ type MatchView = {
       return;
     }
     const invited = view && !view.accepted && !view.result && view.side === 1;
+    const resumed = view?.accepted && !view.result && !game;
     game = view;
     selected = promoteTo = -1;
     promotion.close();
@@ -122,7 +123,7 @@ type MatchView = {
         (view.check ? " · Check" : "");
     }
     draw();
-    if (invited) {
+    if (invited || resumed) {
       openGame(view.kind);
     }
   }

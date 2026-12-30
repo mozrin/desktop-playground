@@ -10,7 +10,7 @@ Sign in with a username and share it with a friend. In **Chat**, enter their log
 
 Use **Save** in Paint or WordPad to store a drawing or formatted document in **Sandbox (S:)**. Open it again in **File Explorer**. The virtual drive uses browser storage and keeps these files alongside folders and text notes.
 
-Open **Games** to play Solitaire, FreeCell or Minesweeper. For **Chess** or **Checkers**, invite a second signed-in player by login ID. The server validates all turns and moves. Chess uses chess.js. Checkers uses mandatory captures, multiple jumps and kings. Games live in memory and end when the website restarts.
+Open **Games** to play Solitaire, FreeCell or Minesweeper. For **Chess** or **Checkers**, invite a second signed-in player by login ID. The server validates all turns and moves. Chess uses chess.js. Checkers uses mandatory captures, multiple jumps and kings. Accepted matches survive website restarts and expire after 24 hours without a move.
 
 ## Run the site
 
