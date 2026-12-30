@@ -23,11 +23,11 @@
   const status = $("#paintStatus");
   let current: SandboxDocument | undefined;
   let dirty = false;
-  document.addEventListener("sandbox-file-moved", event => {
-    const { from, to } = (event as CustomEvent<SandboxMove>).detail;
-    if (current?.name === from) {
-      current.name = to;
-      status.textContent = "S:\\" + to.replaceAll("/", "\\");
+  document.addEventListener("sandbox-moved", event => {
+    const move = (event as CustomEvent<SandboxMove>).detail;
+    if (current && movedPath(current.name, move) !== current.name) {
+      current.name = movedPath(current.name, move);
+      status.textContent = "S:\\" + current.name.replaceAll("/", "\\");
     }
   });
   let opening = 0;

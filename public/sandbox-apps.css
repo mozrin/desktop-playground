@@ -223,15 +223,14 @@
   padding: 3px 4px;
   overflow-wrap: anywhere;
 }
-.sandbox-files [data-file] {
+.sandbox-files button,
+#explorerTree [data-folder]:not([data-folder=""]) .explorer-tree-select {
   cursor: grab;
   user-select: none;
-  touch-action: pan-y;
-}
-.sandbox-files [data-file] svg {
   touch-action: none;
 }
-.sandbox-files [data-file].dragging {
+.sandbox-files button.dragging,
+#explorerTree .explorer-tree-select.dragging {
   cursor: grabbing;
 }
 .sandbox-files .drop-target,

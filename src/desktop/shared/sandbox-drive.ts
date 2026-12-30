@@ -8,6 +8,13 @@ type SandboxMove = { from: string; to: string };
 
 const sandboxKey = "desktop-playground:sandbox-v1";
 
+function movedPath(path: string, move: SandboxMove) {
+  if (path === move.from || path.startsWith(move.from + "/")) {
+    return move.to + path.slice(move.from.length);
+  }
+  return path;
+}
+
 function createSandboxDrive(
   storage: Pick<Storage, "getItem" | "setItem">,
   key = sandboxKey,
@@ -101,25 +108,37 @@ function createSandboxDrive(
         row = rows[find(rows, name)];
       return row && !row.kind ? row : null;
     },
-    moveFile(source: string, destination: string): SandboxMove {
+    moveEntry(source: string, destination: string): SandboxMove {
       const rows = readAll();
-      const index = find(rows, source);
-      const file = rows[index];
-      if (!file || file.kind === "folder") {
-        throw new Error("This file is no longer in the folder.");
+      const entry = rows[find(rows, source)];
+      if (!entry) {
+        throw new Error("This item is no longer in the folder.");
       }
       const folder = folderPath(rows, destination);
-      const name = base(file.name);
+      const name = base(entry.name);
+      if (folder === entry.name || folder.startsWith(entry.name + "/")) {
+        throw new Error("A folder can’t move into itself or one of its subfolders.");
+      }
       const to = folder ? folder + "/" + name : name;
-      if (lower(to) === lower(file.name)) {
-        throw new Error("This file is already in that folder.");
+      if (lower(to) === lower(entry.name)) {
+        throw new Error("This item is already in that folder.");
       }
       if (find(rows, to) >= 0) {
         throw new Error("The destination already contains " + name + ".");
       }
-      rows[index] = { ...file, name: to };
-      put(rows, "The file couldn’t be moved.");
-      return { from: file.name, to };
+      const move = { from: entry.name, to };
+      const updated = rows.map(row => {
+        const path = movedPath(row.name, move);
+        if (path === row.name) {
+          return row;
+        }
+        if (row.kind === "folder" && path.split("/").length > 32) {
+          throw new Error("The sandbox supports up to 32 nested folders.");
+        }
+        return { ...row, name: path };
+      });
+      put(updated, "The item couldn’t be moved.");
+      return move;
     },
     makeFolder(input: string, parent = "") {
       const rows = readAll(),

@@ -15,12 +15,12 @@ function createNotepad(drive: ReturnType<typeof createSandboxDrive>) {
     overwrite: SandboxFile | null = null,
     pending: (() => void) | null = null;
   const dirty = () => editor.value !== savedText;
-  document.addEventListener("sandbox-file-moved", event => {
-    const { from, to } = (event as CustomEvent<SandboxMove>).detail;
-    if (currentName === from) {
-      currentName = to;
-      suggestedFolder = drive.parentOf(to);
-      status((dirty() ? "Unsaved changes · " : "") + location(to));
+  document.addEventListener("sandbox-moved", event => {
+    const move = (event as CustomEvent<SandboxMove>).detail;
+    suggestedFolder = movedPath(suggestedFolder, move);
+    if (currentName && movedPath(currentName, move) !== currentName) {
+      currentName = movedPath(currentName, move);
+      status((dirty() ? "Unsaved changes · " : "") + location(currentName));
     }
   });
   function noteTitle() {
