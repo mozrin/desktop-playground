@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="contact.css?v=0.5.0" />
     <link rel="stylesheet" href="browser.css?v=0.20.0" />
     <link rel="stylesheet" href="paint.css?v=0.14.0" />
-    <link rel="stylesheet" href="welcome.css?v=0.12.0" />
+    <link rel="stylesheet" href="welcome.css?v=1.0.1" />
     <link rel="stylesheet" href="freecell.css?v=0.7.0" />
     <link rel="stylesheet" href="minesweeper.css?v=0.8.0" />
     <link rel="stylesheet" href="clock.css?v=0.9.0" />
@@ -43,7 +43,7 @@
     <script src="desktop-view.js?v=0.20.0" defer></script>
     <script src="browser.js?v=0.20.0" defer></script>
     <script src="paint.js?v=0.20.1" defer></script>
-    <script src="welcome.js?v=0.20.0" defer></script>
+    <script src="welcome.js?v=1.0.1" defer></script>
     <script src="freecell.js?v=0.7.0" defer></script>
     <script src="minesweeper.js?v=0.8.0" defer></script>
     <script src="clock.js?v=0.9.0" defer></script>
@@ -1084,16 +1084,16 @@
       <h1 id="welcomeTitle">Desktop Playground</h1>
       <p>I built this desktop with my personal AI Harness to showcase my engineering skills and explore what’s possible in a browser.</p>
       <p>It’s a hands-on demo. Try the apps, move the windows and see how they work together.</p>
-      <form id="desktopLogin">
-        <label for="loginName">Username</label>
-        <input id="loginName" autofocus required minlength="1" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="loginHelp" />
-        <p id="loginHelp">Share this login ID with friends to chat. This browser remembers your user. Delete it in Profile to release the name.</p>
+      <form id="desktopEntry" autocomplete="off">
+        <label for="desktopName">Desktop name</label>
+        <input id="desktopName" type="text" autofocus required minlength="1" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="nameHelp" />
+        <p id="nameHelp">Share this name with friends to chat or play games. This browser remembers your name. Delete your user in Profile to release it.</p>
         <p id="loginError" role="alert" hidden></p>
         <p id="mediaAccess" role="status"></p>
-        <button id="enterDesktop">Sign in to the desktop <span aria-hidden="true">→</span></button>
+        <button id="enterDesktop">Enter desktop <span aria-hidden="true">→</span></button>
         <div class="welcome-contact">
           <span>Interested in hiring me?</span>
-          <button id="welcomeContact">Sign in and open Contact</button>
+          <button id="welcomeContact">Open Contact</button>
         </div>
       </form>
     </dialog>
