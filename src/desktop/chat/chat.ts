@@ -8,7 +8,7 @@
   const send = $<HTMLFormElement>("#chatSend");
   const status = $("#chatStatus");
   const shortcut = $("#chatShortcut");
-  const report = (text: string) => { status.textContent = text; };
+  const report = (text: string) => setMessage(status, text);
   const app = makeUtilityWindow("chat", "startChat", "chatTitlebar", "closeChat", null, () => {
     (selected ? input : friend).focus();
   });
@@ -27,7 +27,7 @@
     const count = [...chats.values()].reduce((sum, thread) => sum + thread.unread, 0);
     shortcut.dataset.unread = count ? String(count) : "";
     $("#chatTask").dataset.unread = shortcut.dataset.unread;
-    shortcut.setAttribute("aria-label", count ? "Chat, " + count + " unread" : "Chat");
+    shortcut.setAttribute("aria-label", count ? translate("Chat, {0} unread", count) : translate("Chat"));
   }
 
   function threadFor(peer: ChatPeer) {
@@ -85,7 +85,7 @@
       if (current !== generation) {
         return;
       }
-      if (status.textContent === "Reconnecting…") {
+      if (status.textContent === translate("Reconnecting…")) {
         report("");
       }
       for (const event of result.events ?? []) {
@@ -105,7 +105,7 @@
       for (const id of result.offline ?? []) {
         const thread = chats.get(id);
         if (thread) {
-          thread.button.textContent = thread.peer.name + " · offline";
+          thread.button.textContent = thread.peer.name + " · " + translate("offline");
         }
       }
     } catch {
@@ -172,6 +172,7 @@
       calls.start(selected.peer, true);
     }
   };
+  document.addEventListener("language-change", updateUnread);
   document.addEventListener("chat-show", () => {
     if (selected) {
       select(selected);

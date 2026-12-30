@@ -114,7 +114,7 @@
     e.preventDefault();
     previousFocus = document.activeElement as HTMLElement;
     contextShortcut = (e.target as Element).closest<HTMLElement>(".shortcut:not(#shortcut)");
-    action.textContent =
+    setMessage(action,
       contextShortcut === shortcut
         ? about.hidden
           ? "Open About"
@@ -127,10 +127,10 @@
             ? calc.hidden
               ? "Open Calculator"
               : "Close Calculator"
-            : "About…";
+            : "About…");
     const sandbox = utilityApps.find((a) => a.icon && a.icon === contextShortcut);
     if (sandbox?.icon) {
-      action.textContent = (sandbox.win.hidden ? "Open " : "Close ") + sandbox.icon.textContent.trim();
+      setMessage(action, sandbox.win.hidden ? "Open {0}" : "Close {0}", sandbox.icon.textContent.trim());
     }
     menu.hidden = false;
     const frame = desk.getBoundingClientRect(),

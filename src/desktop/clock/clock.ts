@@ -26,38 +26,39 @@
     const time = Date.now();
     const current = new Date(time);
     now.dateTime = current.toISOString();
-    now.textContent = current.toLocaleTimeString();
-    $("#clockDate").textContent = current.toLocaleDateString(undefined, { dateStyle: "full" });
+    now.textContent = current.toLocaleTimeString(language);
+    $("#clockDate").textContent = current.toLocaleDateString(language, { dateStyle: "full" });
     const duration = elapsed + (runningSince === null ? 0 : time - runningSince);
     watch.textContent = format(duration) + "." + String(Math.floor(duration / 10) % 100).padStart(2, "0");
     if (deadline !== null) {
       remaining = Math.max(0, deadline - time);
       if (!remaining) {
         deadline = null;
-        startTimer.textContent = "Start";
+        setMessage(startTimer, "Start");
         minutes.disabled = seconds.disabled = false;
-        message.textContent = "Time’s up!";
+        setMessage(message, "Time’s up!");
         $("#clockTask").classList.add("timer-finished");
       }
     }
     timer.textContent = format(Math.ceil(remaining / 1000) * 1000);
   }
 
+  document.addEventListener("language-change", tick);
   startWatch.onclick = () => {
     if (runningSince === null) {
       runningSince = Date.now();
-      startWatch.textContent = "Pause";
+      setMessage(startWatch, "Pause");
     } else {
       elapsed += Date.now() - runningSince;
       runningSince = null;
-      startWatch.textContent = "Resume";
+      setMessage(startWatch, "Resume");
     }
     tick();
   };
   $("#stopwatchReset").onclick = () => {
     elapsed = 0;
     runningSince = null;
-    startWatch.textContent = "Start";
+    setMessage(startWatch, "Start");
     tick();
   };
 
@@ -66,7 +67,7 @@
     paused = false;
     remaining = (Number(minutes.value) * 60 + Number(seconds.value)) * 1000;
     minutes.disabled = seconds.disabled = false;
-    startTimer.textContent = "Start";
+    setMessage(startTimer, "Start");
     message.textContent = "";
     $("#clockTask").classList.remove("timer-finished");
     tick();
@@ -78,20 +79,20 @@
       remaining = Math.max(0, deadline - Date.now());
       deadline = null;
       paused = true;
-      startTimer.textContent = "Resume";
+      setMessage(startTimer, "Resume");
       return;
     }
     if (!paused) {
       resetTimer();
     }
     if (!minutes.reportValidity() || !seconds.reportValidity() || remaining <= 0) {
-      message.textContent = "Enter a duration greater than zero.";
+      setMessage(message, "Enter a duration greater than zero.");
       return;
     }
     minutes.disabled = seconds.disabled = true;
     deadline = Date.now() + remaining;
     paused = false;
-    startTimer.textContent = "Pause";
+    setMessage(startTimer, "Pause");
     tick();
   };
 

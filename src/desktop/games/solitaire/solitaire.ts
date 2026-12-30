@@ -23,10 +23,10 @@
     return loc ? loc.pile + ":" + loc.col + ":" + loc.index : "";
   }
   function messageText(text: string) {
-    message.textContent = text;
+    setMessage(message, text);
   }
   function cardName(c: Card) {
-    return solRankNames[solRank(c)] + " of " + solSuitNames[solSuit(c)];
+    return translate("{0} of {1}", translate(solRankNames[solRank(c)]), translate(solSuitNames[solSuit(c)]));
   }
   function button(loc: Pile, text: string, label: string, cls: string) {
     const n = document.createElement("button");
@@ -38,7 +38,7 @@
     return n;
   }
   function paintCard(card: Card, loc: Pile) {
-    const n = button(loc, "", card.up ? cardName(card) : "Face-down card", "sol-card");
+    const n = button(loc, "", card.up ? cardName(card) : translate("Face-down card"), "sol-card");
     if (!card.up) {
       n.classList.add("sol-back");
       n.tabIndex = -1;
@@ -61,7 +61,7 @@
     const stock = button(
       { pile: "stock", col: 0, index: 0 },
       state.stock.length ? "◆" : "↻",
-      state.stock.length ? "Draw a card" : "Recycle waste",
+      translate(state.stock.length ? "Draw a card" : "Recycle waste"),
       "sol-slot sol-stock" + (state.stock.length ? " sol-back" : ""),
     );
     const waste = state.waste.at(-1);
@@ -69,7 +69,7 @@
       stock,
       waste
         ? paintCard(waste, { pile: "waste", col: 0, index: 0 })
-        : button({ pile: "waste", col: 0, index: 0 }, "", "Empty waste", "sol-slot"),
+        : button({ pile: "waste", col: 0, index: 0 }, "", translate("Empty waste"), "sol-slot"),
     ];
     const spacer = document.createElement("div");
     spacer.setAttribute("aria-hidden", "true");
@@ -79,7 +79,7 @@
       decks.push(
         stack.length
           ? paintCard(stack.at(-1)!, loc)
-          : button(loc, solSuits[col], solSuitNames[col] + " foundation", "sol-slot"),
+          : button(loc, solSuits[col], translate("{0} foundation", translate(solSuitNames[col])), "sol-slot"),
       );
     });
     top.replaceChildren(...decks);
@@ -89,7 +89,7 @@
         slot.className = "sol-column";
         const loc = { pile: "tableau", col, index: 0 };
         if (!stack.length) {
-          slot.append(button(loc, "K", "Empty column " + (col + 1) + ", kings only", "sol-slot"));
+          slot.append(button(loc, "K", translate("Empty column {0}, kings only", col + 1), "sol-slot"));
           return slot;
         }
         stack.forEach((card, index) => slot.append(paintCard(card, { ...loc, index })));
@@ -97,7 +97,7 @@
       }),
     );
     undo.disabled = !past.length;
-    $("#solMoves").textContent = state.moves + " " + (state.moves === 1 ? "move" : "moves");
+    $("#solMoves").textContent = countMessage(state.moves, "{0} move", "{0} moves");
     if (state.foundations.every((f) => f.length === 13)) {
       messageText("You won! All four foundations are complete.");
     }
@@ -313,8 +313,8 @@
       fitWindow(app);
     }
     b.textContent = maximized ? "❐" : "□";
-    b.title = maximized ? "Restore" : "Maximize";
-    b.setAttribute("aria-label", maximized ? "Restore Solitaire" : "Maximize Solitaire");
+    b.title = translate(maximized ? "Restore" : "Maximize");
+    b.setAttribute("aria-label", translate(maximized ? "Restore Solitaire" : "Maximize Solitaire"));
   }
   $<HTMLButtonElement>("#maxSol").onclick = maximizeSolitaire;
   $("#solTitlebar").ondblclick = (e: MouseEvent) => {
@@ -325,6 +325,7 @@
   $<HTMLButtonElement>("#startSol").onclick = show;
   $<HTMLButtonElement>("#closeSol").onclick = close;
   task.onclick = () => (app.classList.contains("front-window") ? close() : show());
+  document.addEventListener("language-change", paint);
   document.addEventListener("solitaire-request-open", show);
   document.addEventListener("solitaire-request-close", close);
 })();

@@ -1,3 +1,2 @@
-- Select the release name and version on the taskbar to open About.
-- About now shows the current version and release notes below the app description.
-- The welcome screen uses a plain desktop name field with autocomplete off.
+- The desktop now supports 20 languages.
+- Select the globe beside the clock to change the desktop language.

@@ -44,12 +44,12 @@
     try {
       saveSandboxDocument("paint", canvas.toDataURL("image/png"), current, updateFile);
     } catch (error) {
-      status.textContent = (error as Error).message;
+      setMessage(status, (error as Error).message);
     }
   };
   document.addEventListener("paint-open-file", async event => {
     const file: SandboxDocument = (event as CustomEvent<SandboxDocument>).detail;
-    if (dirty && !window.confirm("Discard unsaved changes to this drawing?")) {
+    if (dirty && !window.confirm(translate("Discard unsaved changes to this drawing?"))) {
       return;
     }
     const request = ++opening;
@@ -72,7 +72,7 @@
       updateFile(file);
       app.show();
     } catch {
-      $("#explorerStatus").textContent = "Unable to open this drawing.";
+      setMessage($("#explorerStatus"), "Unable to open this drawing.");
     }
   });
 
@@ -90,8 +90,12 @@
   for (const [name, color] of colors) {
     const button = document.createElement("button");
     button.type = "button";
-    button.title = name;
-    button.setAttribute("aria-label", name);
+    const label = () => {
+      button.title = translate(name);
+      button.setAttribute("aria-label", button.title);
+    };
+    label();
+    document.addEventListener("language-change", label);
     button.setAttribute("aria-pressed", String(color === ink));
     button.style.backgroundColor = color;
     button.onclick = () => {

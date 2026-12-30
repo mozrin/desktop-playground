@@ -4,6 +4,8 @@ Open [Desktop Playground](https://desktop-playground.mozrin.com) to try a Window
 
 Draw in **Paint**, play **FreeCell** or **Minesweeper**, run a timer in **Clock**, format a note in **WordPad** or capture a clip in **Sound Recorder**. The [Desktop Playground wiki](https://github.com/mozrin/desktop-playground/wiki) includes a quick tour, app guides and setup instructions.
 
+On the development desktop, select the globe beside the clock or on the welcome screen to choose a language. The desktop remembers your choice in this browser. The 20 catalogs in `public/locales` cover interface text. The build checks each translation against the English keys and placeholders.
+
 Sign in with a username and share it with a friend. In **Chat**, enter their login ID to send a message or start a voice or video call. Messages stay in the open desktop and calls use direct WebRTC connections. Some networks block direct calls.
 
 **Profile** saves your display name, location and bio in the server’s `profiles` volume. The browser remembers your account with a private token. Use **Delete user** to release your login ID before clearing browser data. Losing the token means losing access to that account.

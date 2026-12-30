@@ -17,9 +17,9 @@ function setMoveMode(node: HTMLElement | null) {
   moving?.classList.remove("move-mode");
   moving = node;
   moving?.classList.add("move-mode");
-  $("#gestureStatus").textContent = node
+  setMessage($("#gestureStatus"), node
     ? "Move mode on. Drag to move, then hold with one finger to finish."
-    : "Move mode off.";
+    : "Move mode off.");
 }
 function moveBy(node: HTMLElement, box: Box, dx: number, dy: number) {
   if (node === shortcut) {
