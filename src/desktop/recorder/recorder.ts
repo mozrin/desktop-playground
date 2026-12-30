@@ -38,7 +38,7 @@
     const extension = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
     download.download = "Recording." + extension;
     playback.hidden = false;
-    status.textContent = "Ready to play or download.";
+    setMessage(status, "Ready to play or download.");
   }
 
   function record(stream: MediaStream) {
@@ -52,7 +52,7 @@
     };
     session.onerror = () => {
       failed = true;
-      status.textContent = "Recording failed. Try again.";
+      setMessage(status, "Recording failed. Try again.");
     };
     session.onstop = () => {
       releaseStream(stream);
@@ -60,7 +60,7 @@
       if (!failed && chunks.length) {
         showRecording(new Blob(chunks, { type: session.mimeType || chunks[0].type }));
       } else if (!failed) {
-        status.textContent = "No audio was captured. Try a longer recording.";
+        setMessage(status, "No audio was captured. Try a longer recording.");
       }
     };
     session.start();
@@ -68,7 +68,7 @@
     playback.hidden = true;
     stop.disabled = false;
     $("#recorderWindow").classList.add("recording");
-    status.textContent = "Recording from your microphone.";
+    setMessage(status, "Recording from your microphone.");
     const started = performance.now();
     time.textContent = "00:00";
     timer = window.setInterval(() => {
@@ -80,20 +80,20 @@
 
   start.onclick = async () => {
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      status.textContent = "Microphone recording is unavailable in this browser.";
+      setMessage(status, "Microphone recording is unavailable in this browser.");
       return;
     }
     audio.pause();
     start.disabled = true;
     pending = true;
-    status.textContent = "Waiting for microphone access…";
+    setMessage(status, "Waiting for microphone access…");
     let stream: MediaStream | undefined;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!pending) {
         releaseStream(stream);
         start.disabled = false;
-        status.textContent = "Select Record to start a new clip.";
+        setMessage(status, "Select Record to start a new clip.");
         return;
       }
       record(stream);
@@ -103,9 +103,9 @@
       }
       finish();
       const reason = error instanceof DOMException ? error.name : "";
-      status.textContent = reason === "NotAllowedError" ? "Allow microphone access in your browser and try again."
+      setMessage(status, reason === "NotAllowedError" ? "Allow microphone access in your browser and try again."
         : reason === "NotFoundError" ? "No microphone found. Connect one and try again."
-        : "Couldn’t start recording. Check your microphone and try again.";
+        : "Couldn’t start recording. Check your microphone and try again.");
     } finally {
       pending = false;
     }
@@ -114,7 +114,7 @@
   function stopRecording() {
     pending = false;
     if (recorder?.state === "recording") {
-      status.textContent = "Finishing recording…";
+      setMessage(status, "Finishing recording…");
       recorder.stop();
       releaseStream(recorder.stream);
       stop.disabled = true;

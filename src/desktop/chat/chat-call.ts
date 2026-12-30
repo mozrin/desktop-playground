@@ -39,14 +39,14 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
   }
 
   async function checkMedia() {
-    access.textContent = "Allow camera and microphone access for calls.";
+    setMessage(access, "Allow camera and microphone access for calls.");
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
       stream.getTracks().forEach(track => track.stop());
       access.textContent = "";
     } catch (error) {
-      access.textContent = permissionError(error);
-      report(access.textContent);
+      setMessage(access, permissionError(error));
+      report(permissionError(error));
     }
   }
 
@@ -92,14 +92,14 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
     };
     active = call;
     if (invite) {
-      $("#incomingTitle").textContent = video ? "Incoming video call" : "Incoming voice call";
-      $("#incomingCaller").textContent = peer.name + " is calling you.";
+      setMessage($("#incomingTitle"), video ? "Incoming video call" : "Incoming voice call");
+      setMessage($("#incomingCaller"), "{0} is calling you.", peer.name);
       prompt.showModal();
     } else {
       report("");
       panel.hidden = false;
       media.hidden = mute.hidden = camera.hidden = true;
-      status.textContent = "Calling " + peer.name + "…";
+      setMessage(status, "Calling {0}…", peer.name);
       void signal(call, video ? "video" : "voice").catch(error => fail(call, error.message));
     }
     return call;
@@ -133,9 +133,9 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
       }
       if (pc.connectionState === "connected") {
         clearTimeout(call.timer);
-        status.textContent = (call.video ? "Video" : "Voice") + " call · " + call.peer.name;
+        status.textContent = translate(call.video ? "Video call" : "Voice call") + " · " + call.peer.name;
       } else if (pc.connectionState === "disconnected") {
-        status.textContent = "Reconnecting · " + call.peer.name;
+        setMessage(status, "Reconnecting · {0}", call.peer.name);
         clearTimeout(call.timer);
         call.timer = window.setTimeout(() => stop("Call disconnected."), 15000);
       } else if (pc.connectionState === "failed") {
@@ -150,7 +150,7 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
     call.timer = window.setTimeout(() => stop("Connection timed out. Check permissions and network."), 45000);
     panel.hidden = false;
     media.hidden = mute.hidden = camera.hidden = true;
-    status.textContent = "Connecting · " + call.peer.name;
+    setMessage(status, "Connecting · {0}", call.peer.name);
     const pc = connectionFor(call);
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: call.video });
     if (active !== call) {
@@ -159,9 +159,9 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
     }
     call.stream = stream;
     mute.hidden = false;
-    mute.textContent = "Mute";
+    setMessage(mute, "Mute");
     camera.hidden = !call.video;
-    camera.textContent = "Camera off";
+    setMessage(camera, "Camera off");
     media.hidden = !call.video;
     local.srcObject = call.video ? stream : null;
     for (const track of stream.getTracks()) {
@@ -253,14 +253,14 @@ function createChatCalls(report: (text: string) => void, show: (peer: ChatPeer) 
     const track = active?.stream?.getAudioTracks()[0];
     if (track) {
       track.enabled = !track.enabled;
-      mute.textContent = track.enabled ? "Mute" : "Unmute";
+      setMessage(mute, track.enabled ? "Mute" : "Unmute");
     }
   };
   camera.onclick = () => {
     const track = active?.stream?.getVideoTracks()[0];
     if (track) {
       track.enabled = !track.enabled;
-      camera.textContent = track.enabled ? "Camera off" : "Camera on";
+      setMessage(camera, track.enabled ? "Camera off" : "Camera on");
     }
   };
   status.onclick = () => {

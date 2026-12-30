@@ -12,6 +12,7 @@
     history: URL[];
     position: number;
     draft: string;
+    localizeHome: () => void;
   };
 
   const browser = $("#browserWindow");
@@ -39,15 +40,15 @@
     external.hidden = !url;
     fallback.hidden = !url;
     mode.hidden = !url || url.origin === location.origin;
-    mode.textContent = active.desktopView ? "Embedded page" : "Desktop view";
+    setMessage(mode, active.desktopView ? "Embedded page" : "Desktop view");
     if (url) {
       external.href = url.href;
       fallback.href = url.href;
-      status.textContent = active.desktopView ? "Desktop view · Firefox" : "Page blocked? Try Desktop view.";
+      setMessage(status, active.desktopView ? "Desktop view · Firefox" : "Page blocked? Try Desktop view.");
     } else {
       external.removeAttribute("href");
       fallback.removeAttribute("href");
-      status.textContent = "Desktop view opens websites in a separate Firefox session.";
+      setMessage(status, "Desktop view opens websites in a separate Firefox session.");
     }
   }
 
@@ -71,7 +72,7 @@
     active.draft = url.href;
     active.button.textContent = url.hostname;
     active.button.title = url.href;
-    active.close.setAttribute("aria-label", "Close " + url.hostname);
+    active.close.setAttribute("aria-label", translate("Close {0}", url.hostname));
     active.home.hidden = true;
     active.desktopView = useDesktop && url.origin !== location.origin;
     active.frame.hidden = active.desktopView;
@@ -80,7 +81,7 @@
       active.view.open(url.href);
     } else {
       active.view.close();
-      active.frame.title = "Website at " + url.hostname;
+      active.frame.title = translate("Website at {0}", url.hostname);
       const destination = new URL(url);
       const desktop = destination.origin === location.origin && destination.pathname === "/";
       active.frame.setAttribute("sandbox", desktop
@@ -100,7 +101,7 @@
     const candidate = /^[a-z][a-z\d+.-]*:/i.test(input) ? input : "https://" + input;
     const url = URL.canParse(candidate) ? new URL(candidate) : null;
     if (!url || url.protocol !== "https:" || url.username || url.password || !url.hostname.includes(".")) {
-      status.textContent = "Enter an HTTPS website address such as example.com.";
+      setMessage(status, "Enter an HTTPS website address such as example.com.");
       address.focus();
       return;
     }
@@ -132,12 +133,12 @@
     button.type = "button";
     button.id = "browserTab" + id;
     button.setAttribute("role", "tab");
-    button.textContent = "New tab";
+    button.textContent = translate("New tab");
     const close = document.createElement("button");
     close.type = "button";
     close.textContent = "×";
-    close.title = "Close tab";
-    close.setAttribute("aria-label", "Close new tab");
+    close.title = translate("Close tab");
+    close.setAttribute("aria-label", translate("Close new tab"));
     group.append(button, close);
     strip.append(group);
 
@@ -147,10 +148,12 @@
     panel.setAttribute("aria-labelledby", button.id);
     button.setAttribute("aria-controls", panel.id);
     const startPage = home.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    const apply = localize(startPage);
+    apply();
     panel.append(startPage);
     const frame = document.createElement("iframe");
     frame.hidden = true;
-    frame.title = "Website";
+    frame.title = translate("Website");
     frame.referrerPolicy = "no-referrer";
     frame.setAttribute("sandbox", "allow-scripts allow-forms");
     panel.append(frame);
@@ -176,6 +179,7 @@
     });
     const tab: Tab = {
       button, close, panel, frame, view, desktopView: false, home: startPage, history: [], position: -1, draft: "",
+      localizeHome: apply,
     };
     tabs.push(tab);
     button.onclick = () => select(tab);
@@ -189,6 +193,17 @@
     }
   }
 
+  document.addEventListener("language-change", () => {
+    for (const tab of tabs) {
+      tab.localizeHome();
+      const url = tab.history[tab.position];
+      tab.close.title = translate("Close tab");
+      tab.close.setAttribute("aria-label", url ? translate("Close {0}", url.hostname) : translate("Close new tab"));
+      if (!url) {
+        tab.button.textContent = translate("New tab");
+      }
+    }
+  });
   $<HTMLButtonElement>("#browserNew").onclick = newTab;
   address.oninput = () => {
     active.draft = address.value;
@@ -223,7 +238,7 @@
     }
   };
 
-  const app = makeUtilityWindow("browser", "startBrowser", "browserTitlebar", "closeBrowser", (hide) => {
+  makeUtilityWindow("browser", "startBrowser", "browserTitlebar", "closeBrowser", (hide) => {
     hide();
     for (const tab of tabs) {
       tab.view.close();
@@ -240,20 +255,4 @@
     address.select();
   });
   document.addEventListener("desktop-logout", () => tabs.forEach(tab => tab.view.close()));
-
-  const maximize = $<HTMLButtonElement>("#maxBrowser");
-  function toggleSize() {
-    const expanded = browser.classList.toggle("maximized");
-    const label = expanded ? "Restore" : "Maximize";
-    maximize.title = label;
-    maximize.setAttribute("aria-label", label);
-    maximize.textContent = expanded ? "❐" : "□";
-    app.fit();
-  }
-  maximize.onclick = toggleSize;
-  $("#browserTitlebar").ondblclick = (event) => {
-    if (!(event.target as Element).closest("button")) {
-      toggleSize();
-    }
-  };
 })();

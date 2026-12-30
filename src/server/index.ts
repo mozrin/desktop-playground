@@ -9,13 +9,16 @@ const contentTypes = new Map([
   [".css", "text/css; charset=utf-8"],
   [".svg", "image/svg+xml"],
   [".js", "text/javascript; charset=utf-8"],
+  [".json", "application/json; charset=utf-8"],
+  [".woff2", "font/woff2"],
+  [".txt", "text/plain; charset=utf-8"],
 ]);
 
 const assets = new Map<string, { type: string; data: Buffer }>();
 for (const file of readdirSync(directory, { recursive: true, encoding: "utf8" })) {
   const type = contentTypes.get(extname(file));
   if (type) {
-    const path = "/" + basename(file);
+    const path = "/" + (file.startsWith("locales/") ? file : basename(file));
     if (assets.has(path)) {
       throw new Error("Duplicate desktop asset " + path);
     }

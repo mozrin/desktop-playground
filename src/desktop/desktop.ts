@@ -44,7 +44,8 @@ function clock() {
     node = $<HTMLTimeElement>("#clock");
   node.dateTime = now.toISOString();
   node.textContent =
-    now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "\n" + now.toLocaleDateString();
+    now.toLocaleTimeString(language, { hour: "2-digit", minute: "2-digit" }) + "\n" + now.toLocaleDateString(language);
 }
 clock();
+document.addEventListener("language-change", clock);
 setInterval(clock, 10000);

@@ -72,7 +72,7 @@ function createSandboxDrive(
     try {
       storage.setItem(key, JSON.stringify(rows));
     } catch {
-      throw new Error(message + " Browser storage may be full or disabled.");
+      throw new Error(translate(message) + " " + translate("Browser storage may be full or disabled."));
     }
   }
   function folderPath(rows: SandboxEntry[], parent: string) {
@@ -86,7 +86,7 @@ function createSandboxDrive(
     return row.name;
   }
   const sort = (rows: SandboxEntry[]) =>
-    rows.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+    rows.sort((a, b) => a.name.localeCompare(b.name, language, { sensitivity: "base" }));
   return {
     base,
     parentOf,
@@ -124,7 +124,7 @@ function createSandboxDrive(
         throw new Error("This item is already in that folder.");
       }
       if (find(rows, to) >= 0) {
-        throw new Error("The destination already contains " + name + ".");
+        throw new Error(translate("The destination already contains {0}.", name));
       }
       const move = { from: entry.name, to };
       const updated = rows.map(row => {

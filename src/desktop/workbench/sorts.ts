@@ -6,7 +6,7 @@ const sortMenu = $("#sortMenu"),
 const sortList = $("#savedSorts"),
   sortName = $<HTMLInputElement>("#sortName"),
   deleteDialog = $<HTMLDialogElement>("#deleteSortDialog");
-const itemCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+let itemCollator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
 const sortFields = ["Item name", "Type", "Status"];
 const savedSorts = read<SavedSort[]>("sorts", []).filter(
   (s) =>
@@ -26,7 +26,7 @@ function sortRows(rows: { item: string[]; i: number }[], sort: SavedSort) {
 
 function updateSortButton(b: HTMLElement, sort: SavedSort) {
   b.setAttribute("aria-label", sort.label);
-  b.title = sort.label + " · " + baseLabel(sort.base) + " · " + sortFields[sort.field];
+  b.title = sort.label + " · " + translate(baseLabel(sort.base)) + " · " + translate(sortFields[sort.field]);
   b.querySelector("span")!.textContent = sort.label;
 }
 function addSortButton(sort: SavedSort) {
@@ -47,6 +47,10 @@ function addSortButton(sort: SavedSort) {
   return b;
 }
 savedSorts.forEach(addSortButton);
+document.addEventListener("language-change", () => {
+  itemCollator = new Intl.Collator(language, { numeric: true, sensitivity: "base" });
+  savedSorts.forEach((sort, index) => updateSortButton(sortList.children[index] as HTMLElement, sort));
+});
 
 let sortOrigin: HTMLElement | null = null,
   base = "all",
@@ -116,10 +120,10 @@ function openSortDialog(source: string, sort: SavedSort | null = null) {
   editing = sort;
   sortForm.reset();
   sortName.setCustomValidity("");
-  $("#sortTitle").textContent = sort ? "Rename sort" : "Create sort";
-  $<HTMLButtonElement>("#saveSort").textContent = sort ? "Rename sort" : "Save sort";
+  setMessage($("#sortTitle"), sort ? "Rename sort" : "Create sort");
+  setMessage($("#saveSort"), sort ? "Rename sort" : "Save sort");
   $("#sortOptions").hidden = Boolean(sort);
-  $("#sortBase").textContent = "Based on " + baseLabel(base);
+  setMessage($("#sortBase"), "Based on {0}", translate(baseLabel(base)));
   if (sort) {
     sortName.value = sort.label;
   }
@@ -149,7 +153,7 @@ sortForm.onsubmit = (e) => {
     names = [...savedSorts.filter((s) => s !== editing).map((s) => s.label), "Ready", "All items"];
   if (!label || names.some((name) => itemCollator.compare(name, label) === 0)) {
     sortName.setCustomValidity(
-      label ? "Choose a different name for this sort." : "Enter a name for this sort.",
+      translate(label ? "Choose a different name for this sort." : "Enter a name for this sort."),
     );
     sortName.reportValidity();
     return;
@@ -185,8 +189,7 @@ $<HTMLButtonElement>("#deleteSort").onclick = () => {
   }
   pendingDelete = contextSort;
   closeSortMenu(true);
-  $("#deleteSortHelp").textContent =
-    "Remove “" + pendingDelete.label + "” from the sidebar? Workbench items won’t change.";
+  setMessage($("#deleteSortHelp"), "Remove “{0}” from the sidebar? Workbench items won’t change.", pendingDelete.label);
   deleteDialog.showModal();
 };
 $<HTMLButtonElement>("#cancelDeleteSort").onclick = () => deleteDialog.close();

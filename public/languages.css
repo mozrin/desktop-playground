@@ -1,0 +1,175 @@
+@font-face {
+  font-family: "Noto Sans Khmer";
+  src: url("khmer.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF;
+}
+
+@font-face {
+  font-family: "Noto Sans Myanmar";
+  src: url("myanmar.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+1000-109F, U+A9E0-A9FF, U+AA60-AA7F;
+}
+
+@font-face {
+  font-family: "Noto Sans Lao";
+  src: url("lao.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0E80-0EFF;
+}
+
+:root,
+#languageCards button {
+  font-family: "Segoe UI Variable", "Segoe UI", "Noto Sans Khmer", "Noto Sans Myanmar", "Noto Sans Lao", system-ui, sans-serif;
+}
+
+.taskbar {
+  direction: ltr;
+}
+
+#clock {
+  unicode-bidi: plaintext;
+}
+
+#desktop > .shortcut {
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 2px;
+  gap: 3px;
+}
+
+#desktop > .shortcut > span:last-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  line-height: 1.12;
+}
+
+@media (max-height: 370px) {
+  #desktop > .shortcut > span:last-child {
+    -webkit-line-clamp: 1;
+  }
+}
+
+.taskbar-tools {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  margin-right: 4px;
+}
+
+#languageLauncher,
+#welcomeLanguage {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#languageLauncher:hover {
+  background: #f6f9ffab;
+}
+
+#welcomeLanguage {
+  margin-inline-start: auto;
+  background: #ffffff16;
+  color: white;
+}
+
+#languageDialog {
+  width: min(590px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 18px;
+  border-radius: 16px;
+  overflow-y: auto;
+}
+
+#languageDialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#closeLanguage {
+  font-size: 22px;
+  padding: 2px 11px;
+}
+
+#languageCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#languageCards button {
+  min-height: 52px;
+  font-size: 15px;
+  padding: 8px 5px;
+  border-radius: 9px;
+  background: var(--sub);
+  overflow-wrap: anywhere;
+}
+
+#languageCards button:hover {
+  background: var(--hover);
+}
+
+#languageCards [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--ring);
+  color: var(--ring);
+  font-weight: 600;
+}
+
+#languageError {
+  margin-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .taskbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 520px) {
+  #languageCards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 350px) {
+  #languageCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+:lang(ar) .window .titlebar {
+  padding-inline: 13px 0;
+}
+
+:lang(ar) .caption-buttons {
+  margin-inline: auto 0;
+}
+
+:lang(ar) #browserBack,
+:lang(ar) #browserForward {
+  transform: scaleX(-1);
+}
+
+:lang(ar) .sol-board,
+:lang(ar) #matchBoard,
+:lang(ar) #mineBoard,
+:lang(ar) .freecell-board,
+:lang(ar) .calc-display,
+:lang(ar) #browserAddress,
+:lang(ar) .release-name {
+  direction: ltr;
+}

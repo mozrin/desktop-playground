@@ -78,11 +78,11 @@ const desktopSession = (() => {
           document.dispatchEvent(new Event("contact-hiring"));
         }
       } else if (!result.expired) {
-        error.textContent = result.error ?? "Sign-in failed.";
+        setMessage(error, result.error ?? "Sign-in failed.");
         error.hidden = false;
       }
     } catch {
-      error.textContent = "Unable to reach the desktop. Try again.";
+      setMessage(error, "Unable to reach the desktop. Try again.");
       error.hidden = false;
     } finally {
       input.disabled = false;
@@ -123,7 +123,7 @@ const desktopSession = (() => {
       storage.setItem(key, "");
     }
   } catch {
-    error.textContent = "Allow site storage to keep your login ID.";
+    setMessage(error, "Allow site storage to keep your login ID.");
     error.hidden = false;
     input.disabled = true;
   }

@@ -57,6 +57,44 @@ function resizedWindowBox(box: Box, edge: string, dx: number, dy: number) {
   return { x, y, width, height };
 }
 function bindWindowGeometry(node: HTMLElement, title: HTMLElement, canMove = () => true) {
+  const maximize = title.querySelector<HTMLButtonElement>("[data-maximize]");
+  let previous: Box | null = null;
+  function updateButton() {
+    if (!maximize) {
+      return;
+    }
+    const expanded = node.classList.contains("maximized");
+    maximize.textContent = expanded ? "❐" : "□";
+    maximize.title = translate(expanded ? "Restore" : "Maximize");
+    const label = maximize.dataset.maximize;
+    maximize.setAttribute("aria-label", label ? translate((expanded ? "Restore " : "Maximize ") + label) : maximize.title);
+  }
+  function toggleSize() {
+    if (node.hasAttribute("data-no-maximize") || !canMove()) {
+      return;
+    }
+    if (moving === node) {
+      setMoveMode(null);
+    }
+    if (previous) {
+      node.classList.remove("maximized");
+      placeWindow(node, previous);
+      previous = null;
+    } else {
+      previous = bounds(node);
+      node.classList.add("maximized");
+    }
+    updateButton();
+  }
+  if (maximize) {
+    maximize.onclick = toggleSize;
+    document.addEventListener("language-change", updateButton);
+  }
+  title.addEventListener("dblclick", event => {
+    if (!(event.target as Element).closest("button, a, input, select, textarea, [role=button]")) {
+      toggleSize();
+    }
+  });
   const enabled = () => !node.classList.contains("maximized") && canMove();
   bindDrag(
     title,

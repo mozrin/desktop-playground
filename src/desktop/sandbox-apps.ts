@@ -16,7 +16,7 @@ const { render: refreshExplorer, show: showExplorer } = createSandboxExplorer(dr
         notepad.openFile(name);
       }
     } catch (error) {
-      $("#explorerStatus").textContent = (error as Error).message;
+      setMessage($("#explorerStatus"), (error as Error).message);
     }
   },
 });
@@ -44,7 +44,7 @@ function saveSandboxDocument(
   function reset() {
     replace = undefined;
     message.textContent = "";
-    confirm.textContent = "Save";
+    setMessage(confirm, "Save");
   }
   reset();
   name.oninput = folder.onchange = reset;
@@ -59,8 +59,8 @@ function saveSandboxDocument(
       const result = drive.save(filename, text, expected, folder.value, kind);
       if (result.conflict) {
         replace = result.conflict;
-        message.textContent = "Replace " + drive.base(replace.name) + " in this folder?";
-        confirm.textContent = "Replace file";
+        setMessage(message, "Replace {0} in this folder?", drive.base(replace.name));
+        setMessage(confirm, "Replace file");
         return;
       }
       if (result.file.kind === kind) {
@@ -69,7 +69,7 @@ function saveSandboxDocument(
         refreshExplorer();
       }
     } catch (error) {
-      message.textContent = (error as Error).message;
+      setMessage(message, (error as Error).message);
     }
   };
   dialog.showModal();

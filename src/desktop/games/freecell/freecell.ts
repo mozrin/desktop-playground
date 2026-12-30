@@ -84,7 +84,13 @@
       const target = game.columns[to.index];
       const vacant = game.cells.filter(cell => cell === null).length;
       const empty = game.columns.filter(column => !column.length).length - Number(!target.length);
-      if (run.length > (vacant + 1) * 2 ** empty || (target.length && !fits(card, target.at(-1)!))) {
+      if (target.length && !fits(card, target.at(-1)!)) {
+        setMessage(message, "That card doesn’t fit there.");
+        return false;
+      }
+      const limit = (vacant + 1) * 2 ** empty;
+      if (run.length > limit) {
+        setMessage(message, "Move limit: {0}. Free up a cell or column.", limit);
         return false;
       }
     }
@@ -111,12 +117,15 @@
     if (selected && move(selected, place)) {
       return;
     }
+    if (selected && place.kind === "column" && (selected.kind !== "column" || selected.index !== place.index)) {
+      return;
+    }
     if (selected && selected.kind === place.kind && selected.index === place.index && selected.row === place.row) {
       selected = null;
     } else if (source(place).length) {
       selected = place;
     } else {
-      message.textContent = "That move is blocked. Try a free cell or another column.";
+      setMessage(message, "That move is blocked. Try a free cell or another column.");
       return;
     }
     render();
@@ -139,7 +148,7 @@
       tile.className = "freecell-card";
       tile.classList.toggle("red", suit(card) % 2 === 1);
       tile.textContent = solRanks[rank(card)] + solSuits[suit(card)];
-      tile.setAttribute("aria-label", label + ", " + solRankNames[rank(card)] + " of " + solSuitNames[suit(card)]);
+      tile.setAttribute("aria-label", label + ", " + translate("{0} of {1}", translate(solRankNames[rank(card)]), translate(solSuitNames[suit(card)])));
     }
     return tile;
   }
@@ -147,22 +156,22 @@
   function render() {
     write("freecell", game);
     undo.disabled = !past.length;
-    $("#freecellMoves").textContent = game.moves + (game.moves === 1 ? " move" : " moves");
-    message.textContent = game.foundations.every(count => count === 13)
+    $("#freecellMoves").textContent = countMessage(game.moves, "{0} move", "{0} moves");
+    setMessage(message, game.foundations.every(count => count === 13)
       ? "You won! All four foundations are complete."
-      : selected ? "Choose a destination." : instructions;
+      : selected ? "Choose a destination." : instructions);
     top.replaceChildren();
     game.cells.forEach((card, index) => {
-      top.append(button({ kind: "cell", index, row: 0 }, card, "Free cell " + (index + 1)));
+      top.append(button({ kind: "cell", index, row: 0 }, card, translate("Free cell {0}", index + 1)));
     });
     game.foundations.forEach((count, index) => {
       const card = count ? index * 13 + count - 1 : null;
-      top.append(button({ kind: "foundation", index, row: 0 }, card, solSuitNames[index] + " foundation"));
+      top.append(button({ kind: "foundation", index, row: 0 }, card, translate("{0} foundation", translate(solSuitNames[index]))));
     });
     columns.replaceChildren();
     game.columns.forEach((stack, index) => {
       const column = document.createElement("div");
-      const label = "Column " + (index + 1);
+      const label = translate("Column {0}", index + 1);
       if (!stack.length) {
         column.append(button({ kind: "column", index, row: 0 }, null, label));
       }
@@ -171,6 +180,7 @@
     });
   }
 
+  document.addEventListener("language-change", render);
   undo.onclick = () => {
     game = past.pop()!;
     selected = null;

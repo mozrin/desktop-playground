@@ -43,7 +43,7 @@ type MatchView = {
 
   function openGame(choice: MatchView["kind"]) {
     kind = game?.kind ?? choice;
-    const title = kind === "chess" ? "Chess" : "Checkers";
+    const title = translate(kind === "chess" ? "Chess" : "Checkers");
     const symbol = kind === "chess" ? "♞" : "◉";
     $("#matchCaption").textContent = title;
     $("#matchTitlebar .titleicon").textContent = symbol;
@@ -77,10 +77,10 @@ type MatchView = {
         const color = white ? "red" : "black";
         const rank = piece.toLowerCase() === "k" ? "king" : "checker";
         button.textContent = piece === "." ? "" : rank === "king" ? "♛" : "●";
-        button.setAttribute("aria-label", coordinate + (piece === "." ? " empty" : " " + color + " " + rank));
+        button.setAttribute("aria-label", coordinate + (piece === "." ? " " + translate("empty") : " " + translate(color) + " " + translate(rank)));
       } else {
-        button.setAttribute("aria-label", coordinate + (piece === "." ? " empty" :
-          (white ? " white " : " black ") + names[piece.toLowerCase()]));
+        button.setAttribute("aria-label", coordinate + (piece === "." ? " " + translate("empty") :
+          " " + translate(white ? "White" : "Black") + " " + translate(names[piece.toLowerCase()])));
         button.textContent = pieces[piece.toLowerCase()] ?? "";
       }
       button.disabled = !target && !movable;
@@ -88,8 +88,8 @@ type MatchView = {
     });
   }
 
-  function update(view: MatchView | null) {
-    if (game?.id === view?.id && game?.revision === view?.revision) {
+  function update(view: MatchView | null, show = true, relabel = false) {
+    if (!relabel && game?.id === view?.id && game?.revision === view?.revision) {
       return;
     }
     if (view && game?.id === view.id && view.revision < game.revision) {
@@ -98,32 +98,37 @@ type MatchView = {
     const invited = view && !view.accepted && !view.result && view.side === 1;
     const resumed = view?.accepted && !view.result && !game;
     game = view;
-    selected = promoteTo = -1;
-    promotion.close();
+    if (!relabel) {
+      selected = promoteTo = -1;
+      promotion.close();
+    }
     invite.hidden = !!view;
     $("#matchActions").hidden = !invited;
     board.hidden = !view?.accepted;
     leave.hidden = !view || !!invited;
     const colors = view?.kind === "checkers" ? ["Red", "Black"] : ["White", "Black"];
-    $("#matchPlayers").textContent = view ? view.names.map((name, i) => name + " · " + colors[i]).join("  /  ") : "";
+    $("#matchPlayers").textContent = view ? view.names.map((name, i) => name + " · " + translate(colors[i])).join("  /  ") : "";
     if (!view) {
       status.textContent = "";
       return;
     }
-    leave.textContent = view.result ? "New game" : view.accepted ? "Resign" : "Cancel invitation";
+    setMessage(leave, view.result ? "New game" : view.accepted ? "Resign" : "Cancel invitation");
     if (view.result) {
-      status.textContent = view.result;
+      status.textContent = view.result.split(" · ").map(part => {
+        const player = view.names.find(name => part.startsWith(name + " "));
+        return player ? translate(part.slice(player.length).trim().replace(/^/, "{0} "), player) : translate(part);
+      }).join(" · ");
     } else if (!view.accepted) {
-      status.textContent = invited ? view.names[0] + " invited you to play " + view.kind + "." :
-        "Waiting for " + view.names[1] + " to accept…";
+      status.textContent = invited ? translate("{0} invited you to play {1}.", view.names[0], translate(view.kind === "chess" ? "Chess" : "Checkers")) :
+        translate("Waiting for {0} to accept…", view.names[1]);
     } else if (view.kind === "checkers" && view.moves.some(move => move.captured !== undefined)) {
-      status.textContent = "Your move · Capture required";
+      setMessage(status, "Your move · Capture required");
     } else {
-      status.textContent = (view.turn === view.side ? "Your move" : view.names[view.turn] + " to move") +
-        (view.check ? " · Check" : "");
+      status.textContent = (view.turn === view.side ? translate("Your move") : translate("{0} to move", view.names[view.turn])) +
+        (view.check ? " · " + translate("Check") : "");
     }
     draw();
-    if (invited || resumed) {
+    if (show && (invited || resumed)) {
       openGame(view.kind);
     }
   }
@@ -138,12 +143,12 @@ type MatchView = {
         command, id: game?.id, revision: game?.revision, ...fields,
       });
       if (result.error) {
-        status.textContent = result.error;
+        setMessage(status, result.error);
       } else if (result.game !== undefined) {
         update(result.game);
       }
     } catch {
-      status.textContent = "Connection interrupted. Waiting for the latest position.";
+      setMessage(status, "Connection interrupted. Waiting for the latest position.");
     } finally {
       pending = false;
     }
@@ -180,10 +185,18 @@ type MatchView = {
       void send("dismiss");
     } else if (!game?.accepted) {
       void send("decline");
-    } else if (window.confirm("Resign this game?")) {
+    } else if (window.confirm(translate("Resign this game?"))) {
       void send("resign");
     }
   };
+  document.addEventListener("language-change", () => {
+    const title = translate(kind === "chess" ? "Chess" : "Checkers");
+    $("#matchCaption").textContent = title;
+    $("#matchTask").setAttribute("aria-label", title);
+    if (game) {
+      update(game, false, true);
+    }
+  });
   document.addEventListener("game-update", event => {
     if (!pending) {
       update((event as CustomEvent<MatchView | null>).detail);

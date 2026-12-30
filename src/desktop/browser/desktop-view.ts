@@ -5,7 +5,7 @@ function createDesktopView(panel: HTMLElement, onAddress: (url: string, initial:
   view.className = "desktop-view";
   view.hidden = true;
   const screen = document.createElement("img");
-  screen.alt = "Desktop browser page";
+  screen.alt = translate("Desktop browser page");
   screen.tabIndex = 0;
   screen.draggable = false;
   screen.hidden = true;
@@ -60,7 +60,7 @@ function createDesktopView(panel: HTMLElement, onAddress: (url: string, initial:
         close();
         view.hidden = false;
         notice.hidden = false;
-        notice.textContent = error.message + " Use Reload to retry or open the address in a new tab.";
+        notice.textContent = translate(error.message) + " " + translate("Use Reload to retry or open the address in a new tab.");
       }
     });
   }
@@ -109,7 +109,7 @@ function createDesktopView(panel: HTMLElement, onAddress: (url: string, initial:
       close();
       view.hidden = false;
       notice.hidden = false;
-      notice.textContent = "Opening Desktop view…";
+      setMessage(notice, "Opening Desktop view…");
       tab = crypto.randomUUID();
       send("open", { url });
     },
