@@ -228,6 +228,18 @@
 }
 
 @media (max-width: 680px), (max-height: 560px) {
+  #browserTabs {
+    flex-wrap: wrap;
+    overflow-x: clip;
+    max-height: 108px;
+    overflow-y: auto;
+  }
+
+  .browser-tab {
+    flex: 1 1 110px;
+    max-width: 152px;
+  }
+
   .browser-window.window {
     top: 0;
     height: calc(100% - var(--task));

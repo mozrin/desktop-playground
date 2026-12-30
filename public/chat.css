@@ -57,6 +57,19 @@
   padding: 4px;
   flex-shrink: 0;
 }
+@media (max-width: 680px) {
+  #chatThreads {
+    flex-wrap: wrap;
+    overflow-x: clip;
+    max-height: 110px;
+    overflow-y: auto;
+  }
+  #chatThreads button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 
 #chatThreads [aria-pressed="true"],
 .chat-row button:not([type]),

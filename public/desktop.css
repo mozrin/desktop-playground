@@ -31,9 +31,13 @@
   --ring: #92beff;
   color-scheme: dark;
 }
+html,
+body {
+  overflow: clip;
+  overscroll-behavior: none;
+}
 body {
   margin: 0;
-  overflow: hidden;
   color: var(--text);
   background: #06152e;
 }
@@ -74,9 +78,16 @@ svg {
   height: 100dvh;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   background: radial-gradient(ellipse at 64% 35%, #1b4e99 0%, #102b67 40%, #06152e 85%);
   --task: 52px;
+}
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: -1;
 }
 .ribbon {
   position: absolute;
@@ -539,6 +550,9 @@ td button {
   }
   .taskbar {
     grid-template-columns: auto minmax(0, 1fr);
+    height: auto;
+    min-height: 52px;
+    padding-block: 5px;
   }
   .release-name {
     padding-inline: 9px;
@@ -546,8 +560,8 @@ td button {
   }
   .dock {
     max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: thin;
+    flex-wrap: wrap;
+    justify-content: center;
   }
   .dock button {
     flex: none;
@@ -568,6 +582,25 @@ td button {
   box-shadow: 0 10px 36px #0211368f;
   display: grid;
   gap: 12px;
+}
+@media (max-width: 680px) {
+  .start-menu {
+    width: min(370px, calc(100% - 16px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 12px;
+  }
+  .start-menu span {
+    grid-column: 1 / -1;
+  }
+  .start-menu button {
+    text-align: left;
+    padding: 7px;
+    font-size: 13px;
+  }
+  .start-menu svg {
+    flex-shrink: 0;
+  }
 }
 .start-menu span {
   font-size: 12px;

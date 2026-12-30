@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark light" />
     <title>Desktop Playground</title>
-    <link rel="stylesheet" href="desktop.css?v=0.14.0" />
-    <link rel="stylesheet" href="sandbox-apps.css?v=0.19.0" />
+    <link rel="stylesheet" href="desktop.css?v=0.19.1" />
+    <link rel="stylesheet" href="sandbox-apps.css?v=0.19.1" />
     <link rel="stylesheet" href="app-layout.css" />
     <link rel="stylesheet" href="contact.css?v=0.5.0" />
-    <link rel="stylesheet" href="browser.css?v=0.5.0" />
+    <link rel="stylesheet" href="browser.css?v=0.19.1" />
     <link rel="stylesheet" href="paint.css?v=0.14.0" />
     <link rel="stylesheet" href="welcome.css?v=0.12.0" />
     <link rel="stylesheet" href="freecell.css?v=0.7.0" />
@@ -18,13 +18,13 @@
     <link rel="stylesheet" href="clock.css?v=0.9.0" />
     <link rel="stylesheet" href="wordpad.css?v=0.15.0" />
     <link rel="stylesheet" href="recorder.css?v=0.11.0" />
-    <link rel="stylesheet" href="chat.css?v=0.16.0" />
+    <link rel="stylesheet" href="chat.css?v=0.19.1" />
     <link rel="stylesheet" href="profile.css?v=0.13.0" />
     <link rel="stylesheet" href="games.css?v=0.18.1" />
     <script src="window-geometry.js?v=0.19.0" defer></script>
     <script src="desktop.js" defer></script>
     <script src="workbench-window.js?v=0.3.0" defer></script>
-    <script src="desktop-layout.js?v=0.12.0" defer></script>
+    <script src="desktop-layout.js?v=0.19.1" defer></script>
     <script src="workbench.js" defer></script>
     <script src="window-touch.js?v=0.3.0" defer></script>
     <script src="sorts.js" defer></script>
@@ -139,9 +139,11 @@
       </defs>
     </svg>
     <main id="desktop" aria-label="Desktop Playground">
-      <div class="ribbon ribbon1"></div>
-      <div class="ribbon ribbon2"></div>
-      <div class="ribbon ribbon3"></div>
+      <div class="wallpaper" aria-hidden="true">
+        <div class="ribbon ribbon1"></div>
+        <div class="ribbon ribbon2"></div>
+        <div class="ribbon ribbon3"></div>
+      </div>
       <div class="desklabel">DESKTOP PLAYGROUND<span>WINDOW & UI STUDIES</span></div>
       <button class="shortcut" id="shortcut" aria-haspopup="true" aria-expanded="false">
         <span class="app-icon"
