@@ -176,7 +176,10 @@
       select(selected);
     }
   });
-  document.addEventListener("desktop-login", () => void poll(++generation));
+  document.addEventListener("desktop-login", () => {
+    cursor = desktopSession.cursor;
+    void poll(++generation);
+  });
   document.addEventListener("desktop-logout", () => {
     generation++;
     clearTimeout(timer);

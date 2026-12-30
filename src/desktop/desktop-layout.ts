@@ -9,7 +9,7 @@ function arrangeShortcuts() {
   desk.style.setProperty("--rows", String(Math.ceil(desktopShortcuts.length / columns)));
   desktopShortcuts.forEach((icon, index) => {
     const column = compact ? index % columns : Math.floor(index / 5);
-    const row = compact ? Math.floor(index / columns) : index < 10 ? index % 5 : index - 10;
+    const row = compact ? Math.floor(index / columns) : index < 10 ? index % 5 : (index - 10) % 6;
     icon.style.setProperty("--col", String(column));
     icon.style.setProperty("--row", String(row));
   });

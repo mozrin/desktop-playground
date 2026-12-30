@@ -1,0 +1,78 @@
+.shortcut-profile .app-icon,
+#profileWindow .titleicon {
+  background: #5f54b9;
+}
+
+.profile-window {
+  width: min(430px, 100%);
+  height: min(510px, calc(100% - var(--task)));
+}
+
+.profile-content {
+  padding: 18px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.profile-id,
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-id {
+  background: var(--chrome);
+  padding: 10px 14px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.profile-content label {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0;
+}
+
+.profile-content input,
+.profile-content textarea {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px;
+  background: var(--sub);
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+}
+
+.profile-content textarea {
+  resize: vertical;
+}
+
+#profileSave,
+#deleteConfirm {
+  color: white;
+  background: var(--accent);
+}
+
+#deleteConfirm {
+  background: #b12b3a;
+}
+
+#profileDelete,
+#deleteError {
+  color: #c03546;
+}
+
+:root[data-theme="dark"] #profileDelete,
+:root[data-theme="dark"] #deleteError {
+  color: #ff9eac;
+}
+
+#profileStatus,
+#deleteError {
+  margin-bottom: 0;
+}

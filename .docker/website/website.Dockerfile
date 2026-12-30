@@ -11,5 +11,6 @@ FROM node:24-alpine
 WORKDIR /app
 COPY --from=build /app/package.json ./
 COPY --from=build /app/dist ./dist
+RUN mkdir /app/profiles && chown node:node /app/profiles
 USER node
 CMD ["node", "dist/server/index.js"]

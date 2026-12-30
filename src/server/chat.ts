@@ -1,52 +1,38 @@
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
+import { deleteProfile, findProfile, register, saveProfile } from "./profiles.js";
+
 type Peer = { id: string; name: string };
 type Delivery = { from: Peer; kind: string; value: string; call: string; sequence: number };
 type Session = {
   peer: Peer;
-  seen: number;
+  windows: Map<string, { seen: number; cursor: number }>;
   next: number;
   queue: Delivery[];
   sent: number[];
 };
 
-const sessions = new Map<string, Session>();
 const names = new Map<string, Session>();
 const users = new Map<string, Session>();
 
-function remove(token: string, session: Session) {
-  sessions.delete(token);
+function remove(session: Session) {
   names.delete(session.peer.name.toLowerCase());
   users.delete(session.peer.id);
 }
 
 setInterval(() => {
-  for (const [token, session] of sessions) {
-    if (Date.now() - session.seen > 90_000) {
-      remove(token, session);
+  for (const session of users.values()) {
+    for (const [id, page] of session.windows) {
+      if (Date.now() - page.seen > 90_000) {
+        session.windows.delete(id);
+      }
+    }
+    if (!session.windows.size) {
+      remove(session);
     }
   }
 }, 10_000).unref();
-
-function login(name: unknown) {
-  if (typeof name !== "string" || !/^[A-Za-z0-9_.-]{1,24}$/.test(name)) {
-    return { error: "Use 1–24 letters, numbers, dots, hyphens or underscores." };
-  }
-  if (names.has(name.toLowerCase())) {
-    return { error: "That username is already signed in. Choose another." };
-  }
-  if (sessions.size >= 500) {
-    return { error: "The desktop is full. Please try again later." };
-  }
-  const token = randomUUID();
-  const peer = { id: randomUUID(), name };
-  const session = { peer, seen: Date.now(), next: 1, queue: [], sent: [] };
-  sessions.set(token, session);
-  names.set(name.toLowerCase(), session);
-  users.set(peer.id, session);
-  return { token, peer };
-}
 
 function deliver(sender: Session, data: Record<string, unknown>) {
   const { to, kind, value, call } = data;
@@ -75,18 +61,47 @@ function deliver(sender: Session, data: Record<string, unknown>) {
 }
 
 function processChat(data: Record<string, unknown>) {
-  if (data.action === "login") {
-    return login(data.name);
+  const pageId = data.pageId;
+  if (typeof pageId !== "string" || pageId.length !== 36) {
+    return { error: "Invalid desktop instance." };
   }
-  const token = typeof data.token === "string" ? data.token : "";
-  const session = sessions.get(token);
-  if (!session) {
+  const created = data.action === "login" ? register(data.name) : undefined;
+  if (created?.error) {
+    return { error: created.error };
+  }
+  const profile = created?.profile ?? findProfile(data.token);
+  if (!profile) {
     return { expired: true };
   }
-  session.seen = Date.now();
-  if (data.action === "logout") {
-    remove(token, session);
+  const { peer, details } = profile;
+  let session = users.get(peer.id);
+  if (data.action === "delete") {
+    deleteProfile(profile);
+    if (session) {
+      remove(session);
+    }
+    return { deleted: true };
+  }
+  if (data.action === "disconnect") {
+    session?.windows.delete(pageId);
+    if (session && !session.windows.size) {
+      remove(session);
+    }
     return {};
+  }
+  if (!session) {
+    session = { peer, windows: new Map(), next: 1, queue: [], sent: [] };
+    names.set(peer.name.toLowerCase(), session);
+    users.set(peer.id, session);
+  }
+  const page = session.windows.get(pageId) ?? { seen: 0, cursor: session.next - 1 };
+  page.seen = Date.now();
+  session.windows.set(pageId, page);
+  if (created || data.action === "resume") {
+    return { token: created?.token, peer, details, cursor: page.cursor };
+  }
+  if (data.action === "save") {
+    return saveProfile(profile, data);
   }
   if (data.action === "lookup") {
     const friend = typeof data.name === "string" ? names.get(data.name.toLowerCase()) : undefined;
@@ -97,9 +112,11 @@ function processChat(data: Record<string, unknown>) {
   }
   if (data.action === "poll") {
     const cursor = typeof data.cursor === "number" ? data.cursor : 0;
-    session.queue = session.queue.filter(item => item.sequence > cursor);
+    page.cursor = Math.max(page.cursor, cursor);
+    const oldest = Math.min(...[...session.windows.values()].map(item => item.cursor));
+    session.queue = session.queue.filter(item => item.sequence > oldest);
     const ids = Array.isArray(data.ids) ? data.ids.slice(0, 100) : [];
-    return { events: session.queue, offline: ids.filter(id => !users.has(id)) };
+    return { events: session.queue.filter(item => item.sequence > page.cursor), details, offline: ids.filter(id => !users.has(id)) };
   }
   return data.action === "send" ? deliver(session, data) : { error: "Unknown action." };
 }

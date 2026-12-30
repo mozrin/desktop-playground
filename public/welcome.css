@@ -44,7 +44,7 @@
   font-weight: 600;
 }
 
-#loginName {
+#desktopLogin #loginName {
   display: block;
   width: 100%;
   margin: 6px 0 8px;
@@ -54,6 +54,10 @@
   padding: 10px 12px;
   border: 0;
   border-radius: 8px;
+}
+
+#desktopLogin label {
+  margin-bottom: 0;
 }
 
 #welcome #loginHelp,
