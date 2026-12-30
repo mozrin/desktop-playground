@@ -524,12 +524,17 @@ td button {
   margin: 0 0 6px;
 }
 .about-release h4 {
-  font-size: 14px;
-  color: var(--muted);
+  font-size: 15px;
+  margin-top: 14px;
+}
+.about-release ul + h4 {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
 }
 .about-release ul {
   margin: 0;
-  padding-left: 20px;
+  padding-inline-start: 20px;
+  line-height: 1.5;
 }
 .about-release li + li {
   margin-top: 5px;
