@@ -550,5 +550,6 @@
   "Unable to load this language. Try again.": "Der Desktop kann nicht erreicht werden. Versuchen Sie es erneut.",
   "Move limit: {0}. Free up a cell or column.": "Maximal {0} Karten. Machen Sie eine Zelle oder Spalte frei.",
   "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell erklärt blockierte Züge und behält die gewählte Kartenfolge bei.",
-  "Double-click any app title bar to maximize or restore the window.": "Doppelklicken Sie auf die Titelleiste einer App, um das Fenster zu maximieren oder wiederherzustellen."
+  "Double-click any app title bar to maximize or restore the window.": "Doppelklicken Sie auf die Titelleiste einer App, um das Fenster zu maximieren oder wiederherzustellen.",
+  "Desktop shortcuts now leave more room below the title.": "Zwischen dem Titel und den Desktop-Verknüpfungen ist jetzt mehr Platz."
 }

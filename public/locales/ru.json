@@ -550,5 +550,6 @@
   "Unable to load this language. Try again.": "Невозможно добраться до рабочего стола. Попробуйте еще раз.",
   "Move limit: {0}. Free up a cell or column.": "Можно переместить не более {0} карт. Освободите ячейку или столбец.",
   "FreeCell now explains blocked moves and keeps the selected run.": "FreeCell объясняет причину блокировки хода и сохраняет выделенную последовательность.",
-  "Double-click any app title bar to maximize or restore the window.": "Дважды щёлкните заголовок любого приложения, чтобы развернуть окно или вернуть его прежний размер."
+  "Double-click any app title bar to maximize or restore the window.": "Дважды щёлкните заголовок любого приложения, чтобы развернуть окно или вернуть его прежний размер.",
+  "Desktop shortcuts now leave more room below the title.": "Между заголовком и ярлыками рабочего стола стало больше места."
 }

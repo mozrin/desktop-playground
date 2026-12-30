@@ -121,6 +121,7 @@ svg {
   position: absolute;
   right: 24px;
   top: 24px;
+  max-width: calc(100% - 240px);
   color: #e5f1ff;
   font-size: 13px;
   letter-spacing: 0.115em;
@@ -152,12 +153,18 @@ svg {
 .shortcut:nth-of-type(n + 11) {
   left: auto;
   right: 16px;
-  top: calc(50px + var(--row) * 76px);
+  --first-row: calc(var(--title-bottom, 61px) + 16px);
+  --row-height: min(87px, calc((100% - var(--task) - var(--first-row)) / 5));
+  top: calc(var(--first-row) + var(--row) * var(--row-height));
+  padding-block: 4px;
 }
-.shortcut:nth-of-type(n + 17) {
+.shortcut:nth-of-type(n + 16) {
   right: 108px;
 }
 @media (max-width: 680px), (max-height: 560px) {
+  .desklabel {
+    display: none;
+  }
   #desktop {
     --icon-x: min(104px, calc((100vw - 12px) / var(--columns)));
     --icon-y: clamp(54px, calc((100dvh - var(--task) - 12px) / var(--rows)), 76px);
@@ -728,9 +735,6 @@ dialog::backdrop {
   .window:not(.maximized) {
     width: var(--win-width, calc(100% - 14px));
     height: var(--win-height, calc(100% - var(--task) - 14px));
-  }
-  .desklabel {
-    display: none;
   }
   .app {
     grid-template-columns: 50px minmax(0, 1fr);
