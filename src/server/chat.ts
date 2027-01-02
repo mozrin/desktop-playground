@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-import { deleteProfile, findProfile, register, saveProfile } from "./profiles.js";
+import { type Profile, expired, sweepProfiles, touch, deleteProfile, findProfile, register, saveProfile } from "./profiles.js";
 import { gameAction, gameView, removePlayer } from "./games/matches.js";
 import { browserView } from "./browser-view.js";
 
@@ -68,6 +68,17 @@ function deliver(sender: Session, data: Record<string, unknown>) {
   return {};
 }
 
+function discard(profile: Profile) {
+  const id = profile.peer.id;
+  const session = users.get(id);
+  removePlayer(id);
+  deleteProfile(profile);
+  if (session) remove(session);
+}
+
+sweepProfiles(discard);
+setInterval(() => sweepProfiles(discard), 60_000).unref();
+
 function processChat(data: Record<string, unknown>) {
   const pageId = data.pageId;
   if (typeof pageId !== "string" || pageId.length !== 36) {
@@ -81,17 +92,22 @@ function processChat(data: Record<string, unknown>) {
   if (!profile) {
     return { expired: true };
   }
+  // Reject stale tokens between sweeps, before accepting activity.
+  if (expired(profile)) {
+    discard(profile);
+    return { expired: true };
+  }
   const { peer, details } = profile;
+  if (data.action === "activity") {
+    if (Date.now() - profile.lastActive >= 1000) touch(profile);
+    return {};
+  }
   if (data.action === "browser") {
     return browserView(peer.id, data);
   }
   let session = users.get(peer.id);
   if (data.action === "delete") {
-    removePlayer(peer.id);
-    deleteProfile(profile);
-    if (session) {
-      remove(session);
-    }
+    discard(profile);
     return { deleted: true };
   }
   if (data.action === "disconnect") {
