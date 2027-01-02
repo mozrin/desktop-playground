@@ -8,7 +8,7 @@ On the development desktop, select the globe beside the clock or on the welcome 
 
 Sign in with a username and share it with a friend. In **Chat**, enter their login ID to send a message or start a voice or video call. Messages stay in the open desktop and calls use direct WebRTC connections. Some networks block direct calls.
 
-**Profile** saves your display name, location and bio in the server’s `profiles` volume. The browser remembers your account with a private token. Use **Delete user** to release your login ID before clearing browser data. Losing the token means losing access to that account.
+**Profile** saves your display name, location and bio in the server’s `profiles` volume. The browser remembers your account with a private token. Server profiles expire after 24 hours without desktop input. Leaving a tab open does not renew a profile. Expiry releases the name and ends associated matches but leaves browser-local files alone. Use **Delete user** to release your login ID before clearing browser data. Losing the token means losing access to that account.
 
 Use **Save** in Paint or WordPad to store a drawing or formatted document in **Sandbox (S:)**. Open it again in **File Explorer**. Drag a file or folder onto a folder in the list or sidebar to move it with its contents. The virtual drive uses browser storage and keeps these files alongside folders and text notes.
 

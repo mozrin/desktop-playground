@@ -38,7 +38,7 @@ const desktopSession = (() => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, token, pageId, ...fields }),
       signal: AbortSignal.timeout(action === "browser" ? 15000 : 10000),
-      keepalive: action === "disconnect" || (action === "browser" && fields.command === "close"),
+      keepalive: action === "activity" || action === "disconnect" || (action === "browser" && fields.command === "close"),
     });
     if (!response.ok) {
       throw new Error("Desktop unavailable");
@@ -56,6 +56,27 @@ const desktopSession = (() => {
     }
     return result;
   }
+
+  // Background polling, automatic resume and incoming messages are not input.
+  let pending = false;
+  let inputAt = 0;
+  let nextPulse = 0;
+  function pulse() {
+    if (Date.now() - inputAt > 70_000) pending = false;
+    if (!pending || !token || Date.now() < nextPulse) return;
+    pending = false;
+    nextPulse = Date.now() + 60_000;
+    void request("activity").catch(() => { pending = true; });
+  }
+  for (const event of ["keydown", "pointerdown", "pointermove", "wheel", "input"]) {
+    window.addEventListener(event, e => {
+      if (!e.isTrusted || !token || document.hidden) return;
+      inputAt = Date.now();
+      pending = true;
+      pulse();
+    }, { capture: true, passive: true });
+  }
+  window.setInterval(pulse, 5000);
 
   async function enter(contact = false) {
     if (input.disabled) {
@@ -104,6 +125,7 @@ const desktopSession = (() => {
   });
   addEventListener("pagehide", () => {
     if (token) {
+      if (pending && Date.now() - inputAt < 70_000) void request("activity").catch(() => {});
       document.dispatchEvent(new Event("desktop-logout"));
       void request("disconnect").catch(() => {});
     }
