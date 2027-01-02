@@ -2,7 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 
 type Details = { display: string; location: string; about: string };
-type Profile = {
+export type Profile = {
+  lastActive: number;
   peer: { id: string; name: string };
   digest: string;
   details: Details;
@@ -24,6 +25,12 @@ mkdirSync(directory, { recursive: true, mode: 0o700 });
 for (const file of readdirSync(directory)) {
   if (file.endsWith(".json")) {
     const profile: Profile = JSON.parse(readFileSync(directory + "/" + file, "utf8"));
+    // Existing profiles have no trustworthy activity history. Grant one
+    // full day on migration and persist it so restarts never reset the clock.
+    if (!Number.isSafeInteger(profile.lastActive)) {
+      profile.lastActive = Date.now();
+      write(profile);
+    }
     profiles.set(profile.digest, profile);
     names.add(profile.peer.name.toLowerCase());
   }
@@ -49,6 +56,7 @@ export function register(name: unknown) {
   const profile = {
     peer: { id: randomUUID(), name },
     digest: digest(token),
+    lastActive: Date.now(),
     details: { display: "", location: "", about: "" },
   };
   write(profile);
@@ -78,4 +86,28 @@ export function deleteProfile(profile: Profile) {
   unlinkSync(path(profile));
   profiles.delete(profile.digest);
   names.delete(profile.peer.name.toLowerCase());
+}
+
+const idleLimit = 24 * 60 * 60 * 1000;
+
+export function expired(profile: Profile) {
+  return Date.now() - profile.lastActive >= idleLimit;
+}
+
+export function touch(profile: Profile) {
+  const lastActive = Date.now();
+  if (lastActive <= profile.lastActive) return;
+  write({ ...profile, lastActive });
+  profile.lastActive = lastActive;
+}
+
+export function sweepProfiles(discard: (profile: Profile) => void) {
+  for (const profile of profiles.values()) {
+    if (!expired(profile)) continue;
+    try {
+      discard(profile);
+    } catch {
+      console.error("Idle profile cleanup failed; retrying next minute.");
+    }
+  }
 }

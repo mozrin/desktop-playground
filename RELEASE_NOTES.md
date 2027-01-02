@@ -1,3 +1,6 @@
+## Transom 1.3.2
+- Server profiles expire after 24 hours without desktop input. Local files stay in the browser.
+
 ## Transom 1.3.1
 - The public desktop now includes the full release history in About.
 
